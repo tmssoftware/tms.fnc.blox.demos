@@ -1,0 +1,80 @@
+object Form66: TForm66
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Blox Sample 2'
+  ClientHeight = 904
+  ClientWidth = 1153
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object TMSFNCBloxControl1: TTMSFNCBloxControl
+    Align = Client
+    Size.Width = 1153.000000000000000000
+    Size.Height = 847.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    SnapGrid.Stroke.Style = ssDot
+    TopRuler.Font.Size = 8.000000000000000000
+    TopRuler.Size = 15
+    LeftRuler.Font.Size = 8.000000000000000000
+    LeftRuler.Size = 15
+  end
+  object Panel1: TPanel
+    Align = Top
+    Size.Width = 1153.000000000000000000
+    Size.Height = 57.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object Button1: TButton
+      Position.X = 8.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 121.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Export To Image'
+      OnClick = Button1Click
+    end
+    object CheckBox1: TCheckBox
+      Position.X = 144.000000000000000000
+      Position.Y = 15.000000000000000000
+      Size.Width = 177.000000000000000000
+      Size.Height = 19.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Enable Selector'
+      OnChange = CheckBox1Change
+    end
+  end
+  object TMSFNCBloxSelector1: TTMSFNCBloxSelector
+    Align = Left
+    Position.Y = 57.000000000000000000
+    Size.Width = 353.000000000000000000
+    Size.Height = 847.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    Visible = False
+    Appearance.ItemHeight = 72.250000000000000000
+    Appearance.Stroke.Color = claDarkgray
+    Appearance.Fill.Color = xFFE9E9E9
+    Appearance.StrokeHover.Color = claLightslategray
+    Appearance.FillHover.Color = xFFBBC4CC
+    Appearance.StrokeDown.Color = claSlategray
+    Appearance.FillDown.Color = xFFB8C0C8
+    Appearance.StrokeSelected.Color = claDarkslategray
+    Appearance.FillSelected.Color = xFFB8C0C8
+    Appearance.StrokeDisabled.Color = claDarkgray
+    Appearance.FillDisabled.Color = claSilver
+    Appearance.SeparatorStroke.Color = claDarkgray
+    Appearance.SeparatorFill.Color = xFFBBC4CC
+    Appearance.Font.Size = 10.000000000000000000
+    Appearance.Font.Name = 'Segoe UI'
+    Appearance.SeparatorFont.Name = 'Segoe UI'
+    BloxControl = TMSFNCBloxControl1
+    Rows = 10000
+    Items = <>
+  end
+end

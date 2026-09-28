@@ -1,0 +1,111 @@
+object NavigatorDemoForm: TNavigatorDemoForm
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Blox Navigator Demo'
+  ClientHeight = 620
+  ClientWidth = 1006
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Panel1: TPanel
+    Align = Top
+    Size.Width = 1006.000000000000000000
+    Size.Height = 120.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object ClearBtn: TButton
+      Position.X = 606.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Clear Blocks'
+      OnClick = ClearBtnClick
+    end
+    object TMSFNCBloxNavigator1: TTMSFNCBloxNavigator
+      Align = Right
+      Position.X = 824.000000000000000000
+      Size.Width = 182.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      BloxControl = TMSFNCBloxControl1
+      EnableZoom = False
+      MoveCursor = crHandPoint
+      ZoomCursor = crCross
+    end
+    object ZoomOutBtn: TButton
+      Position.X = 32.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Zoom Out'
+      OnClick = ZoomOutBtnClick
+    end
+    object ZoomInBtn: TButton
+      Position.X = 168.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Zoom In'
+      OnClick = ZoomInBtnClick
+    end
+    object ZoomFitBtn: TButton
+      Position.X = 304.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Zoom Fit'
+      OnClick = ZoomFitBtnClick
+    end
+  end
+  object TMSFNCBloxControl1: TTMSFNCBloxControl
+    Align = Client
+    Size.Width = 606.000000000000000000
+    Size.Height = 500.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    SnapGrid.Stroke.Style = ssDot
+    TopRuler.Font.Size = 8.000000000000000000
+    TopRuler.Size = 15
+    LeftRuler.Font.Size = 8.000000000000000000
+    LeftRuler.Size = 15
+  end
+  object TMSFNCBloxSelector1: TTMSFNCBloxSelector
+    Align = Right
+    Position.X = 606.000000000000000000
+    Position.Y = 120.000000000000000000
+    Size.Width = 400.000000000000000000
+    Size.Height = 500.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    Appearance.ItemHeight = 84.000000000000000000
+    Appearance.Stroke.Color = claDarkgray
+    Appearance.Fill.Color = xFFE9E9E9
+    Appearance.StrokeHover.Color = claLightslategray
+    Appearance.FillHover.Color = xFFBBC4CC
+    Appearance.StrokeDown.Color = claSlategray
+    Appearance.FillDown.Color = xFFB8C0C8
+    Appearance.StrokeSelected.Color = claDarkslategray
+    Appearance.FillSelected.Color = xFFB8C0C8
+    Appearance.StrokeDisabled.Color = claDarkgray
+    Appearance.FillDisabled.Color = claSilver
+    Appearance.SeparatorStroke.Color = claDarkgray
+    Appearance.SeparatorFill.Color = xFFBBC4CC
+    Appearance.Font.Size = 10.000000000000000000
+    Appearance.Font.Name = 'Segoe UI'
+    Appearance.SeparatorFont.Name = 'Segoe UI'
+    BloxControl = TMSFNCBloxControl1
+    Rows = 100
+    Items = <>
+  end
+end

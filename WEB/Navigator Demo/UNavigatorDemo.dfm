@@ -1,0 +1,161 @@
+object Form1: TForm1
+  Width = 1577
+  Height = 1088
+  OnCreate = WebFormCreate
+  PixelsPerInch = 144
+  object Panel1: TWebPanel
+    Left = 0
+    Top = 0
+    Width = 1577
+    Height = 169
+    Margins.Left = 5
+    Margins.Top = 5
+    Margins.Right = 5
+    Margins.Bottom = 5
+    Align = alTop
+    ExplicitTop = -10
+    ExplicitWidth = 1251
+    object TMSFNCBloxNavigator1: TTMSFNCBloxNavigator
+      Left = 1352
+      Top = 0
+      Width = 225
+      Height = 169
+      Margins.Left = 5
+      Margins.Top = 5
+      Margins.Right = 5
+      Margins.Bottom = 5
+      Align = alRight
+      ParentDoubleBuffered = False
+      DoubleBuffered = True
+      TabOrder = 0
+      BloxControl = TMSFNCBloxControl1
+      EnableZoom = False
+      MoveCursor = crHandPoint
+      ZoomCursor = crCross
+      ExplicitLeft = 1026
+    end
+    object ZoomOutBtn: TWebButton
+      Left = 36
+      Top = 55
+      Width = 157
+      Height = 61
+      Margins.Left = 5
+      Margins.Top = 5
+      Margins.Right = 5
+      Margins.Bottom = 5
+      Caption = 'Zoom Out'
+      HeightPercent = 100.000000000000000000
+      TabOrder = 1
+      WidthPercent = 100.000000000000000000
+      OnClick = ZoomOutBtnClick
+    end
+    object ZoomInBtn: TWebButton
+      Left = 228
+      Top = 55
+      Width = 157
+      Height = 61
+      Margins.Left = 5
+      Margins.Top = 5
+      Margins.Right = 5
+      Margins.Bottom = 5
+      Caption = 'Zoom In'
+      HeightPercent = 100.000000000000000000
+      TabOrder = 2
+      WidthPercent = 100.000000000000000000
+      OnClick = ZoomInBtnClick
+    end
+    object ZoomFitBtn: TWebButton
+      Left = 420
+      Top = 55
+      Width = 157
+      Height = 61
+      Margins.Left = 5
+      Margins.Top = 5
+      Margins.Right = 5
+      Margins.Bottom = 5
+      Caption = 'Zoom Fit'
+      HeightPercent = 100.000000000000000000
+      TabOrder = 3
+      WidthPercent = 100.000000000000000000
+      OnClick = ZoomFitBtnClick
+    end
+    object ClearBtn: TWebButton
+      Left = 792
+      Top = 55
+      Width = 157
+      Height = 61
+      Margins.Left = 5
+      Margins.Top = 5
+      Margins.Right = 5
+      Margins.Bottom = 5
+      Caption = 'Clear Blocks'
+      HeightPercent = 100.000000000000000000
+      TabOrder = 4
+      WidthPercent = 100.000000000000000000
+      OnClick = ClearBtnClick
+    end
+  end
+  object TMSFNCBloxControl1: TTMSFNCBloxControl
+    Left = 0
+    Top = 169
+    Width = 1106
+    Height = 919
+    Margins.Left = 5
+    Margins.Top = 5
+    Margins.Right = 5
+    Margins.Bottom = 5
+    Align = alClient
+    ParentDoubleBuffered = False
+    DoubleBuffered = True
+    TabOrder = 1
+    SnapGrid.Stroke.Style = ssDot
+    TopRuler.Font.Size = 18.000000000000000000
+    TopRuler.Size = 30
+    LeftRuler.Font.Size = 18.000000000000000000
+    LeftRuler.Size = 30
+    ExplicitWidth = 687
+    ExplicitHeight = 771
+  end
+  object TMSFNCBloxSelector1: TTMSFNCBloxSelector
+    Left = 1106
+    Top = 169
+    Width = 471
+    Height = 919
+    Margins.Left = 5
+    Margins.Top = 5
+    Margins.Right = 5
+    Margins.Bottom = 5
+    Align = alRight
+    ParentDoubleBuffered = False
+    DoubleBuffered = True
+    TabOrder = 2
+    Appearance.ItemHeight = 125.000000000000000000
+    Appearance.Stroke.Color = 11119017
+    Appearance.Fill.Color = 15329769
+    Appearance.StrokeHover.Color = 10061943
+    Appearance.FillHover.Color = 13419707
+    Appearance.StrokeDown.Color = 9470064
+    Appearance.FillDown.Color = 13156536
+    Appearance.StrokeSelected.Color = 5197615
+    Appearance.FillSelected.Color = 13156536
+    Appearance.StrokeDisabled.Color = 11119017
+    Appearance.FillDisabled.Color = clSilver
+    Appearance.SeparatorStroke.Color = 11119017
+    Appearance.SeparatorFill.Color = 13419707
+    Appearance.Font.Charset = DEFAULT_CHARSET
+    Appearance.Font.Color = clWindowText
+    Appearance.Font.Height = -20
+    Appearance.Font.Name = 'Segoe UI'
+    Appearance.Font.Style = []
+    Appearance.SeparatorFont.Charset = DEFAULT_CHARSET
+    Appearance.SeparatorFont.Color = clWindowText
+    Appearance.SeparatorFont.Height = -24
+    Appearance.SeparatorFont.Name = 'Segoe UI'
+    Appearance.SeparatorFont.Style = []
+    BloxControl = TMSFNCBloxControl1
+    Rows = 100
+    Items = <>
+    ExplicitLeft = 780
+    ExplicitHeight = 771
+  end
+end
