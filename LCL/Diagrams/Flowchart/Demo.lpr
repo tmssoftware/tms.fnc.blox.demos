@@ -13,7 +13,7 @@ uses
 {$R *.res}
 
 begin
-  Application.Title:='TMS FNC Blox Sample 2';
+  Application.Title:='TMS FNC Blox - Flowchart';
   RequireDerivedFormResource:=True;
   Application.Initialize;
   Application.CreateForm(TForm1, Form1);

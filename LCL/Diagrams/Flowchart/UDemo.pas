@@ -1,27 +1,56 @@
 unit UDemo;
 
+{ TMS FNC Blox - Flowchart (LCL)
+
+  A video upload flowchart built in code: flowchart blocks (terminal, action, decision) added to Blox, linked with data
+  flow lines between their link points (top, bottom, left, right), with a text on the lines out of the decision. The
+  diagram is drawn in its own colours (fill, outline and text set on every shape) or in the default colours. The form
+  has the layout of the other Blox demos: the header, the settings on the left, the shape library and the diagram. }
+
 {$mode objfpc}{$H+}
 
 interface
 
 uses
-  Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, LCLTMSFNCBloxControl;
+  Classes, SysUtils, Forms, Controls, Graphics, StdCtrls, ExtCtrls,
+  LCLTMSFNCTypes, LCLTMSFNCUtils, LCLTMSFNCGraphics, LCLTMSFNCGraphicsTypes, LCLTMSFNCBloxControl,
+  LCLTMSFNCBloxSelector, LCLTMSFNCBloxCoreTypes, LCLTMSFNCBloxCoreElement, LCLTMSFNCBloxCoreBlock,
+  LCLTMSFNCBloxCoreLine;
 
 type
 
   { TForm1 }
 
   TForm1 = class(TForm)
-    Button1: TButton;
-    Panel1: TPanel;
-    TMSFNCBloxControl1: TTMSFNCBloxControl;
-    procedure Button1Click(Sender: TObject);
+    DemoHeader: TPanel;
+    DemoCrumb: TLabel;
+    DemoTitle: TLabel;
+    DemoDescription: TLabel;
+    SettingsPanel: TPanel;
+    ColorsCaption: TLabel;
+    ColorsCombo: TComboBox;
+    ViewCaption: TLabel;
+    ViewRow: TPanel;
+    FitButton: TButton;
+    ActualSizeButton: TButton;
+    LibraryCombo: TComboBox;
+    ExportCaption: TLabel;
+    SaveImageButton: TButton;
+    LastActionCaption: TLabel;
+    LastActionText: TLabel;
+    LibraryPanel: TPanel;
+    LibraryTitle: TLabel;
+    Selector: TTMSFNCBloxSelector;
+    Blox: TTMSFNCBloxControl;
     procedure FormCreate(Sender: TObject);
+    procedure ColorsComboChange(Sender: TObject);
+    procedure FitButtonClick(Sender: TObject);
+    procedure ActualSizeButtonClick(Sender: TObject);
+    procedure LibraryComboChange(Sender: TObject);
+    procedure SaveImageButtonClick(Sender: TObject);
   private
-    { private declarations }
-  public
-    { public declarations }
+    procedure BuildFlowchart(AOwnColors: Boolean);
+    procedure ShowLastAction(const AText: string);
   end;
 
 var
@@ -31,242 +60,143 @@ implementation
 
 {$R *.lfm}
 
+uses
+  LCLTMSFNCBloxShapesFlowChart, LCLTMSFNCBloxShapesDFD;
+
+const
+  { the items of ColorsCombo }
+  OwnColors = 0;
+  { the flowchart blocks link at the middle of their top, bottom, left and right side }
+  lpTop = 0;
+  lpBottom = 1;
+  lpLeft = 2;
+  lpRight = 3;
+  FitMargin = 24;
+  ImageName = 'Blox Flowchart.png';
+
+resourcestring
+  sYes = 'Yes';
+  sNo = 'No';
+  sOwnColors = 'Every shape and line has colours of its own';
+  sDefaultColors = 'The shapes take the default colours';
+  sSaved = 'Saved %s in your documents folder';
+
 { TForm1 }
 
-uses
-  LCLTMSFNCBloxShapesDFD,
-  LCLTMSFNCGraphicsTypes,
-  LCLTMSFNCBloxCoreTypes,
-  LCLTMSFNCUtils,
-  LCLTMSFNCBloxShapesFlowChart;
-
 procedure TForm1.FormCreate(Sender: TObject);
-var
-  tb: TTMSFNCBloxFlowTerminalBlock;
-  ab, abf, abfx: TTMSFNCBloxFlowActionBlock;
-  dcb: TTMSFNCBloxFlowDecisionBlock;
-  l: TTMSFNCBloxDFDDataFlowLine;
-  c1, c2, c3: TTMSFNCGraphicsColor;
 begin
-  c1 := MakeGraphicsColor(246, 62, 74);
-  c2 := MakeGraphicsColor(33, 183, 131);
-  c3 := MakeGraphicsColor(23, 110, 168);
-
-  TMSFNCBloxControl1.BeginUpdate;
-  tb := TTMSFNCBloxFlowTerminalBlock.Create;
-  tb.Left := 10;
-  tb.Top := 10;
-  tb.FillColor := c1;
-  tb.StrokeColor := c1;
-  tb.Text := 'Start';
-  tb.FontSize := 12;
-  tb.TextColor := gcWhite;
-  tb.FontStyle := [xsBold];
-  tb.Width := tb.Width + 20;
-  tb.Height := tb.Height + 20;
-  TMSFNCBloxControl1.Blox.Add(tb);
-
-  ab := TTMSFNCBloxFlowActionBlock.Create;
-  ab.Left := tb.Left;
-  ab.Top := tb.Top + tb.Height + 100;
-  ab.FillColor := c3;
-  ab.StrokeColor := c3;
-  ab.Text := 'Edit Video';
-  ab.FontSize := 12;
-  ab.TextColor := gcWhite;
-  ab.FontStyle := [xsBold];
-  ab.Width := ab.Width + 20;
-  ab.Height := ab.Height + 20;
-  TMSFNCBloxControl1.Blox.Add(ab);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := tb.LinkPoints[1];
-  l.TargetLinkPoint.AnchorLink := ab.LinkPoints[0];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  dcb := TTMSFNCBloxFlowDecisionBlock.Create;
-  dcb.Left := ab.Left + ab.Width + 100;
-  dcb.Top := ab.Top;
-  dcb.FillColor := c2;
-  dcb.StrokeColor := c2;
-  dcb.Text := 'Smaller'#13#10'than 2GB in size?';
-  dcb.FontSize := 12;
-  dcb.TextColor := gcWhite;
-  dcb.FontStyle := [xsBold];
-  dcb.Width := dcb.Width + 100;
-  dcb.Height := dcb.Height + 75;
-  dcb.Top := ab.Top + (ab.Height - dcb.Height) / 2;
-  TMSFNCBloxControl1.Blox.Add(dcb);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := ab.LinkPoints[3];
-  l.TargetLinkPoint.AnchorLink := dcb.LinkPoints[2];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  ab := TTMSFNCBloxFlowActionBlock.Create;
-  ab.Left := dcb.Left + dcb.Width + 100;
-  ab.FillColor := c3;
-  ab.StrokeColor := c3;
-  ab.Text := 'Click to upload';
-  ab.FontSize := 12;
-  ab.TextColor := gcWhite;
-  ab.FontStyle := [xsBold];
-  ab.Width := ab.Width + 20;
-  ab.Height := ab.Height + 20;
-  ab.Top := dcb.Top + (dcb.Height - ab.Height) / 2;
-  TMSFNCBloxControl1.Blox.Add(ab);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := dcb.LinkPoints[3];
-  l.TargetLinkPoint.AnchorLink := ab.LinkPoints[2];
-  l.Text := 'YES';
-  l.FontSize := 12;
-  l.FontStyle := [xsBold];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  dcb := TTMSFNCBloxFlowDecisionBlock.Create;
-  dcb.FillColor := c2;
-  dcb.StrokeColor := c2;
-  dcb.Text := 'Already have an account?';
-  dcb.FontSize := 12;
-  dcb.TextColor := gcWhite;
-  dcb.FontStyle := [xsBold];
-  dcb.Width := dcb.Width + 100;
-  dcb.Height := dcb.Height + 75;
-  dcb.Top := ab.Top + ab.Height + 100;
-  dcb.Left := ab.Left + (ab.Width - dcb.Width) / 2;
-  TMSFNCBloxControl1.Blox.Add(dcb);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := ab.LinkPoints[1];
-  l.TargetLinkPoint.AnchorLink := dcb.LinkPoints[0];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  ab := TTMSFNCBloxFlowActionBlock.Create;
-  ab.FillColor := c3;
-  ab.StrokeColor := c3;
-  ab.Text := 'Sign Up';
-  ab.FontSize := 12;
-  ab.TextColor := gcWhite;
-  ab.FontStyle := [xsBold];
-  ab.Width := ab.Width + 20;
-  ab.Height := ab.Height + 20;
-  ab.Left := dcb.Left - ab.Width - 100;
-  ab.Top := dcb.Top + (dcb.Height - ab.Height) / 2;
-  TMSFNCBloxControl1.Blox.Add(ab);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := dcb.LinkPoints[2];
-  l.TargetLinkPoint.AnchorLink := ab.LinkPoints[3];
-  l.Text := 'NO';
-  l.FontSize := 12;
-  l.FontStyle := [xsBold];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  ab := TTMSFNCBloxFlowActionBlock.Create;
-  ab.FillColor := c3;
-  ab.StrokeColor := c3;
-  ab.Text := 'Login';
-  ab.FontSize := 12;
-  ab.TextColor := gcWhite;
-  ab.FontStyle := [xsBold];
-  ab.Width := ab.Width + 20;
-  ab.Height := ab.Height + 20;
-  ab.Left := dcb.Left + (dcb.Width - ab.Width) / 2;
-  ab.Top := dcb.Top + dcb.Height + 100;
-  TMSFNCBloxControl1.Blox.Add(ab);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := dcb.LinkPoints[1];
-  l.TargetLinkPoint.AnchorLink := ab.LinkPoints[0];
-  l.Text := 'YES';
-  l.FontSize := 12;
-  l.FontStyle := [xsBold];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  abf := TTMSFNCBloxFlowActionBlock.Create;
-  abf.FillColor := c3;
-  abf.StrokeColor := c3;
-  abf.Text := 'Browse to upload';
-  abf.FontSize := 12;
-  abf.TextColor := gcWhite;
-  abf.FontStyle := [xsBold];
-  abf.Width := abf.Width + 20;
-  abf.Height := abf.Height + 20;
-  abf.Left := ab.Left + ab.Width + 100;
-  abf.Top := ab.Top;
-  TMSFNCBloxControl1.Blox.Add(abf);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := ab.LinkPoints[3];
-  l.TargetLinkPoint.AnchorLink := abf.LinkPoints[2];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  abfx := TTMSFNCBloxFlowActionBlock.Create;
-  abfx.FillColor := c3;
-  abfx.StrokeColor := c3;
-  abfx.Text := 'Assign tags to upload';
-  abfx.FontSize := 12;
-  abfx.TextColor := gcWhite;
-  abfx.FontStyle := [xsBold];
-  abfx.Width := abfx.Width + 20;
-  abfx.Height := abfx.Height + 20;
-  abfx.Left := abf.Left + abf.Width + 100;
-  abfx.Top := abf.Top;
-  TMSFNCBloxControl1.Blox.Add(abfx);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := abf.LinkPoints[3];
-  l.TargetLinkPoint.AnchorLink := abfx.LinkPoints[2];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  tb := TTMSFNCBloxFlowTerminalBlock.Create;
-  tb.FillColor := c1;
-  tb.StrokeColor := c1;
-  tb.Text := 'Click to save and upload';
-  tb.FontSize := 12;
-  tb.TextColor := gcWhite;
-  tb.FontStyle := [xsBold];
-  tb.Width := tb.Width + 20;
-  tb.Height := tb.Height + 20;
-  tb.Left := abfx.Left + (abfx.Width - tb.Width) / 2;
-  tb.Top := abfx.Top + abfx.Height + 100;
-  TMSFNCBloxControl1.Blox.Add(tb);
-
-  l := TTMSFNCBloxDFDDataFlowLine.Create;
-  l.StrokeColor := c3;
-  l.StrokeWidth := 3;
-  l.SourceLinkPoint.AnchorLink := abfx.LinkPoints[1];
-  l.TargetLinkPoint.AnchorLink := tb.LinkPoints[0];
-  TMSFNCBloxControl1.Blox.Add(l);
-
-  TMSFNCBloxControl1.EndUpdate;
+  BuildFlowchart(True);
+  ShowLastAction(sOwnColors);
 end;
 
-procedure TForm1.Button1Click(Sender: TObject);
+procedure TForm1.ShowLastAction(const AText: string);
+begin
+  LastActionText.Caption := AText;
+end;
+
+{ start, edit, a decision on the size (too large: compress and edit again), choose the file, add a title, upload }
+procedure TForm1.BuildFlowchart(AOwnColors: Boolean);
+var
+  terminalColor, actionColor, decisionColor: TTMSFNCGraphicsColor;
+
+  function AddStep(AClass: TTMSFNCBloxElementClass; const AText: string; ALeft, ATop: Double;
+    AColor: TTMSFNCGraphicsColor): TTMSFNCBloxBlock;
+  begin
+    Result := AClass.Create as TTMSFNCBloxBlock;
+    Result.Left := ALeft;
+    Result.Top := ATop;
+    Result.Width := 170;
+    Result.Height := 56;
+    Result.Text := AText;
+    if AOwnColors then
+    begin
+      Result.FillColor := AColor;
+      Result.StrokeColor := AColor;
+      Result.TextColor := gcWhite;
+      Result.FontStyle := [xsBold];
+    end;
+    Blox.Blox.Add(Result);
+  end;
+
+  procedure AddFlow(ASource, ATarget: TTMSFNCBloxBlock; ASourcePoint, ATargetPoint: Integer; const AText: string = '');
+  var
+    l: TTMSFNCBloxLine;
+  begin
+    l := TTMSFNCBloxDFDDataFlowLine.Create;
+    l.SourceLinkPoint.AnchorLink := ASource.LinkPoints[ASourcePoint];
+    l.TargetLinkPoint.AnchorLink := ATarget.LinkPoints[ATargetPoint];
+    l.Text := AText;
+    if AOwnColors then
+    begin
+      l.StrokeColor := actionColor;
+      l.StrokeWidth := 3;
+      l.FontStyle := [xsBold];
+    end;
+    Blox.Blox.Add(l);
+  end;
+
+var
+  start, edit, size, compress, choose, title, upload: TTMSFNCBloxBlock;
+begin
+  terminalColor := MakeGraphicsColor(246, 62, 74);
+  actionColor := MakeGraphicsColor(23, 110, 168);
+  decisionColor := MakeGraphicsColor(33, 183, 131);
+  Blox.BeginUpdate;
+  try
+    Blox.Blox.Clear;
+    start := AddStep(TTMSFNCBloxFlowTerminalBlock, 'Start', 60, 20, terminalColor);
+    edit := AddStep(TTMSFNCBloxFlowActionBlock, 'Edit the video', 60, 110, actionColor);
+    size := AddStep(TTMSFNCBloxFlowDecisionBlock, 'Smaller than 2 GB?', 60, 190, decisionColor);
+    compress := AddStep(TTMSFNCBloxFlowActionBlock, 'Compress the video', 310, 200, actionColor);
+    choose := AddStep(TTMSFNCBloxFlowActionBlock, 'Choose the file', 60, 310, actionColor);
+    title := AddStep(TTMSFNCBloxFlowActionBlock, 'Add a title and tags', 60, 400, actionColor);
+    upload := AddStep(TTMSFNCBloxFlowTerminalBlock, 'Upload', 60, 490, terminalColor);
+    size.Height := 76;
+    AddFlow(start, edit, lpBottom, lpTop);
+    AddFlow(edit, size, lpBottom, lpTop);
+    AddFlow(size, compress, lpRight, lpLeft, sNo);
+    AddFlow(compress, edit, lpTop, lpRight);
+    AddFlow(size, choose, lpBottom, lpTop, sYes);
+    AddFlow(choose, title, lpBottom, lpTop);
+    AddFlow(title, upload, lpBottom, lpTop);
+  finally
+    Blox.EndUpdate;
+  end;
+end;
+
+procedure TForm1.ColorsComboChange(Sender: TObject);
+begin
+  BuildFlowchart(ColorsCombo.ItemIndex = OwnColors);
+  if ColorsCombo.ItemIndex = OwnColors then
+    ShowLastAction(sOwnColors)
+  else
+    ShowLastAction(sDefaultColors);
+end;
+
+procedure TForm1.FitButtonClick(Sender: TObject);
+begin
+  Blox.Presenter.ZoomMoveToFit(FitMargin);
+end;
+
+procedure TForm1.ActualSizeButtonClick(Sender: TObject);
+begin
+  Blox.Zoom := 1;
+end;
+
+{ the shape library comes and goes; the diagram takes the room }
+procedure TForm1.LibraryComboChange(Sender: TObject);
+begin
+  LibraryPanel.Visible := LibraryCombo.ItemIndex = 0;
+end;
+
+procedure TForm1.SaveImageButtonClick(Sender: TObject);
 var
   fn: string;
 begin
-  fn := TTMSFNCUtils.GetDocumentsPath + PthDel + 'Blox.png';
-  TMSFNCBloxControl1.SaveToImage(fn);
+  fn := IncludeTrailingPathDelimiter(TTMSFNCUtils.GetDocumentsPath) + ImageName;
+  Blox.SaveToImage(fn);
+  ShowLastAction(Format(sSaved, [ImageName]));
   TTMSFNCUtils.OpenFile(fn);
 end;
 
 end.
-
