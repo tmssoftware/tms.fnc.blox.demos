@@ -1,0 +1,221 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Draw Custom Block'
+  ClientHeight = 720
+  ClientWidth = 1200
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    Size.Width = 1200.000000000000000000
+    Size.PlatformDefault = False
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Custom shapes'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Draw Custom Block'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Logic gates that draw their own outline and set their own link points, in the shape library'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 260.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    object GatesCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Add a gate'
+    end
+    object GatesRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 42.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object AndButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'AND'
+        OnClick = AndButtonClick
+      end
+      object OrButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 80.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'OR'
+        OnClick = OrButtonClick
+      end
+      object NotButton: TButton
+        Align = Client
+        Position.X = 160.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'NOT'
+        OnClick = NotButtonClick
+      end
+    end
+    object GatesNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 80.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 70.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'The gates are in the shape library under "Logic gates" too: drag one onto the diagram and wire it from its link points.'
+    end
+    object DiagramCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 18.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 168.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Diagram'
+    end
+    object DiagramRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 196.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object LayoutButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Lay out'
+        OnClick = LayoutButtonClick
+      end
+      object ClearButton: TButton
+        Align = Client
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Clear'
+        OnClick = ClearButtonClick
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 904.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    object LibraryCard: TRectangle
+      Align = Left
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Margins.Right = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 636.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object LibraryTitle: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Shapes'
+      end
+      object Selector: TTMSFNCBloxSelector
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 8.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 216.000000000000000000
+        Size.Height = 592.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Look = lkModern
+        BloxControl = Blox
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 244.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 660.000000000000000000
+      Size.Height = 636.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      OnRegisterElements = BloxRegisterElements
+    end
+  end
+end

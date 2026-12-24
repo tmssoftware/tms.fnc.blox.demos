@@ -1,0 +1,21 @@
+object BloxStudioStartForm: TBloxStudioStartForm
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Blox Studio'
+  ClientHeight = 560
+  ClientWidth = 760
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnCloseQuery = FormCloseQuery
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    FollowSystem = True
+    Left = 40
+    Top = 500
+  end
+end

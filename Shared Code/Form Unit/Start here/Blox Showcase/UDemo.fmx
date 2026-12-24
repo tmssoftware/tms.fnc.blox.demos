@@ -1,0 +1,556 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Blox Showcase'
+  ClientHeight = 720
+  ClientWidth = 1200
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    Size.Width = 1200.000000000000000000
+    Size.PlatformDefault = False
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Start here'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Blox Showcase'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'A live order flow, an org chart from data and 5,000 shapes: arrange, lay out, edit, export and ask AI'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 280.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    object SettingsScroll: TVertScrollBox
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 562.000000000000000000
+      Size.PlatformDefault = False
+      ShowScrollBars = True
+      object DiagramCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 14.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Diagram'
+      end
+      object DiagramCombo: TComboBox
+        Align = Top
+        Items.Strings = (
+          'Order flow'
+          'Org chart from data'
+          '5,000 shapes')
+        ItemIndex = 0
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        OnChange = DiagramComboChange
+      end
+      object AddPersonButton: TButton
+        Align = Top
+        Hint = 'Appends a record to the dataset: the org chart follows'
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 82.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Add an employee'
+        Enabled = False
+        OnClick = AddPersonButtonClick
+      end
+      object LookCombo: TComboBox
+        Align = Top
+        Items.Strings = (
+          'Modern look'
+          'Classic look')
+        ItemIndex = 0
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 122.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        OnChange = LookComboChange
+      end
+      object ArrangeCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 18.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 172.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Arrange and layout'
+      end
+      object ArrangeRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 200.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        object ArrangeCombo: TComboBox
+          Align = Client
+          Items.Strings = (
+            'Align left'
+            'Align centers'
+            'Align right'
+            'Align tops'
+            'Align middles'
+            'Align bottoms'
+            'Distribute across'
+            'Distribute down'
+            'Make the same size')
+          ItemIndex = 0
+          Margins.Right = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 172.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+        end
+        object ArrangeButton: TButton
+          Align = Right
+          Position.X = 180.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Apply'
+          OnClick = ArrangeButtonClick
+        end
+      end
+      object LayoutRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 240.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        object LayoutCombo: TComboBox
+          Align = Client
+          Items.Strings = (
+            'Layered flow, down'
+            'Layered flow, right'
+            'Tree'
+            'Org chart')
+          ItemIndex = 0
+          Margins.Right = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 172.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+        end
+        object LayoutButton: TButton
+          Align = Right
+          Position.X = 180.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Lay out'
+          OnClick = LayoutButtonClick
+        end
+      end
+      object EditCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 18.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 290.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Edit and export'
+      end
+      object EditorButton: TButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 318.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 8
+        Text = 'Open the diagram editor'
+        OnClick = EditorButtonClick
+      end
+      object ExportRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 358.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        object ExportCombo: TComboBox
+          Align = Client
+          Items.Strings = (
+            'PNG image'
+            'SVG drawing'
+            'PDF document')
+          ItemIndex = 0
+          Margins.Right = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 172.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+        end
+        object ExportButton: TButton
+          Align = Right
+          Position.X = 180.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 72.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Export'
+          OnClick = ExportButtonClick
+        end
+      end
+      object AICaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 18.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 408.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Ask AI'
+      end
+      object AIRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 436.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        object ExplainButton: TButton
+          Align = Left
+          Margins.Right = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Explain'
+          OnClick = ExplainButtonClick
+        end
+        object TidyButton: TButton
+          Align = Client
+          Position.X = 130.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Tidy up'
+          OnClick = TidyButtonClick
+        end
+      end
+      object ExplainText: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 474.000000000000000000
+        Size.Width = 252.000000000000000000
+        Size.Height = 70.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'Explain reads the steps, branches, loops and ends of the diagram. With an AI service, Ask AI in the diagram editor changes it from a request in words.'
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 884.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    object LibraryCard: TRectangle
+      Align = Left
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Margins.Right = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 636.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object LibraryTitle: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Shapes'
+      end
+      object Navigator: TTMSFNCBloxNavigator
+        Align = Bottom
+        Margins.Left = 8.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 8.000000000000000000
+        Position.Y = 488.000000000000000000
+        Size.Width = 216.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        BloxControl = Blox
+      end
+      object OverviewTitle: TLabel
+        Align = Bottom
+        StyledSettings = [Family]
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 452.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Overview'
+      end
+      object Selector: TTMSFNCBloxSelector
+        Align = Client
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 8.000000000000000000
+        Position.X = 8.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 216.000000000000000000
+        Size.Height = 406.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Look = lkModern
+        BloxControl = Blox
+      end
+    end
+    object DiagramArea: TLayout
+      Align = Client
+      Position.X = 244.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 640.000000000000000000
+      Size.Height = 636.000000000000000000
+      Size.PlatformDefault = False
+      object RunBar: TLayout
+        Align = Top
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 640.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        object RunCaption: TLabel
+          Align = Left
+          StyledSettings = [Family]
+          Margins.Right = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 112.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Live flowchart'
+        end
+        object RunButton: TButton
+          Align = Left
+          Hint = 'Walks the order flow on a timer; Pause stops it where it is'
+          Margins.Right = 8.000000000000000000
+          Position.X = 120.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Run'
+          OnClick = RunButtonClick
+        end
+        object StepButton: TButton
+          Align = Left
+          Hint = 'One step of the order flow'
+          Margins.Right = 8.000000000000000000
+          Position.X = 208.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Step'
+          OnClick = StepButtonClick
+        end
+        object ResetButton: TButton
+          Align = Left
+          Hint = 'Back to the start, the marks cleared'
+          Margins.Right = 8.000000000000000000
+          Position.X = 296.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Reset'
+          OnClick = ResetButtonClick
+        end
+        object AnswerCombo: TComboBox
+          Align = Client
+          Hint = 'The answer at the decision "In stock?"'
+          Items.Strings = (
+            'In stock: yes'
+            'In stock: no, then yes')
+          ItemIndex = 0
+          Position.X = 384.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 200.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+        end
+      end
+      object Blox: TTMSFNCBloxControl
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 44.000000000000000000
+        Size.Width = 640.000000000000000000
+        Size.Height = 592.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Look = lkModern
+      end
+    end
+  end
+  object BloxEditor: TTMSFNCBloxEditor
+    BloxControl = Blox
+    Left = 1000
+    Top = 640
+  end
+  object FlowRunner: TTMSFNCBloxFlowRunner
+    BloxControl = Blox
+    Interval = 700
+    OnStep = FlowRunnerStep
+    OnDecision = FlowRunnerDecision
+    OnError = FlowRunnerError
+    OnFinish = FlowRunnerFinish
+    Left = 1040
+    Top = 640
+  end
+  object PeopleAdapter: TTMSFNCBloxDatabaseAdapter
+    BloxControl = Blox
+    DataSource = PeopleSource
+    DataOptions.KeyField = 'Id'
+    DataOptions.ParentField = 'ManagerId'
+    DataOptions.TextField = 'Name'
+    DataOptions.ShapeWidth = 170.000000000000000000
+    DataOptions.ShapeHeight = 56.000000000000000000
+    Active = False
+    OnFieldsToElement = PeopleAdapterFieldsToElement
+    Left = 1080
+    Top = 640
+  end
+  object People: TClientDataSet
+    Left = 1120
+    Top = 640
+  end
+  object PeopleSource: TDataSource
+    DataSet = People
+    Left = 1160
+    Top = 640
+  end
+end
