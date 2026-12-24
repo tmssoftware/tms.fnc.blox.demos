@@ -1,0 +1,56 @@
+# Blox 4.0 phase 8 step 1: demos (lane blox-8-demos, branch fix/blox-8-demos)
+
+Agent "Blox demos [Opus/high]" (Claude Opus 5.5). Base: fix/blox-5-ide ee40194 (Blox Studio). Built against the Blox
+sources of `E:/Delphi/tms.fnc.blox-4-features/Source` (fix/blox-4-features 4da9466, read only) and Core
+`E:/Delphi/tms.fnc.core-blox-gate` (read only). Scratch: `<scratchpad>/phase8/demos`.
+
+## Plan (written before the first demo change)
+
+Model: the Core 5.0 demos (`tms.fnc.core.demos-theming-rev`): `<framework>/<family>/<demo>`, one shared form unit per
+demo in `Shared Code/Form Unit/<family>/<demo>` (`UDemo.fmx` for FMX, `UDemo.dfm` for VCL and WEB), the shared frame
+`Shared Code/Business Logic/Demo Frame/UDemoFrame` (a copy of Core's: header with crumb, title, description, theme
+family and Light / Dark / Auto, "About this demo" with the README, settings panel on the left with the last action,
+content on the right, `ThemeManager` 'Fluent Light' following the system), a README per demo folder (what it shows,
+the controls, the family) and a root README with the families. Core-demo variant: Delphi, FNC Core and FNC Blox only,
+native chrome that follows the theme in code, every form designer-built (inherited from the frame), code only for
+events and data.
+
+| Family | Demo | FMX | VCL | WEB | LCL | Was |
+|---|---|---|---|---|---|---|
+| Start here | Blox Showcase | yes | yes | yes | - | new |
+| Diagrams | Flowchart | yes | yes | - | layout only | Sample 2 |
+| Diagrams | Navigator | yes | yes | yes | - | Navigator / Navigator Demo |
+| Custom shapes | Draw Custom Block | yes | yes | yes | - | Draw Custom Block / Custom Draw Block |
+| Custom shapes | SVG Custom Block | yes | yes | yes | - | SVG Custom Block / Custom SVG Block |
+| Applications | Blox Studio | yes | - | - | - | FMX/BloxStudio (kept, moved, README) |
+
+Blox Showcase (the flagship): the diagram (Modern look, themed) with the shape library on its left and the overview
+(navigator) under it; the settings panel in sections:
+- Diagram: an order flow (live), an org chart from a dataset (TTMSFNCBloxDatabaseAdapter on a TClientDataSet, follows
+  record changes: "Add an employee"), 5,000 shapes (built in code, the time in the last action); the look (Modern /
+  Classic).
+- Live flowchart: TTMSFNCBloxFlowRunner, Run / Step / Reset, the answer at the decision.
+- Arrange and layout: align / distribute / same size on the selection (Arrange), automatic layout (Layout kind,
+  ApplyLayout), one undo step each.
+- Edit and export: the diagram editor window (TTMSFNCBloxEditor.Execute: edits a copy, OK writes back); export to
+  PNG / SVG / PDF (FMX, VCL; WEB: PDF as a download).
+- Ask AI (FMX and VCL only, no key, no model): a TTMSFNCBloxAI companion made in code under `{$IFNDEF WEBLIB}` (as
+  the Chart Sales Dashboard), linked to the editor (Ask AI button and pane in the editor window); "Explain this
+  diagram" (structure read locally) and "Tidy the layout" work without a model.
+
+Every demo: designer-built form, light and dark, no clipped text at 100 / 150 / 200 %, README.
+
+## Decisions
+
+- LCL: the released LCL demo (Sample 2) becomes Diagrams / Flowchart in the showcase layout (header, settings,
+  content), without theme manager or 4.0 features (LCL has none); it stands for "LCL layout only" of the showcase
+  (one LCL demo, not two copies of the same diagram).
+- The order flow of the showcase is built in code (one routine, as the templates do): the runner needs an end step
+  the Flowchart template does not have, and a diagram in code is what a customer reads to learn the API.
+- The AI companion is made in code on FMX and VCL: the VCL and WEB form file is shared and WEB has no AI.
+
+## Status
+
+Plan committed; work in progress.
+
+## Lessons
