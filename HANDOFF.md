@@ -90,7 +90,7 @@ its project (SVG Custom Block) shows no pictures there unless the files are copi
 - Blox Studio follows the theme: a theme manager on the start page (Fluent, light or dark as the system), and the
   page is built again in the new theme when the theme changes (the Core editor parts take their colours when they
   are built); the recent list takes the theme colours too. A diagram window opens in the theme in effect; a window
-  that is already open should follow by itself since Blox eb4b536, but does not yet: see round 3.
+  that is already open follows by itself since Blox ca0e665 (see round 3).
 - SVG Custom Block: the power is a caption under the converter (a picture block without a picture: its text alone,
   not selectable), no longer text over the picture.
 - Pictures: `blox-studio-fmx-light/dark.png`, `svg-custom-block-fmx/vcl-light/dark.png` in phase8-demos.
@@ -106,17 +106,13 @@ its project (SVG Custom Block) shows no pictures there unless the files are copi
 - Verification against eb4b536: compile FMX / VCL win32 + win64 and WEB, zero warnings and hints from the demo code;
   smoke of the 11 FMX / VCL demos ok; `click --ppi 144 192 --maxsteps 1` of the 11: errors 0, warnings 0, no
   geometry issues; showcase shots retaken (Fluent Light / Dark, low contrast 0): `blox-showcase-fmx/vcl-light/dark.png`.
-- Found, for the Blox lane (not fixable in the demo): the Blox editor window does not follow a theme change made by a
-  theme manager. `TTMSFNCBloxEditorWindow.DoThemeChanged` (FMX.TMSFNCBloxEditor.pas, about line 1658) takes the new
-  theme from `TTMSFNCTheme.EffectiveThemeName(nil)`, which returns '' there, so it skips
-  `SetEditorFormAppearance` and the window keeps its old colours (only some edits repaint grey). Measured in a scratch
-  copy of Blox Studio on the hidden desktop: after the switch `TTMSFNCTheme.Current` = Fluent Dark and
-  `TTMSFNCEditorTools.EditorThemeName(nil)` = Fluent Dark, `EffectiveThemeName(nil)` = '', the diagram form still
-  Fluent Light. `EditorThemeName(nil)` (what the start page uses) gives the right name. Pictures:
-  `blox-studio-live-theme-1-light.png` (start page and a Flowchart window, light) and
-  `blox-studio-live-theme-2-dark.png` (after the switch: the start page is dark, the diagram window stays light).
-  The harness `click` scenarios cannot show this (a shot only holds the windows its own step opened), so the
-  pictures come from that scratch copy (a timer that opens the window, pictures both forms, switches the theme).
+- Blox Studio live theme: with Blox eb4b536 the open diagram window kept its old theme
+  (`TTMSFNCBloxEditorWindow.DoThemeChanged` read `TTMSFNCTheme.EffectiveThemeName(nil)`, empty under a theme
+  manager). Fixed in Blox ca0e665 (it uses `TTMSFNCEditorTools.EditorThemeName`); Blox Studio rebuilt against
+  ca0e665: with a Flowchart window open, light to dark turns the start page and the diagram window dark (both forms
+  Fluent Dark). Pictures: `blox-studio-live-theme-1-light.png`, `blox-studio-live-theme-2-dark.png`, taken from a
+  scratch copy of Blox Studio (a timer that opens the window, pictures both forms, switches the theme), because a
+  harness `click` scenario cannot hold a window across steps. No demo change needed.
 
 ## Decisions for the user
 
