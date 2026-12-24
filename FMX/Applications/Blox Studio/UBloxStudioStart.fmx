@@ -12,4 +12,10 @@ object BloxStudioStartForm: TBloxStudioStartForm
   OnCloseQuery = FormCloseQuery
   OnDestroy = FormDestroy
   DesignerMasterStyle = 0
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    FollowSystem = True
+    Left = 40
+    Top = 500
+  end
 end

@@ -2,21 +2,27 @@ unit UBloxStudioStart;
 
 { The start page of Blox Studio: a new diagram from a template, or a recent one, each in a window of its own. The
   page is built from the editor parts of TMS FNC Core, so it looks like the diagram windows it opens. The recent
-  diagrams are kept in "TMS Blox Studio\recent.txt" in the application data folder of the user. }
+  diagrams are kept in "TMS Blox Studio\recent.txt" in the application data folder of the user.
+  The theme manager gives the application a theme (Fluent, light or dark as the system); the editor parts take their
+  colours when they are built, so the page is built again when the theme changes, and a diagram window opens in the
+  theme in effect. }
 
 interface
 
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.IOUtils, FMX.Types, FMX.Controls, FMX.Forms,
-  FMX.Dialogs, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCEditorsTools, FMX.TMSFNCEditorButton,
-  FMX.TMSFNCEditorPanel, FMX.TMSFNCEditorListView, FMX.TMSFNCBloxTemplates, UBloxStudioDiagram;
+  FMX.Dialogs, FMX.Layouts, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme,
+  FMX.TMSFNCEditorsTools, FMX.TMSFNCEditorButton, FMX.TMSFNCEditorPanel, FMX.TMSFNCEditorListView,
+  FMX.TMSFNCBloxTemplates, UBloxStudioDiagram;
 
 type
   TBloxStudioStartForm = class(TForm)
+    ThemeManager: TTMSFNCThemeManager;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
   private
+    FPage: TLayout;
     FChrome: TTMSFNCEditorChrome;
     FBody: TTMSFNCEditorScrollBody;
     FTemplates: array[TTMSFNCBloxDiagramTemplate] of TTMSFNCEditorButton;
@@ -30,7 +36,9 @@ type
     procedure SaveRecent;
     procedure OpenDiagram(const AFileName: string);
     procedure ShowRecent;
+    procedure BuildPage;
     procedure LayoutPage;
+    procedure ThemeChanged(Sender: TObject);
     function NewWindow: TBloxStudioDiagramForm;
     procedure DoTemplateClick(Sender: TObject);
     procedure DoOpenClick(Sender: TObject);
@@ -52,14 +60,30 @@ const
   ListHeight = 200;
 
 procedure TBloxStudioStartForm.FormCreate(Sender: TObject);
-var
-  t: TTMSFNCBloxDiagramTemplate;
-  b: TTMSFNCEditorButton;
 begin
   FRecent := TStringList.Create;
   LoadRecent;
+  BuildPage;
+  TTMSFNCTheme.AddChangeListener(ThemeChanged);
+end;
 
-  FChrome := TTMSFNCEditorChrome.CreateChromeOn(Self, Self, 'Blox Studio', 'Start a diagram from a template, or open one');
+{ the page in the theme in effect, on a layout of its own that is freed to build it again }
+procedure TBloxStudioStartForm.BuildPage;
+var
+  t: TTMSFNCBloxDiagramTemplate;
+  b: TTMSFNCEditorButton;
+  theme: string;
+begin
+  { the chrome and every part of the page belong to the layout }
+  FChrome := nil;
+  FreeAndNil(FPage);
+  theme := TTMSFNCEditorTools.EditorThemeName(nil);
+  TTMSFNCEditorTools.SetEditorFormAppearance(Self, theme);
+  FPage := TLayout.Create(Self);
+  FPage.Parent := Self;
+  FPage.Align := TAlignLayout.Client;
+  FChrome := TTMSFNCEditorChrome.CreateChromeOn(FPage, FPage, 'Blox Studio',
+    'Start a diagram from a template, or open one', theme);
   FChrome.Footer.Visible := False;
   FBody := FChrome.CreateScrollBody;
   FBody.AddSection('New diagram');
@@ -67,7 +91,7 @@ begin
 
   for t := Low(TTMSFNCBloxDiagramTemplate) to High(TTMSFNCBloxDiagramTemplate) do
   begin
-    b := TTMSFNCEditorButton.Create(Self);
+    b := TTMSFNCEditorButton.Create(FPage);
     b.Parent := FBody.Sections[0];
     if t = dtEmpty then
       b.Text := 'Empty diagram'
@@ -81,24 +105,41 @@ begin
     FTemplates[t] := b;
   end;
 
-  FOpen := TTMSFNCEditorButton.Create(Self);
+  FOpen := TTMSFNCEditorButton.Create(FPage);
   FOpen.Parent := FBody.Sections[1];
   FOpen.Text := 'Open a diagram...';
   FOpen.OnClick := DoOpenClick;
   TTMSFNCEditorTools.SetEditorPrimaryButtonAppearance(FOpen);
 
-  FRecentList := TTMSFNCEditorList.Create(Self);
+  FRecentList := TTMSFNCEditorList.Create(FPage);
   FRecentList.Parent := FBody.Sections[1];
   FRecentList.MultiSelect := False;
   FRecentList.ItemsReadOnly := True;
   FRecentList.OnDoubleClickItem := DoRecentOpen;
+  { the list in the colours of the theme, framed so an empty list shows where the recent diagrams come }
+  TTMSFNCEditorTools.SetEditorItemListAppearance(FRecentList);
+  FRecentList.Appearance.Stroke.Kind := gskSolid;
+  FRecentList.Appearance.Stroke.Color := TTMSFNCEditorTools.EditorColor(ecrDivider, FRecentList);
   ShowRecent;
   LayoutPage;
 end;
 
 procedure TBloxStudioStartForm.FormDestroy(Sender: TObject);
 begin
+  TTMSFNCTheme.RemoveChangeListener(ThemeChanged);
   FRecent.Free;
+end;
+
+{ another theme: the page again, after the theme engine has told every listener (the page is freed in it) }
+procedure TBloxStudioStartForm.ThemeChanged(Sender: TObject);
+begin
+  if not Assigned(FChrome) or SameText(TTMSFNCEditorTools.EditorThemeName(nil), FChrome.ThemeName) then
+    Exit;
+  TThread.ForceQueue(nil,
+    procedure
+    begin
+      BuildPage;
+    end);
 end;
 
 { three template tiles a row; the Open button and the recent diagrams under it }

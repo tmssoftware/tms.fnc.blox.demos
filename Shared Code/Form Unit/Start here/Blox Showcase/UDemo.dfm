@@ -143,7 +143,7 @@ inherited Form1: TForm1
           Top = 0
           Width = 172
           Height = 32
-          Align = alLeft
+          Align = alClient
           AlignWithMargins = True
           Margins.Left = 0
           Margins.Top = 0
@@ -191,7 +191,7 @@ inherited Form1: TForm1
           Top = 0
           Width = 172
           Height = 32
-          Align = alLeft
+          Align = alClient
           AlignWithMargins = True
           Margins.Left = 0
           Margins.Top = 0
@@ -269,7 +269,7 @@ inherited Form1: TForm1
           Top = 0
           Width = 172
           Height = 32
-          Align = alLeft
+          Align = alClient
           AlignWithMargins = True
           Margins.Left = 0
           Margins.Top = 0
@@ -557,7 +557,7 @@ inherited Form1: TForm1
           Top = 0
           Width = 200
           Height = 32
-          Align = alLeft
+          Align = alClient
           Hint = 'The answer at the decision "In stock?"'
           ParentShowHint = False
           ShowHint = True

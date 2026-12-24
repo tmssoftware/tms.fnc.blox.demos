@@ -76,10 +76,25 @@ compile FMX / VCL win32 and win64 and WEB with zero warnings and hints from the 
 on the hidden desktop) of every FMX and VCL demo without an exception; shots in Fluent Light and Fluent Dark with no
 low-contrast text in the showcase (pictures in `<harness results>/blox-4.0-handoffs/phase8-demos/`).
 
-Not run: the LCL compile (the harness checks the LCL packages, not the LCL demos: `lcl_check.py`); the click walk at
-144 / 192 DPI (not part of this step's checks; the forms are laid out with aligned rows and no fixed text widths).
+150 % and 200 %: every FMX and VCL demo opened at 144 and 192 DPI (`democheck click --ppi 144 192 --maxsteps 1`:
+the open, theme and smaller-window checks, no walk): no errors, no warnings, no geometry issues after the fix below
+(the showcase's row combos and the answer combo of the run bar now fill their row, so a narrower window no longer
+pushes them under their button or out of the bar).
+
+Not run: the LCL compile (the harness checks the LCL packages, not the LCL demos: `lcl_check.py`).
 Note for the shots: `democheck shoot` runs the executable from its build folder, so a demo that reads a file next to
 its project (SVG Custom Block) shows no pictures there unless the files are copied beside the build.
+
+### G5 look fixes
+
+- Blox Studio follows the theme: a theme manager on the start page (Fluent, light or dark as the system), and the
+  page is built again in the new theme when the theme changes (the Core editor parts take their colours when they
+  are built); the recent list takes the theme colours too. A diagram window opens in the theme in effect; a window
+  that is already open keeps its theme (the Blox editor window has no live theme switch: a candidate for the Blox
+  lane, not fixable in the demo without rebuilding the editor and losing its undo).
+- SVG Custom Block: the power is a caption under the converter (a picture block without a picture: its text alone,
+  not selectable), no longer text over the picture.
+- Pictures: `blox-studio-fmx-light/dark.png`, `svg-custom-block-fmx/vcl-light/dark.png` in phase8-demos.
 
 ## Decisions for the user
 

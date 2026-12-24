@@ -5,8 +5,8 @@ unit UDemo;
   A solar field drawn with two blocks written for this demo: a solar panel and a converter. Each is a TTMSFNCBloxBlock
   that shows an SVG picture (Picture, loaded from the SVG file next to the project) instead of an outline, keeps its
   proportions (crKeepRatio) and sets its own link points where the cables connect. RegisterElement puts both in the
-  shape library under "Solar energy". The converter shows the sum of the panels: the demo adds up the power of the
-  panels whenever one is added or removed. The cables keep their orange colour under every theme: it is the colour
+  shape library under "Solar energy". The caption under the converter shows the sum of the panels: the demo adds up
+  the power of the panels whenever one is added or removed. The cables keep their orange colour under every theme: it is the colour
   of the subject (demo-colors: the cable lines). }
 
 interface
@@ -38,7 +38,8 @@ uses
   UDemoFrame;
 
 type
-  { a block that shows an SVG picture of the files next to the project instead of an outline }
+  { a block that shows an SVG picture of the files next to the project instead of an outline; without a picture it is
+  a caption: its text alone }
   TPictureBlock = class(TTMSFNCBloxBlock)
   protected
     procedure LoadPicture(const AFileName: string);
@@ -74,6 +75,7 @@ type
     procedure RemovePanelButtonClick(Sender: TObject);
   private
     FConverter: TTMSFNCBloxBlock;
+    FPower: TTMSFNCBloxBlock;
     FPanels: array of TTMSFNCBloxBlock;
     function AddCable(ASource, ATarget: TTMSFNCBloxLinkPoint): TTMSFNCBloxLine;
     procedure BuildField(APanelCount: Integer);
@@ -108,9 +110,9 @@ const
   MaxPanels = 12;
   PanelsPerRow = 3;
   PanelSize = 90;
-  ConverterWidth = 110;
-  { taller than the picture: the power shows under it }
-  ConverterHeight = 150;
+  ConverterSize = 110;
+  PowerWidth = 160;
+  PowerHeight = 28;
   PanelStepX = 170;
   PanelStepY = 150;
   FieldLeft = 60;
@@ -257,14 +259,22 @@ begin
     end;
     prev := FPanels[APanelCount - 1];
     FConverter := TConverterBlock.Create;
-    FConverter.Width := ConverterWidth;
-    FConverter.Height := ConverterHeight;
-    FConverter.Left := prev.Left + (PanelSize - ConverterWidth) / 2;
+    FConverter.Width := ConverterSize;
+    FConverter.Height := ConverterSize;
+    FConverter.Left := prev.Left + (PanelSize - ConverterSize) / 2;
     FConverter.Top := prev.Top + PanelStepY;
-    FConverter.FontSize := 16;
-    FConverter.FontStyle := [xsBold];
-    FConverter.VertAlign := TTMSFNCBloxVertAlign.vaBottom;
     Blox.Blox.Add(FConverter);
+    { the power under the converter: a caption that is not selected or moved on its own }
+    FPower := TPictureBlock.Create;
+    FPower.Width := PowerWidth;
+    FPower.Height := PowerHeight;
+    FPower.Left := FConverter.Left + (ConverterSize - PowerWidth) / 2;
+    FPower.Top := FConverter.Top + ConverterSize + 4;
+    FPower.FontSize := 16;
+    FPower.FontStyle := [xsBold];
+    FPower.Restrictions := FPower.Restrictions + [crNoSelect, crNoLink];
+    FPower.LinkPointStyle := lptNone;
+    Blox.Blox.Add(FPower);
     if Odd((APanelCount - 1) div PanelsPerRow) then
       AddCable(prev.LinkPoints[PanelLeft], FConverter.LinkPoints[ConverterLeft])
     else
@@ -276,7 +286,7 @@ begin
   ShowPower;
 end;
 
-{ the converter shows the sum of the panels, the buttons what can still be done }
+{ the caption under the converter shows the sum of the panels, the buttons what can still be done }
 procedure TForm1.ShowPower;
 var
   I, watts: Integer;
@@ -284,7 +294,7 @@ begin
   watts := 0;
   for I := 0 to Length(FPanels) - 1 do
     watts := watts + PanelWatts[I];
-  FConverter.Text := Format(sKiloWatts, [watts / 1000]);
+  FPower.Text := Format(sKiloWatts, [watts / 1000]);
   AddPanelButton.Enabled := Length(FPanels) < MaxPanels;
   RemovePanelButton.Enabled := Length(FPanels) > 1;
   ShowLastAction(Format(sPower, [Length(FPanels), watts / 1000]));
