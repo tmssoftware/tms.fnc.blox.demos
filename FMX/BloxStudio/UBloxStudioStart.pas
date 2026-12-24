@@ -15,6 +15,7 @@ type
   TBloxStudioStartForm = class(TForm)
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
   private
     FChrome: TTMSFNCEditorChrome;
     FBody: TTMSFNCEditorScrollBody;
@@ -119,6 +120,21 @@ begin
   TTMSFNCEditorTools.PlaceEditorControl(FRecentList, s, TTMSFNCEditorTools.Padding,
     TTMSFNCEditorTools.Padding + TTMSFNCEditorTools.ControlHeight + TTMSFNCEditorTools.Gap, 3 * TileWidth + 2 * TTMSFNCEditorTools.Gap, ListHeight);
   FBody.UpdateLayout;
+end;
+
+{ the start page is the main form: closing it ends Blox Studio, so every diagram window asks to save its changes first;
+  the first Cancel keeps Blox Studio open }
+procedure TBloxStudioStartForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+var
+  I: Integer;
+begin
+  for I := 0 to Screen.FormCount - 1 do
+    if Screen.Forms[I] is TBloxStudioDiagramForm then
+    begin
+      CanClose := TBloxStudioDiagramForm(Screen.Forms[I]).SaveChanges;
+      if not CanClose then
+        Exit;
+    end;
 end;
 
 function TBloxStudioStartForm.RecentFile: string;

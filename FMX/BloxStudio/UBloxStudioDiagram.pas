@@ -19,12 +19,13 @@ type
   private
     FWindow: TTMSFNCBloxEditorWindow;
     FOnClosed: TBloxStudioDiagramClosed;
-    function SaveChanges: Boolean;
     procedure DoReplaceDiagram(Sender: TObject; var AAllow: Boolean);
   public
     constructor Create(AOwner: TComponent); override;
     procedure NewDiagram(ATemplate: TTMSFNCBloxDiagramTemplate);
     procedure OpenFile(const AFileName: string);
+    { asks to save a changed diagram: True when the window may go on (saved or discarded), False on Cancel }
+    function SaveChanges: Boolean;
     property Window: TTMSFNCBloxEditorWindow read FWindow;
     { tells the start page which file the window had, to keep it in the recent diagrams }
     property OnClosed: TBloxStudioDiagramClosed read FOnClosed write FOnClosed;
