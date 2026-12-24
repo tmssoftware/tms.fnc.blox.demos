@@ -3,9 +3,9 @@ unit UBloxStudioStart;
 { The start page of Blox Studio: a new diagram from a template, or a recent one, each in a window of its own. The
   page is built from the editor parts of TMS FNC Core, so it looks like the diagram windows it opens. The recent
   diagrams are kept in "TMS Blox Studio\recent.txt" in the application data folder of the user.
-  The theme manager gives the application a theme (Fluent, light or dark as the system); the editor parts take their
-  colours when they are built, so the page is built again when the theme changes, and a diagram window opens in the
-  theme in effect. }
+  The theme manager gives the application its theme, light or dark as the system. The editor parts of the page
+  take their colours when they are built, so the page is built again when the theme changes; a diagram window
+  (the Blox editor window) follows a theme change by itself. }
 
 interface
 

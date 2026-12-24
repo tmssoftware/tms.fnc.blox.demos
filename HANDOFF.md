@@ -1,7 +1,7 @@
 # Blox 4.0 phase 8 step 1: demos (lane blox-8-demos, branch fix/blox-8-demos)
 
 Agent "Blox demos [Opus/high]" (Claude Opus 5.5). Base: fix/blox-5-ide ee40194 (Blox Studio). Built against the Blox
-sources of `E:/Delphi/tms.fnc.blox-4-features/Source` (fix/blox-4-features 4da9466, read only) and Core
+sources of `E:/Delphi/tms.fnc.blox-4-features/Source` (fix/blox-4-features 4da9466; from round 3 eb4b536, read only) and Core
 `E:/Delphi/tms.fnc.core-blox-gate` (read only). Scratch: `<scratchpad>/phase8/demos`.
 
 ## Plan (written before the first demo change)
@@ -90,11 +90,33 @@ its project (SVG Custom Block) shows no pictures there unless the files are copi
 - Blox Studio follows the theme: a theme manager on the start page (Fluent, light or dark as the system), and the
   page is built again in the new theme when the theme changes (the Core editor parts take their colours when they
   are built); the recent list takes the theme colours too. A diagram window opens in the theme in effect; a window
-  that is already open keeps its theme (the Blox editor window has no live theme switch: a candidate for the Blox
-  lane, not fixable in the demo without rebuilding the editor and losing its undo).
+  that is already open should follow by itself since Blox eb4b536, but does not yet: see round 3.
 - SVG Custom Block: the power is a caption under the converter (a picture block without a picture: its text alone,
   not selectable), no longer text over the picture.
 - Pictures: `blox-studio-fmx-light/dark.png`, `svg-custom-block-fmx/vcl-light/dark.png` in phase8-demos.
+
+### Round 3: Blox final (eb4b536)
+
+- Renames: `lkLayered` / `lkTree` / `lkOrgChart` became `blkLayered` / `blkTree` / `blkOrgChart` (Showcase, Draw
+  Custom Block). No `RouteLines` and no `UndoStack.Undo / Redo / Clear` in the demos; they keep
+  `Presenter.ClearUndoStack` after building a diagram in code (still public: it takes the built diagram as the
+  baseline, which `NewUndoHistory` does not, and the demos want Undo to stop at their own diagram).
+- Blox Studio: no workaround for the diagram windows (there was none); only the comment of the start page changed.
+  The start page is still built again on a theme change (the Core editor parts take their colours when built).
+- Verification against eb4b536: compile FMX / VCL win32 + win64 and WEB, zero warnings and hints from the demo code;
+  smoke of the 11 FMX / VCL demos ok; `click --ppi 144 192 --maxsteps 1` of the 11: errors 0, warnings 0, no
+  geometry issues; showcase shots retaken (Fluent Light / Dark, low contrast 0): `blox-showcase-fmx/vcl-light/dark.png`.
+- Found, for the Blox lane (not fixable in the demo): the Blox editor window does not follow a theme change made by a
+  theme manager. `TTMSFNCBloxEditorWindow.DoThemeChanged` (FMX.TMSFNCBloxEditor.pas, about line 1658) takes the new
+  theme from `TTMSFNCTheme.EffectiveThemeName(nil)`, which returns '' there, so it skips
+  `SetEditorFormAppearance` and the window keeps its old colours (only some edits repaint grey). Measured in a scratch
+  copy of Blox Studio on the hidden desktop: after the switch `TTMSFNCTheme.Current` = Fluent Dark and
+  `TTMSFNCEditorTools.EditorThemeName(nil)` = Fluent Dark, `EffectiveThemeName(nil)` = '', the diagram form still
+  Fluent Light. `EditorThemeName(nil)` (what the start page uses) gives the right name. Pictures:
+  `blox-studio-live-theme-1-light.png` (start page and a Flowchart window, light) and
+  `blox-studio-live-theme-2-dark.png` (after the switch: the start page is dark, the diagram window stays light).
+  The harness `click` scenarios cannot show this (a shot only holds the windows its own step opened), so the
+  pictures come from that scratch copy (a timer that opens the window, pictures both forms, switches the theme).
 
 ## Decisions for the user
 
@@ -106,3 +128,6 @@ its project (SVG Custom Block) shows no pictures there unless the files are copi
   (fixed before the commit of the change).
 - `democheck shoot` runs the exe from its build folder (no work copy): data files next to the project are not
   found there; `click` uses a work copy.
+- A `click` scenario cannot picture a second window across steps (each shot holds only the windows its own step
+  opened, and a window that opens slower than the settle time is missed): for such a picture a scratch copy of the
+  demo with a timer unit, run through `democheck smoke --delay`, works on the hidden desktop.

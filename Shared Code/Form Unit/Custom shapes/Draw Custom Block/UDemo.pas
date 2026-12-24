@@ -333,7 +333,7 @@ end;
 
 procedure TForm1.LayoutButtonClick(Sender: TObject);
 begin
-  Blox.Layout.Kind := lkLayered;
+  Blox.Layout.Kind := blkLayered;
   Blox.Layout.Direction := ldRight;
   Blox.ApplyLayout;
   ShowLastAction(sLaidOut);

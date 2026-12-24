@@ -152,7 +152,7 @@ const
   DiagramOrgChart = 1;
   DiagramLarge = 2;
   { the items of LayoutCombo: a layered flow down and to the right, a tree, an org chart }
-  LayoutKinds: array[0..3] of TTMSFNCBloxLayoutKind = (lkLayered, lkLayered, lkTree, lkOrgChart);
+  LayoutKinds: array[0..3] of TTMSFNCBloxLayoutKind = (blkLayered, blkLayered, blkTree, blkOrgChart);
   LayoutDirections: array[0..3] of TTMSFNCBloxLayoutDirection = (ldDown, ldRight, ldDown, ldDown);
   LayoutFlowDown = 0;
   LayoutOrgChart = 3;
@@ -416,7 +416,7 @@ begin
     DiagramOrgChart:
     begin
       LayoutCombo.ItemIndex := LayoutOrgChart;
-      Blox.Layout.Kind := lkOrgChart;
+      Blox.Layout.Kind := blkOrgChart;
       Blox.Blox.Clear;
       PeopleAdapter.Active := True;
       ShowLastAction(sOrgChart);
