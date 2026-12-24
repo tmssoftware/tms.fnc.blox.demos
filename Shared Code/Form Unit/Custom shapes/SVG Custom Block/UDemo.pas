@@ -5,15 +5,17 @@ unit UDemo;
   A solar field drawn with two blocks written for this demo: a solar panel and a converter. Each is a TTMSFNCBloxBlock
   that shows an SVG picture (Picture, loaded from the SVG file next to the project) instead of an outline, keeps its
   proportions (crKeepRatio) and sets its own link points where the cables connect. RegisterElement puts both in the
-  shape library under "Solar energy". The caption under the converter shows the sum of the panels: the demo adds up
-  the power of the panels whenever one is added or removed. The cables keep their orange colour under every theme: it is the colour
-  of the subject (demo-colors: the cable lines). }
+  shape library under "Solar energy". The caption under the converter shows the sum of the panels in the diagram: the
+  demo counts them again whenever the diagram changes (OnElementInsert, OnElementRemove and OnModified). The power of
+  a panel is the number its text starts with; a panel without one counts as a standard panel. The cables keep their
+  orange colour under every theme: it is the colour of the subject (demo-colors: the cable lines). }
 
 interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Types, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
+  System.SysUtils, System.Types, System.Classes, System.Math, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls,
+  Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCLooks,
   VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCoreTypes, VCL.TMSFNCBloxCoreElement,
   VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxCoreLinkPoint, VCL.TMSFNCBloxCoreTextCell,
@@ -21,7 +23,8 @@ uses
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
+  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Math, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.StdCtrls,
   FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes,
   FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector,
   FMX.TMSFNCBloxCoreTypes, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
@@ -29,7 +32,7 @@ uses
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
+  SysUtils, Types, Classes, Math, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCLooks,
   WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxSelector, WEBLib.TMSFNCBloxCoreTypes, WEBLib.TMSFNCBloxCoreElement,
   WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine, WEBLib.TMSFNCBloxCoreLinkPoint, WEBLib.TMSFNCBloxCoreTextCell,
@@ -74,9 +77,11 @@ type
     procedure AddPanelButtonClick(Sender: TObject);
     procedure RemovePanelButtonClick(Sender: TObject);
   private
-    FConverter: TTMSFNCBloxBlock;
-    FPower: TTMSFNCBloxBlock;
-    FPanels: array of TTMSFNCBloxBlock;
+    FBuilding: Boolean;
+    FPanelCount: Integer;
+    FSummary: string;
+    procedure BloxElementsChange(Sender: TObject; Element: TTMSFNCBloxElement);
+    procedure BloxModified(Sender: TObject);
     function AddCable(ASource, ATarget: TTMSFNCBloxLinkPoint): TTMSFNCBloxLine;
     procedure BuildField(APanelCount: Integer);
     procedure ShowPower;
@@ -119,6 +124,8 @@ const
   FieldTop = 40;
   { the power of a panel, the same every run so the sum is the same too }
   PanelWatts: array[0..MaxPanels - 1] of Integer = (380, 395, 410, 385, 400, 405, 390, 415, 380, 400, 395, 410);
+  { the power of a panel dragged from the shape library }
+  StandardPanelWatts = 400;
 
 resourcestring
   sSolarPanel = 'Solar panel';
@@ -162,6 +169,7 @@ begin
   LoadPicture(SolarPanelFile);
   LinkPointStyle := lptNone;
   VertAlign := TTMSFNCBloxVertAlign.vaBottom;
+  Text := Format(sWatts, [StandardPanelWatts]);
   w := OriginalRect.Right - OriginalRect.Left;
   h := OriginalRect.Bottom - OriginalRect.Top;
   LinkPoints.Clear;
@@ -191,6 +199,9 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  Blox.OnElementInsert := BloxElementsChange;
+  Blox.OnElementRemove := BloxElementsChange;
+  Blox.OnModified := BloxModified;
   BuildField(StartPanels);
   ShowLastAction(sStart);
 end;
@@ -228,12 +239,14 @@ const
   RunsTo: array[Boolean] of Integer = (PanelRight, PanelLeft);
 var
   I, col, row: Integer;
-  p, prev: TTMSFNCBloxBlock;
+  p, prev, converter, power: TTMSFNCBloxBlock;
+  panels: array of TTMSFNCBloxBlock;
 begin
+  FBuilding := True;
   Blox.BeginUpdate;
   try
     Blox.Blox.Clear;
-    SetLength(FPanels, APanelCount);
+    SetLength(panels, APanelCount);
     for I := 0 to APanelCount - 1 do
     begin
       row := I div PanelsPerRow;
@@ -248,66 +261,98 @@ begin
       p.Top := FieldTop + row * PanelStepY;
       p.Text := Format(sWatts, [PanelWatts[I]]);
       Blox.Blox.Add(p);
-      FPanels[I] := p;
+      panels[I] := p;
       if I = 0 then
         Continue;
-      prev := FPanels[I - 1];
+      prev := panels[I - 1];
       if I mod PanelsPerRow <> 0 then
         AddCable(prev.LinkPoints[RunsTo[Odd(row)]], p.LinkPoints[RunsTo[not Odd(row)]])
       else
         AddCable(prev.LinkPoints[RunsTo[Odd(row - 1)]], p.LinkPoints[RunsTo[Odd(row - 1)]]);
     end;
-    prev := FPanels[APanelCount - 1];
-    FConverter := TConverterBlock.Create;
-    FConverter.Width := ConverterSize;
-    FConverter.Height := ConverterSize;
-    FConverter.Left := prev.Left + (PanelSize - ConverterSize) / 2;
-    FConverter.Top := prev.Top + PanelStepY;
-    Blox.Blox.Add(FConverter);
+    prev := panels[APanelCount - 1];
+    converter := TConverterBlock.Create;
+    converter.Width := ConverterSize;
+    converter.Height := ConverterSize;
+    converter.Left := prev.Left + (PanelSize - ConverterSize) / 2;
+    converter.Top := prev.Top + PanelStepY;
+    Blox.Blox.Add(converter);
     { the power under the converter: a caption that is not selected or moved on its own }
-    FPower := TPictureBlock.Create;
-    FPower.Width := PowerWidth;
-    FPower.Height := PowerHeight;
-    FPower.Left := FConverter.Left + (ConverterSize - PowerWidth) / 2;
-    FPower.Top := FConverter.Top + ConverterSize + 4;
-    FPower.FontSize := 16;
-    FPower.FontStyle := [xsBold];
-    FPower.Restrictions := FPower.Restrictions + [crNoSelect, crNoLink];
-    FPower.LinkPointStyle := lptNone;
-    Blox.Blox.Add(FPower);
+    power := TPictureBlock.Create;
+    power.Width := PowerWidth;
+    power.Height := PowerHeight;
+    power.Left := converter.Left + (ConverterSize - PowerWidth) / 2;
+    power.Top := converter.Top + ConverterSize + 4;
+    power.FontSize := 16;
+    power.FontStyle := [xsBold];
+    power.Restrictions := power.Restrictions + [crNoSelect, crNoLink];
+    power.LinkPointStyle := lptNone;
+    Blox.Blox.Add(power);
     if Odd((APanelCount - 1) div PanelsPerRow) then
-      AddCable(prev.LinkPoints[PanelLeft], FConverter.LinkPoints[ConverterLeft])
+      AddCable(prev.LinkPoints[PanelLeft], converter.LinkPoints[ConverterLeft])
     else
-      AddCable(prev.LinkPoints[PanelRight], FConverter.LinkPoints[ConverterRight]);
+      AddCable(prev.LinkPoints[PanelRight], converter.LinkPoints[ConverterRight]);
   finally
     Blox.EndUpdate;
+    FBuilding := False;
   end;
   Blox.Presenter.ClearUndoStack;
   ShowPower;
 end;
 
-{ the caption under the converter shows the sum of the panels, the buttons what can still be done }
+{ the caption under the converter shows the sum of the panels in the diagram, the buttons what can still be done. The
+  panels and the caption are looked up each time: an undo or a paste gives other instances. }
 procedure TForm1.ShowPower;
 var
   I, watts: Integer;
+  b, power: TTMSFNCBloxBlock;
+  summary: string;
 begin
+  if FBuilding or (csDestroying in ComponentState) then
+    Exit;
+  FPanelCount := 0;
   watts := 0;
-  for I := 0 to Length(FPanels) - 1 do
-    watts := watts + PanelWatts[I];
-  FPower.Text := Format(sKiloWatts, [watts / 1000]);
-  AddPanelButton.Enabled := Length(FPanels) < MaxPanels;
-  RemovePanelButton.Enabled := Length(FPanels) > 1;
-  ShowLastAction(Format(sPower, [Length(FPanels), watts / 1000]));
+  power := nil;
+  for I := 0 to Blox.Blox.BlockCount - 1 do
+  begin
+    b := Blox.Blox.Blocks[I];
+    if b.ClassType = TPictureBlock then
+      power := b;
+    if not (b is TSolarPanelBlock) then
+      Continue;
+    Inc(FPanelCount);
+    watts := watts + StrToIntDef(Copy(b.Text, 1, Pos(' ', b.Text + ' ') - 1), StandardPanelWatts);
+  end;
+  if Assigned(power) and (power.Text <> Format(sKiloWatts, [watts / 1000])) then
+    power.Text := Format(sKiloWatts, [watts / 1000]);
+  AddPanelButton.Enabled := FPanelCount < MaxPanels;
+  RemovePanelButton.Enabled := FPanelCount > 1;
+  summary := Format(sPower, [FPanelCount, watts / 1000]);
+  if summary = FSummary then
+    Exit;
+  FSummary := summary;
+  ShowLastAction(summary);
 end;
 
+procedure TForm1.BloxElementsChange(Sender: TObject; Element: TTMSFNCBloxElement);
+begin
+  ShowPower;
+end;
+
+procedure TForm1.BloxModified(Sender: TObject);
+begin
+  ShowPower;
+end;
+
+{ the buttons cable the field again with one panel more or less than the diagram holds }
 procedure TForm1.AddPanelButtonClick(Sender: TObject);
 begin
-  BuildField(Length(FPanels) + 1);
+  BuildField(Min(FPanelCount + 1, MaxPanels));
 end;
 
 procedure TForm1.RemovePanelButtonClick(Sender: TObject);
 begin
-  BuildField(Length(FPanels) - 1);
+  BuildField(Min(FPanelCount - 1, MaxPanels));
 end;
 
 end.

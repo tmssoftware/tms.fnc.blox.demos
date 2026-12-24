@@ -35,6 +35,14 @@ implementation
 
 {$R *.fmx}
 
+const
+  { the room around a diagram that is fitted in the window }
+  FitMargin = 20;
+
+resourcestring
+  sNewDiagramName = 'the new diagram';
+  sSaveChanges = 'Save the changes to %s?';
+
 constructor TBloxStudioDiagramForm.Create(AOwner: TComponent);
 begin
   inherited;
@@ -49,13 +57,13 @@ end;
 procedure TBloxStudioDiagramForm.NewDiagram(ATemplate: TTMSFNCBloxDiagramTemplate);
 begin
   FWindow.NewDiagram(ATemplate);
-  FWindow.Diagram.Presenter.ZoomMoveToFit(20);
+  FWindow.Diagram.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
 procedure TBloxStudioDiagramForm.OpenFile(const AFileName: string);
 begin
   FWindow.OpenFile(AFileName);
-  FWindow.Diagram.Presenter.ZoomMoveToFit(20);
+  FWindow.Diagram.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
 { a changed diagram: Yes saves it (Cancel in the save dialog keeps the window), No discards it, Cancel keeps the
@@ -69,8 +77,8 @@ begin
     Exit;
   name := ExtractFileName(FWindow.FileName);
   if name = '' then
-    name := 'the new diagram';
-  case TDialogServiceSync.MessageDialog(Format('Save the changes to %s?', [name]), TMsgDlgType.mtConfirmation,
+    name := sNewDiagramName;
+  case TDialogServiceSync.MessageDialog(Format(sSaveChanges, [name]), TMsgDlgType.mtConfirmation,
     [TMsgDlgBtn.mbYes, TMsgDlgBtn.mbNo, TMsgDlgBtn.mbCancel], TMsgDlgBtn.mbYes, 0) of
     mrYes:
     begin

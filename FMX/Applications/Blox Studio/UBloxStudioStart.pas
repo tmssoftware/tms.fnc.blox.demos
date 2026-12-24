@@ -40,6 +40,7 @@ type
     procedure LayoutPage;
     procedure ThemeChanged(Sender: TObject);
     function NewWindow: TBloxStudioDiagramForm;
+    function WindowOf(const AFileName: string): TBloxStudioDiagramForm;
     procedure DoTemplateClick(Sender: TObject);
     procedure DoOpenClick(Sender: TObject);
     procedure DoRecentOpen(Sender: TObject; AIndex: Integer; AItem: TTMSFNCEditorListItem; X, Y: Single);
@@ -58,6 +59,19 @@ const
   TileWidth = 216;
   TileHeight = 40;
   ListHeight = 200;
+  { the recent diagrams, in a folder of the application data of the user }
+  StudioFolder = 'TMS Blox Studio';
+  RecentFileName = 'recent.txt';
+
+resourcestring
+  sStudio = 'Blox Studio';
+  sStudioSubTitle = 'Start a diagram from a template, or open one';
+  sNewDiagram = 'New diagram';
+  sRecentDiagrams = 'Recent diagrams';
+  sEmptyDiagram = 'Empty diagram';
+  sOpenDiagram = 'Open a diagram...';
+  sNotOpened = '%s could not be opened: %s';
+  sDiagramFilter = 'Diagrams (*.blox)|*.blox';
 
 procedure TBloxStudioStartForm.FormCreate(Sender: TObject);
 begin
@@ -82,19 +96,18 @@ begin
   FPage := TLayout.Create(Self);
   FPage.Parent := Self;
   FPage.Align := TAlignLayout.Client;
-  FChrome := TTMSFNCEditorChrome.CreateChromeOn(FPage, FPage, 'Blox Studio',
-    'Start a diagram from a template, or open one', theme);
+  FChrome := TTMSFNCEditorChrome.CreateChromeOn(FPage, FPage, sStudio, sStudioSubTitle, theme);
   FChrome.Footer.Visible := False;
   FBody := FChrome.CreateScrollBody;
-  FBody.AddSection('New diagram');
-  FBody.AddSection('Recent diagrams');
+  FBody.AddSection(sNewDiagram);
+  FBody.AddSection(sRecentDiagrams);
 
   for t := Low(TTMSFNCBloxDiagramTemplate) to High(TTMSFNCBloxDiagramTemplate) do
   begin
     b := TTMSFNCEditorButton.Create(FPage);
     b.Parent := FBody.Sections[0];
     if t = dtEmpty then
-      b.Text := 'Empty diagram'
+      b.Text := sEmptyDiagram
     else
       b.Text := TTMSFNCBloxDiagramTemplates.Caption(t);
     b.Hint := TTMSFNCBloxDiagramTemplates.Description(t);
@@ -107,7 +120,7 @@ begin
 
   FOpen := TTMSFNCEditorButton.Create(FPage);
   FOpen.Parent := FBody.Sections[1];
-  FOpen.Text := 'Open a diagram...';
+  FOpen.Text := sOpenDiagram;
   FOpen.OnClick := DoOpenClick;
   TTMSFNCEditorTools.SetEditorPrimaryButtonAppearance(FOpen);
 
@@ -164,23 +177,27 @@ begin
 end;
 
 { the start page is the main form: closing it ends Blox Studio, so every diagram window asks to save its changes first;
-  the first Cancel keeps Blox Studio open }
+  the first Cancel keeps Blox Studio open. The windows are not closed one by one then, so their files go to the recent
+  diagrams here }
 procedure TBloxStudioStartForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
 var
   I: Integer;
+  f: TBloxStudioDiagramForm;
 begin
   for I := 0 to Screen.FormCount - 1 do
     if Screen.Forms[I] is TBloxStudioDiagramForm then
     begin
-      CanClose := TBloxStudioDiagramForm(Screen.Forms[I]).SaveChanges;
+      f := TBloxStudioDiagramForm(Screen.Forms[I]);
+      CanClose := f.SaveChanges;
       if not CanClose then
         Exit;
+      AddRecent(f.Window.FileName);
     end;
 end;
 
 function TBloxStudioStartForm.RecentFile: string;
 begin
-  Result := TPath.Combine(TPath.Combine(TPath.GetHomePath, 'TMS Blox Studio'), 'recent.txt');
+  Result := TPath.Combine(TPath.Combine(TPath.GetHomePath, StudioFolder), RecentFileName);
 end;
 
 procedure TBloxStudioStartForm.LoadRecent;
@@ -262,11 +279,37 @@ begin
   f.Show;
 end;
 
-{ a diagram in a window of its own; a file that cannot be opened is said, and leaves the recent diagrams }
+{ the diagram window that has the file, nil when none has it }
+function TBloxStudioStartForm.WindowOf(const AFileName: string): TBloxStudioDiagramForm;
+var
+  I: Integer;
+begin
+  for I := 0 to Screen.FormCount - 1 do
+    if Screen.Forms[I] is TBloxStudioDiagramForm then
+    begin
+      Result := TBloxStudioDiagramForm(Screen.Forms[I]);
+      if SameText(ExpandFileName(Result.Window.FileName), ExpandFileName(AFileName)) then
+        Exit;
+    end;
+  Result := nil;
+end;
+
+{ a diagram in a window of its own, or the window that has it already brought to the front; a file that cannot be
+  opened is said, and leaves the recent diagrams }
 procedure TBloxStudioStartForm.OpenDiagram(const AFileName: string);
 var
   f: TBloxStudioDiagramForm;
 begin
+  f := WindowOf(AFileName);
+  if Assigned(f) then
+  begin
+    AddRecent(AFileName);
+    if f.WindowState = TWindowState.wsMinimized then
+      f.WindowState := TWindowState.wsNormal;
+    f.Show;
+    f.BringToFront;
+    Exit;
+  end;
   f := NewWindow;
   try
     f.OpenFile(AFileName);
@@ -275,7 +318,7 @@ begin
     begin
       f.Free;
       DropRecent(AFileName);
-      ShowMessage(Format('%s could not be opened: %s', [ExtractFileName(AFileName), E.Message]));
+      ShowMessage(Format(sNotOpened, [ExtractFileName(AFileName), E.Message]));
       Exit;
     end;
   end;
@@ -289,7 +332,7 @@ var
 begin
   od := TOpenDialog.Create(nil);
   try
-    od.Filter := 'Diagrams (*.blox)|*.blox';
+    od.Filter := sDiagramFilter;
     if od.Execute then
       OpenDiagram(od.FileName);
   finally
