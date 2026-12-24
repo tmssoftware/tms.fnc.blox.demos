@@ -1,0 +1,223 @@
+unit UBloxStudioStart;
+
+{ The start page of Blox Studio: a new diagram from a template, or a recent one, each in a window of its own. The
+  page is built from the editor parts of TMS FNC Core, so it looks like the diagram windows it opens. The recent
+  diagrams are kept in "TMS Blox Studio\recent.txt" in the application data folder of the user. }
+
+interface
+
+uses
+  System.SysUtils, System.Classes, System.Types, System.UITypes, System.IOUtils, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.Dialogs, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCEditorsTools, FMX.TMSFNCEditorButton,
+  FMX.TMSFNCEditorPanel, FMX.TMSFNCEditorListView, FMX.TMSFNCBloxTemplates, UBloxStudioDiagram;
+
+type
+  TBloxStudioStartForm = class(TForm)
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+  private
+    FChrome: TTMSFNCEditorChrome;
+    FBody: TTMSFNCEditorScrollBody;
+    FTemplates: array[TTMSFNCBloxDiagramTemplate] of TTMSFNCEditorButton;
+    FOpen: TTMSFNCEditorButton;
+    FRecentList: TTMSFNCEditorList;
+    FRecent: TStringList;
+    function RecentFile: string;
+    procedure LoadRecent;
+    procedure AddRecent(const AFileName: string);
+    procedure ShowRecent;
+    procedure LayoutPage;
+    function NewWindow: TBloxStudioDiagramForm;
+    procedure DoTemplateClick(Sender: TObject);
+    procedure DoOpenClick(Sender: TObject);
+    procedure DoRecentOpen(Sender: TObject; AIndex: Integer; AItem: TTMSFNCEditorListItem; X, Y: Single);
+    procedure DoDiagramClosed(const AFileName: string);
+  end;
+
+var
+  BloxStudioStartForm: TBloxStudioStartForm;
+
+implementation
+
+{$R *.fmx}
+
+const
+  RecentCount = 10;
+  TileWidth = 216;
+  TileHeight = 40;
+  ListHeight = 200;
+
+procedure TBloxStudioStartForm.FormCreate(Sender: TObject);
+var
+  t: TTMSFNCBloxDiagramTemplate;
+  b: TTMSFNCEditorButton;
+begin
+  FRecent := TStringList.Create;
+  LoadRecent;
+
+  FChrome := TTMSFNCEditorChrome.CreateChromeOn(Self, Self, 'Blox Studio', 'Start a diagram from a template, or open one');
+  FChrome.Footer.Visible := False;
+  FBody := FChrome.CreateScrollBody;
+  FBody.AddSection('New diagram');
+  FBody.AddSection('Recent diagrams');
+
+  for t := Low(TTMSFNCBloxDiagramTemplate) to High(TTMSFNCBloxDiagramTemplate) do
+  begin
+    b := TTMSFNCEditorButton.Create(Self);
+    b.Parent := FBody.Sections[0];
+    if t = dtEmpty then
+      b.Text := 'Empty diagram'
+    else
+      b.Text := TTMSFNCBloxDiagramTemplates.Caption(t);
+    b.Hint := TTMSFNCBloxDiagramTemplates.Description(t);
+    b.ShowHint := b.Hint <> '';
+    b.Tag := Ord(t);
+    b.OnClick := DoTemplateClick;
+    TTMSFNCEditorTools.SetEditorSecondaryButtonAppearance(b);
+    FTemplates[t] := b;
+  end;
+
+  FOpen := TTMSFNCEditorButton.Create(Self);
+  FOpen.Parent := FBody.Sections[1];
+  FOpen.Text := 'Open a diagram...';
+  FOpen.OnClick := DoOpenClick;
+  TTMSFNCEditorTools.SetEditorPrimaryButtonAppearance(FOpen);
+
+  FRecentList := TTMSFNCEditorList.Create(Self);
+  FRecentList.Parent := FBody.Sections[1];
+  FRecentList.MultiSelect := False;
+  FRecentList.ItemsReadOnly := True;
+  FRecentList.OnDoubleClickItem := DoRecentOpen;
+  ShowRecent;
+  LayoutPage;
+end;
+
+procedure TBloxStudioStartForm.FormDestroy(Sender: TObject);
+begin
+  FRecent.Free;
+end;
+
+{ three template tiles a row; the Open button and the recent diagrams under it }
+procedure TBloxStudioStartForm.LayoutPage;
+var
+  s: Single;
+  t: TTMSFNCBloxDiagramTemplate;
+  I: Integer;
+begin
+  s := TTMSFNCEditorTools.GetEditorScale(FChrome.Body);
+  I := 0;
+  for t := Low(TTMSFNCBloxDiagramTemplate) to High(TTMSFNCBloxDiagramTemplate) do
+  begin
+    TTMSFNCEditorTools.PlaceEditorControl(FTemplates[t], s, TTMSFNCEditorTools.Padding + (I mod 3) * (TileWidth + TTMSFNCEditorTools.Gap),
+      TTMSFNCEditorTools.Padding + (I div 3) * (TileHeight + TTMSFNCEditorTools.Gap), TileWidth, TileHeight);
+    Inc(I);
+  end;
+  TTMSFNCEditorTools.PlaceEditorControl(FOpen, s, TTMSFNCEditorTools.Padding, TTMSFNCEditorTools.Padding, TileWidth, TTMSFNCEditorTools.ControlHeight);
+  TTMSFNCEditorTools.PlaceEditorControl(FRecentList, s, TTMSFNCEditorTools.Padding,
+    TTMSFNCEditorTools.Padding + TTMSFNCEditorTools.ControlHeight + TTMSFNCEditorTools.Gap, 3 * TileWidth + 2 * TTMSFNCEditorTools.Gap, ListHeight);
+  FBody.UpdateLayout;
+end;
+
+function TBloxStudioStartForm.RecentFile: string;
+begin
+  Result := TPath.Combine(TPath.Combine(TPath.GetHomePath, 'TMS Blox Studio'), 'recent.txt');
+end;
+
+procedure TBloxStudioStartForm.LoadRecent;
+var
+  I: Integer;
+begin
+  if TFile.Exists(RecentFile) then
+    FRecent.LoadFromFile(RecentFile);
+  for I := FRecent.Count - 1 downto 0 do
+    if not TFile.Exists(FRecent[I]) then
+      FRecent.Delete(I);
+end;
+
+procedure TBloxStudioStartForm.AddRecent(const AFileName: string);
+var
+  I: Integer;
+begin
+  if AFileName = '' then
+    Exit;
+  I := FRecent.IndexOf(AFileName);
+  if I >= 0 then
+    FRecent.Delete(I);
+  FRecent.Insert(0, AFileName);
+  while FRecent.Count > RecentCount do
+    FRecent.Delete(FRecent.Count - 1);
+  ForceDirectories(ExtractFilePath(RecentFile));
+  FRecent.SaveToFile(RecentFile);
+  ShowRecent;
+end;
+
+procedure TBloxStudioStartForm.ShowRecent;
+var
+  I: Integer;
+  it: TTMSFNCEditorListItem;
+begin
+  FRecentList.BeginUpdate;
+  try
+    FRecentList.Items.Clear;
+    for I := 0 to FRecent.Count - 1 do
+    begin
+      it := FRecentList.Items.Add;
+      it.Name := ExtractFileName(FRecent[I]);
+      it.NoteText := ExtractFileDir(FRecent[I]);
+      it.DataString := FRecent[I];
+    end;
+  finally
+    FRecentList.EndUpdate;
+  end;
+end;
+
+function TBloxStudioStartForm.NewWindow: TBloxStudioDiagramForm;
+begin
+  Result := TBloxStudioDiagramForm.Create(Application);
+  Result.OnClosed := DoDiagramClosed;
+end;
+
+procedure TBloxStudioStartForm.DoTemplateClick(Sender: TObject);
+var
+  f: TBloxStudioDiagramForm;
+begin
+  f := NewWindow;
+  f.NewDiagram(TTMSFNCBloxDiagramTemplate(TComponent(Sender).Tag));
+  f.Show;
+end;
+
+procedure TBloxStudioStartForm.DoOpenClick(Sender: TObject);
+var
+  od: TOpenDialog;
+  f: TBloxStudioDiagramForm;
+begin
+  od := TOpenDialog.Create(nil);
+  try
+    od.Filter := 'Diagrams (*.blox)|*.blox';
+    if not od.Execute then
+      Exit;
+    f := NewWindow;
+    f.OpenFile(od.FileName);
+    AddRecent(od.FileName);
+    f.Show;
+  finally
+    od.Free;
+  end;
+end;
+
+// a double-click on a recent diagram opens it
+procedure TBloxStudioStartForm.DoRecentOpen(Sender: TObject; AIndex: Integer; AItem: TTMSFNCEditorListItem; X, Y: Single);
+var
+  f: TBloxStudioDiagramForm;
+begin
+  f := NewWindow;
+  f.OpenFile(AItem.DataString);
+  f.Show;
+end;
+
+procedure TBloxStudioStartForm.DoDiagramClosed(const AFileName: string);
+begin
+  AddRecent(AFileName);
+end;
+
+end.

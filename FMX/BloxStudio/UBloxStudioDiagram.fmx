@@ -1,0 +1,13 @@
+object BloxStudioDiagramForm: TBloxStudioDiagramForm
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Blox Studio'
+  ClientHeight = 800
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnClose = FormClose
+  DesignerMasterStyle = 0
+end
