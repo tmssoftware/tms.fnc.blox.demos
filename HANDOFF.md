@@ -29,7 +29,8 @@ Blox Showcase (the flagship): the diagram (Modern look, themed) with the shape l
 - Diagram: an order flow (live), an org chart from a dataset (TTMSFNCBloxDatabaseAdapter on a TClientDataSet, follows
   record changes: "Add an employee"), 5,000 shapes (built in code, the time in the last action); the look (Modern /
   Classic).
-- Live flowchart: TTMSFNCBloxFlowRunner, Run / Step / Reset, the answer at the decision.
+- Live flowchart: TTMSFNCBloxFlowRunner, Run / Step / Reset, the answer at the decision (built as a run bar over the
+  diagram, not in the settings: the settings then fit the panel at 100 % without scrolling).
 - Arrange and layout: align / distribute / same size on the selection (Arrange), automatic layout (Layout kind,
   ApplyLayout), one undo step each.
 - Edit and export: the diagram editor window (TTMSFNCBloxEditor.Execute: edits a copy, OK writes back); export to
@@ -49,8 +50,44 @@ Every demo: designer-built form, light and dark, no clipped text at 100 / 150 / 
   the Flowchart template does not have, and a diagram in code is what a customer reads to learn the API.
 - The AI companion is made in code on FMX and VCL: the VCL and WEB form file is shared and WEB has no AI.
 
+- Draw Custom Block: AND / OR / NOT gates (one TGateBlock base sets the link points; each gate draws its outline),
+  replacing the single AND port of the old demo, with a small circuit built in code.
+- SVG Custom Block: the SVG files sit next to each project; the frame's DemoFile finds them from the folder of the
+  executable up (FMX, VCL), on WEB they are deployed next to the page (`<None Include>` in the .dproj) and loaded
+  with LoadFromURL. The photo background of the old FMX demo (an unsplash JPG) is dropped. The panel power is fixed
+  per panel (no Random), so the sum is the same every run.
+- Settings scroll box only in the showcase (its settings are 544 px high); the other demos fit the panel.
+- The cable colour (orange) of the SVG demo and the own colours of the Flowchart are demo colours (the subject),
+  next to a "Theme colours" choice.
+
 ## Status
 
-Plan committed; work in progress.
+| Demo | FMX | VCL | WEB | LCL |
+|---|---|---|---|---|
+| Start here / Blox Showcase | win32 + win64 ok, smoke ok | win32 + win64 ok, smoke ok | ok | - |
+| Diagrams / Flowchart | ok, smoke ok | ok, smoke ok | - | written, not compiled |
+| Diagrams / Navigator | ok, smoke ok | ok, smoke ok | ok | - |
+| Custom shapes / Draw Custom Block | ok, smoke ok | ok, smoke ok | ok | - |
+| Custom shapes / SVG Custom Block | ok, smoke ok | ok, smoke ok | ok | - |
+| Applications / Blox Studio | ok, smoke ok | - | - | - |
+
+Verification (harness democheck, Delphi 13, Core `tms.fnc.core-blox-gate`, Blox `tms.fnc.blox-4-features/Source`):
+compile FMX / VCL win32 and win64 and WEB with zero warnings and hints from the demo code; smoke (open, load, close
+on the hidden desktop) of every FMX and VCL demo without an exception; shots in Fluent Light and Fluent Dark with no
+low-contrast text in the showcase (pictures in `<harness results>/blox-4.0-handoffs/phase8-demos/`).
+
+Not run: the LCL compile (the harness checks the LCL packages, not the LCL demos: `lcl_check.py`); the click walk at
+144 / 192 DPI (not part of this step's checks; the forms are laid out with aligned rows and no fixed text widths).
+Note for the shots: `democheck shoot` runs the executable from its build folder, so a demo that reads a file next to
+its project (SVG Custom Block) shows no pictures there unless the files are copied beside the build.
+
+## Decisions for the user
+
+- None. Blox Studio stays FMX only, as it was built (a VCL or WEB copy was not part of this step).
 
 ## Lessons
+
+- A reflow script over `{$IFDEF}` blocks must be limited to the uses clause: it also caught a type block
+  (fixed before the commit of the change).
+- `democheck shoot` runs the exe from its build folder (no work copy): data files next to the project are not
+  found there; `click` uses a work copy.

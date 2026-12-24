@@ -98,16 +98,19 @@ const
   SolarCategory = 'Solar energy';
   SolarPanelFile = 'solar-panel.svg';
   ConverterFile = 'electric-meter.svg';
-  { the link points of a panel (its left and right side) and of the converter (its top) }
+  { the link points of a panel and of the converter: its left and right side }
   PanelLeft = 0;
   PanelRight = 1;
-  ConverterTop = 0;
+  ConverterLeft = 1;
+  ConverterRight = 2;
   { the field: panels in rows of three, snaking left to right and back }
   StartPanels = 6;
   MaxPanels = 12;
   PanelsPerRow = 3;
   PanelSize = 90;
-  ConverterSize = 110;
+  ConverterWidth = 110;
+  { taller than the picture: the power shows under it }
+  ConverterHeight = 150;
   PanelStepX = 170;
   PanelStepY = 150;
   FieldLeft = 60;
@@ -215,13 +218,14 @@ begin
   Blox.Blox.Add(Result);
 end;
 
-{ the panels in rows of three, each row the other way round, cabled one after the other to the converter under them:
-  a cable leaves a panel on the side its row runs to; at the end of a row it goes down to the same side of the next }
+{ the panels in rows of three, each row the other way round, cabled one after the other: a cable leaves a panel on
+  the side its row runs to; at the end of a row it goes down to the same side of the next. The converter stands under
+  the last panel and takes the cable on that same side. }
 procedure TForm1.BuildField(APanelCount: Integer);
 const
   RunsTo: array[Boolean] of Integer = (PanelRight, PanelLeft);
 var
-  I, col, row, rows: Integer;
+  I, col, row: Integer;
   p, prev: TTMSFNCBloxBlock;
 begin
   Blox.BeginUpdate;
@@ -251,17 +255,20 @@ begin
       else
         AddCable(prev.LinkPoints[RunsTo[Odd(row - 1)]], p.LinkPoints[RunsTo[Odd(row - 1)]]);
     end;
-    rows := (APanelCount + PanelsPerRow - 1) div PanelsPerRow;
+    prev := FPanels[APanelCount - 1];
     FConverter := TConverterBlock.Create;
-    FConverter.Width := ConverterSize;
-    FConverter.Height := ConverterSize;
-    FConverter.Left := FieldLeft + ((PanelsPerRow - 1) * PanelStepX + PanelSize - ConverterSize) / 2;
-    FConverter.Top := FieldTop + rows * PanelStepY;
+    FConverter.Width := ConverterWidth;
+    FConverter.Height := ConverterHeight;
+    FConverter.Left := prev.Left + (PanelSize - ConverterWidth) / 2;
+    FConverter.Top := prev.Top + PanelStepY;
     FConverter.FontSize := 16;
     FConverter.FontStyle := [xsBold];
+    FConverter.VertAlign := TTMSFNCBloxVertAlign.vaBottom;
     Blox.Blox.Add(FConverter);
-    prev := FPanels[APanelCount - 1];
-    AddCable(prev.LinkPoints[RunsTo[Odd((APanelCount - 1) div PanelsPerRow)]], FConverter.LinkPoints[ConverterTop]);
+    if Odd((APanelCount - 1) div PanelsPerRow) then
+      AddCable(prev.LinkPoints[PanelLeft], FConverter.LinkPoints[ConverterLeft])
+    else
+      AddCable(prev.LinkPoints[PanelRight], FConverter.LinkPoints[ConverterRight]);
   finally
     Blox.EndUpdate;
   end;
