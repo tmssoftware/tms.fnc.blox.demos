@@ -1,22 +1,26 @@
 unit UBloxStudioDiagram;
 
 { One diagram of Blox Studio: the diagram editor window of TMS FNC Blox (TTMSFNCBloxEditorWindow) on a form of its
-  own, without a control, so New, Open and Save work on files. }
+  own, without a control, so New, Open and Save work on files. A changed diagram is not lost: closing the window, New
+  and Open ask to save it first (Yes saves, No discards, Cancel keeps the window as it is). }
 
 interface
 
 uses
-  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.TMSFNCEditorsTools,
-  FMX.TMSFNCBloxTemplates, FMX.TMSFNCBloxEditor;
+  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.DialogService.Sync,
+  FMX.TMSFNCEditorsTools, FMX.TMSFNCBloxTemplates, FMX.TMSFNCBloxEditor;
 
 type
   TBloxStudioDiagramClosed = procedure(const AFileName: string) of object;
 
   TBloxStudioDiagramForm = class(TForm)
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
   private
     FWindow: TTMSFNCBloxEditorWindow;
     FOnClosed: TBloxStudioDiagramClosed;
+    function SaveChanges: Boolean;
+    procedure DoReplaceDiagram(Sender: TObject; var AAllow: Boolean);
   public
     constructor Create(AOwner: TComponent); override;
     procedure NewDiagram(ATemplate: TTMSFNCBloxDiagramTemplate);
@@ -36,6 +40,7 @@ begin
   FWindow := TTMSFNCBloxEditorWindow.Create(Self);
   FWindow.Init(nil);
   FWindow.BuildOn(Self);
+  FWindow.OnReplaceDiagram := DoReplaceDiagram;
   TTMSFNCEditorTools.FitEditorFormToWorkArea(Self);
   FWindow.Layout;
 end;
@@ -50,6 +55,42 @@ procedure TBloxStudioDiagramForm.OpenFile(const AFileName: string);
 begin
   FWindow.OpenFile(AFileName);
   FWindow.Diagram.Presenter.ZoomMoveToFit(20);
+end;
+
+{ a changed diagram: Yes saves it (Cancel in the save dialog keeps the window), No discards it, Cancel keeps the
+  window as it is; True when the window may go on }
+function TBloxStudioDiagramForm.SaveChanges: Boolean;
+var
+  name: string;
+begin
+  Result := not FWindow.Modified;
+  if Result then
+    Exit;
+  name := ExtractFileName(FWindow.FileName);
+  if name = '' then
+    name := 'the new diagram';
+  case TDialogServiceSync.MessageDialog(Format('Save the changes to %s?', [name]), TMsgDlgType.mtConfirmation,
+    [TMsgDlgBtn.mbYes, TMsgDlgBtn.mbNo, TMsgDlgBtn.mbCancel], TMsgDlgBtn.mbYes, 0) of
+    mrYes:
+    begin
+      if FWindow.FileName <> '' then
+        FWindow.SaveFile(FWindow.FileName)
+      else
+        FWindow.ExecuteCommand(becSave);
+      Result := not FWindow.Modified;
+    end;
+    mrNo: Result := True;
+  end;
+end;
+
+procedure TBloxStudioDiagramForm.DoReplaceDiagram(Sender: TObject; var AAllow: Boolean);
+begin
+  AAllow := SaveChanges;
+end;
+
+procedure TBloxStudioDiagramForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+begin
+  CanClose := SaveChanges;
 end;
 
 procedure TBloxStudioDiagramForm.FormClose(Sender: TObject; var Action: TCloseAction);

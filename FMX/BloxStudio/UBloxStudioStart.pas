@@ -25,6 +25,9 @@ type
     function RecentFile: string;
     procedure LoadRecent;
     procedure AddRecent(const AFileName: string);
+    procedure DropRecent(const AFileName: string);
+    procedure SaveRecent;
+    procedure OpenDiagram(const AFileName: string);
     procedure ShowRecent;
     procedure LayoutPage;
     function NewWindow: TBloxStudioDiagramForm;
@@ -146,6 +149,22 @@ begin
   FRecent.Insert(0, AFileName);
   while FRecent.Count > RecentCount do
     FRecent.Delete(FRecent.Count - 1);
+  SaveRecent;
+end;
+
+procedure TBloxStudioStartForm.DropRecent(const AFileName: string);
+var
+  I: Integer;
+begin
+  I := FRecent.IndexOf(AFileName);
+  if I < 0 then
+    Exit;
+  FRecent.Delete(I);
+  SaveRecent;
+end;
+
+procedure TBloxStudioStartForm.SaveRecent;
+begin
   ForceDirectories(ExtractFilePath(RecentFile));
   FRecent.SaveToFile(RecentFile);
   ShowRecent;
@@ -186,33 +205,52 @@ begin
   f.Show;
 end;
 
+{ a diagram in a window of its own; a file that cannot be opened is said, and leaves the recent diagrams }
+procedure TBloxStudioStartForm.OpenDiagram(const AFileName: string);
+var
+  f: TBloxStudioDiagramForm;
+begin
+  f := NewWindow;
+  try
+    f.OpenFile(AFileName);
+  except
+    on E: Exception do
+    begin
+      f.Free;
+      DropRecent(AFileName);
+      ShowMessage(Format('%s could not be opened: %s', [ExtractFileName(AFileName), E.Message]));
+      Exit;
+    end;
+  end;
+  AddRecent(AFileName);
+  f.Show;
+end;
+
 procedure TBloxStudioStartForm.DoOpenClick(Sender: TObject);
 var
   od: TOpenDialog;
-  f: TBloxStudioDiagramForm;
 begin
   od := TOpenDialog.Create(nil);
   try
     od.Filter := 'Diagrams (*.blox)|*.blox';
-    if not od.Execute then
-      Exit;
-    f := NewWindow;
-    f.OpenFile(od.FileName);
-    AddRecent(od.FileName);
-    f.Show;
+    if od.Execute then
+      OpenDiagram(od.FileName);
   finally
     od.Free;
   end;
 end;
 
-// a double-click on a recent diagram opens it
+// a double-click on a recent diagram opens it, after the click: a file that cannot be opened leaves the list
 procedure TBloxStudioStartForm.DoRecentOpen(Sender: TObject; AIndex: Integer; AItem: TTMSFNCEditorListItem; X, Y: Single);
 var
-  f: TBloxStudioDiagramForm;
+  f: string;
 begin
-  f := NewWindow;
-  f.OpenFile(AItem.DataString);
-  f.Show;
+  f := AItem.DataString;
+  TThread.ForceQueue(nil,
+    procedure
+    begin
+      OpenDiagram(f);
+    end);
 end;
 
 procedure TBloxStudioStartForm.DoDiagramClosed(const AFileName: string);

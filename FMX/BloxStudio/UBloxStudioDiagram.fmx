@@ -9,5 +9,6 @@ object BloxStudioDiagramForm: TBloxStudioDiagramForm
   FormFactor.Height = 480
   FormFactor.Devices = [Desktop]
   OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
   DesignerMasterStyle = 0
 end
