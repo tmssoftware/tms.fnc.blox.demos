@@ -12,16 +12,16 @@ interface
 uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, System.IOUtils, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls,
-  Vcl.ExtCtrls, VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes,
-  VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCoreTypes,
+  Vcl.ExtCtrls, VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
+  VCL.TMSFNCTheme, VCL.TMSFNCLooks, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCoreTypes,
   VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.IOUtils, FMX.Types, FMX.Controls, FMX.Forms,
-  FMX.StdCtrls, FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCTheme, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxCoreTypes, FMX.TMSFNCBloxCoreElement,
+  FMX.StdCtrls, FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCUtils,
+  FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCLooks,
+  FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxCoreTypes, FMX.TMSFNCBloxCoreElement,
   FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
   {$ENDIF}
   UDemoFrame;
@@ -152,13 +152,12 @@ begin
     Blox.Blox.Clear;
     start := AddStep(TTMSFNCBloxFlowTerminalBlock, 'Start', 60, 20, terminalColor);
     edit := AddStep(TTMSFNCBloxFlowActionBlock, 'Edit the video', 60, 110, actionColor);
-    size := AddStep(TTMSFNCBloxFlowDecisionBlock, 'Smaller than 2 GB?', 60, 200, decisionColor);
+    size := AddStep(TTMSFNCBloxFlowDecisionBlock, 'Smaller than 2 GB?', 60, 190, decisionColor);
     compress := AddStep(TTMSFNCBloxFlowActionBlock, 'Compress the video', 310, 200, actionColor);
     choose := AddStep(TTMSFNCBloxFlowActionBlock, 'Choose the file', 60, 310, actionColor);
     title := AddStep(TTMSFNCBloxFlowActionBlock, 'Add a title and tags', 60, 400, actionColor);
     upload := AddStep(TTMSFNCBloxFlowTerminalBlock, 'Upload', 60, 490, terminalColor);
     size.Height := 76;
-    size.Top := 190;
     AddFlow(start, edit, lpBottom, lpTop);
     AddFlow(edit, size, lpBottom, lpTop);
     AddFlow(size, compress, lpRight, lpLeft, sNo);

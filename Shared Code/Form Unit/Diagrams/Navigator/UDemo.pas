@@ -2,30 +2,31 @@ unit UDemo;
 
 { TMS FNC Blox - Navigator
 
-  A release pipeline larger than the window, and a TTMSFNCBloxNavigator linked to the diagram (BloxControl): it shows
-  the whole diagram with a frame around the part in view. Drag the frame or click in the overview to move there; the
-  wheel and the zoom buttons zoom the diagram and the frame follows. The shape library (TTMSFNCBloxSelector) sits
-  under the overview. }
+  A release pipeline larger than the window, and a TTMSFNCBloxNavigator linked to the diagram (BloxControl): it
+  shows the whole diagram with a frame around the part in view. Drag the frame or click in the overview to move
+  there; the zoom buttons and Ctrl with the wheel zoom the diagram and the frame follows. The shape library
+  (TTMSFNCBloxSelector) sits under the overview. }
 
 interface
 
 uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector,
-  VCL.TMSFNCBloxNavigator, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine,
+  VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCLooks, VCL.TMSFNCBloxControl,
+  VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxNavigator, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock,
+  VCL.TMSFNCBloxCoreLine,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
-  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation,
-  FMX.TMSFNCTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector,
-  FMX.TMSFNCBloxNavigator, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
+  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxNavigator,
+  FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCLooks, WEBLib.TMSFNCBloxControl,
   WEBLib.TMSFNCBloxSelector, WEBLib.TMSFNCBloxNavigator, WEBLib.TMSFNCBloxCoreElement, WEBLib.TMSFNCBloxCoreBlock,
   WEBLib.TMSFNCBloxCoreLine,
   {$ENDIF}
@@ -36,8 +37,9 @@ type
     ViewCaption: TDemoLabel;
     ZoomRow: TDemoBox;
     ZoomOutButton: TDemoButton;
-    ZoomFitButton: TDemoButton;
     ZoomInButton: TDemoButton;
+    FitRow: TDemoBox;
+    ZoomFitButton: TDemoButton;
     ActualSizeButton: TDemoButton;
     DiagramCaption: TDemoLabel;
     DiagramRow: TDemoBox;
@@ -84,7 +86,8 @@ uses
 const
   { the stages of the pipeline (a column each) and the tasks of every stage, top to bottom }
   Stages: array[0..5] of string = ('Plan', 'Build', 'Test', 'Review', 'Release', 'Monitor');
-  Tasks: array[0..5, 0..4] of string = (
+  TaskCount = 5;
+  Tasks: array[0..5, 0..TaskCount - 1] of string = (
     ('Gather requests', 'Size the work', 'Set the scope', 'Plan the sprint', 'Assign owners'),
     ('Write the code', 'Write the tests', 'Update the docs', 'Merge the branch', 'Nightly build'),
     ('Unit tests', 'Integration tests', 'Interface walk', 'Speed check', 'Fix the findings'),
@@ -163,7 +166,7 @@ begin
       if Assigned(prevStage) then
         AddFlow(prevStage, stage, lpRight, lpLeft);
       prevTask := stage;
-      for t := Low(Tasks[s]) to High(Tasks[s]) do
+      for t := 0 to TaskCount - 1 do
       begin
         task := AddShape(TTMSFNCBloxFlowActionBlock, Tasks[s, t], s, t + 1);
         AddFlow(prevTask, task, lpBottom, lpTop);

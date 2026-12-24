@@ -14,24 +14,25 @@ interface
 uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl,
-  VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCoreTypes, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock,
-  VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxCoreLinkPoint, VCL.TMSFNCBloxUIRegistration,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCLooks,
+  VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCoreTypes, VCL.TMSFNCBloxCoreElement,
+  VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxCoreLinkPoint, VCL.TMSFNCBloxCoreTextCell,
+  VCL.TMSFNCBloxUIRegistration,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
-  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation,
-  FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCBloxControl,
-  FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxCoreTypes, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock,
-  FMX.TMSFNCBloxCoreLine, FMX.TMSFNCBloxCoreLinkPoint, FMX.TMSFNCBloxUIRegistration,
+  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes,
+  FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector,
+  FMX.TMSFNCBloxCoreTypes, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
+  FMX.TMSFNCBloxCoreLinkPoint, FMX.TMSFNCBloxCoreTextCell, FMX.TMSFNCBloxUIRegistration,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCLooks,
   WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxSelector, WEBLib.TMSFNCBloxCoreTypes, WEBLib.TMSFNCBloxCoreElement,
-  WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine, WEBLib.TMSFNCBloxCoreLinkPoint,
+  WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine, WEBLib.TMSFNCBloxCoreLinkPoint, WEBLib.TMSFNCBloxCoreTextCell,
   WEBLib.TMSFNCBloxUIRegistration,
   {$ENDIF}
   UDemoFrame;
@@ -97,15 +98,16 @@ const
   SolarCategory = 'Solar energy';
   SolarPanelFile = 'solar-panel.svg';
   ConverterFile = 'electric-meter.svg';
-  { the link points of a panel and of the converter }
-  PanelIn = 0;
-  PanelOut = 1;
-  ConverterIn = 1;
+  { the link points of a panel (its left and right side) and of the converter (its top) }
+  PanelLeft = 0;
+  PanelRight = 1;
+  ConverterTop = 0;
   { the field: panels in rows of three, snaking left to right and back }
   StartPanels = 6;
   MaxPanels = 12;
   PanelsPerRow = 3;
   PanelSize = 90;
+  ConverterSize = 110;
   PanelStepX = 170;
   PanelStepY = 150;
   FieldLeft = 60;
@@ -154,7 +156,7 @@ begin
   Restrictions := Restrictions + [crKeepRatio];
   LoadPicture(SolarPanelFile);
   LinkPointStyle := lptNone;
-  VertAlign := vaBottom;
+  VertAlign := TTMSFNCBloxVertAlign.vaBottom;
   w := OriginalRect.Right - OriginalRect.Left;
   h := OriginalRect.Bottom - OriginalRect.Top;
   LinkPoints.Clear;
@@ -213,11 +215,14 @@ begin
   Blox.Blox.Add(Result);
 end;
 
-{ the panels in rows of three, each row the other way round, cabled one after the other to the converter under them }
+{ the panels in rows of three, each row the other way round, cabled one after the other to the converter under them:
+  a cable leaves a panel on the side its row runs to; at the end of a row it goes down to the same side of the next }
 procedure TForm1.BuildField(APanelCount: Integer);
+const
+  RunsTo: array[Boolean] of Integer = (PanelRight, PanelLeft);
 var
-  I, col, row: Integer;
-  p: TTMSFNCBloxBlock;
+  I, col, row, rows: Integer;
+  p, prev: TTMSFNCBloxBlock;
 begin
   Blox.BeginUpdate;
   try
@@ -232,22 +237,31 @@ begin
       p := TSolarPanelBlock.Create;
       p.Width := PanelSize;
       p.Height := PanelSize;
+      p.FontSize := 14;
       p.Left := FieldLeft + col * PanelStepX;
       p.Top := FieldTop + row * PanelStepY;
       p.Text := Format(sWatts, [PanelWatts[I]]);
       Blox.Blox.Add(p);
       FPanels[I] := p;
-      if I > 0 then
-        AddCable(FPanels[I - 1].LinkPoints[PanelOut], p.LinkPoints[PanelIn]);
+      if I = 0 then
+        Continue;
+      prev := FPanels[I - 1];
+      if I mod PanelsPerRow <> 0 then
+        AddCable(prev.LinkPoints[RunsTo[Odd(row)]], p.LinkPoints[RunsTo[not Odd(row)]])
+      else
+        AddCable(prev.LinkPoints[RunsTo[Odd(row - 1)]], p.LinkPoints[RunsTo[Odd(row - 1)]]);
     end;
+    rows := (APanelCount + PanelsPerRow - 1) div PanelsPerRow;
     FConverter := TConverterBlock.Create;
-    FConverter.Width := 110;
-    FConverter.Height := 110;
-    FConverter.Left := FieldLeft + PanelsPerRow * PanelStepX + 40;
-    FConverter.Top := FieldTop + (((APanelCount - 1) div PanelsPerRow) * PanelStepY) div 2;
+    FConverter.Width := ConverterSize;
+    FConverter.Height := ConverterSize;
+    FConverter.Left := FieldLeft + ((PanelsPerRow - 1) * PanelStepX + PanelSize - ConverterSize) / 2;
+    FConverter.Top := FieldTop + rows * PanelStepY;
+    FConverter.FontSize := 16;
+    FConverter.FontStyle := [xsBold];
     Blox.Blox.Add(FConverter);
-    if APanelCount > 0 then
-      AddCable(FPanels[APanelCount - 1].LinkPoints[PanelOut], FConverter.LinkPoints[ConverterIn]);
+    prev := FPanels[APanelCount - 1];
+    AddCable(prev.LinkPoints[RunsTo[Odd((APanelCount - 1) div PanelsPerRow)]], FConverter.LinkPoints[ConverterTop]);
   finally
     Blox.EndUpdate;
   end;

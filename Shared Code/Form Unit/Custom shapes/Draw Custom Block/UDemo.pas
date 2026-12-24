@@ -13,44 +13,51 @@ interface
 uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector,
-  VCL.TMSFNCBloxCoreTypes, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine,
-  VCL.TMSFNCBloxCoreLinkPoint, VCL.TMSFNCBloxUIRegistration, VCL.TMSFNCBloxLayout,
+  VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCLooks, VCL.TMSFNCBloxControl,
+  VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCoreTypes, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock,
+  VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxCoreLinkPoint, VCL.TMSFNCBloxUIRegistration, VCL.TMSFNCBloxLayout,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
-  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation,
-  FMX.TMSFNCTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector,
-  FMX.TMSFNCBloxCoreTypes, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
-  FMX.TMSFNCBloxCoreLinkPoint, FMX.TMSFNCBloxUIRegistration, FMX.TMSFNCBloxLayout,
+  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxCoreTypes,
+  FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine, FMX.TMSFNCBloxCoreLinkPoint,
+  FMX.TMSFNCBloxUIRegistration, FMX.TMSFNCBloxLayout,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCLooks, WEBLib.TMSFNCBloxControl,
   WEBLib.TMSFNCBloxSelector, WEBLib.TMSFNCBloxCoreTypes, WEBLib.TMSFNCBloxCoreElement, WEBLib.TMSFNCBloxCoreBlock,
   WEBLib.TMSFNCBloxCoreLine, WEBLib.TMSFNCBloxCoreLinkPoint, WEBLib.TMSFNCBloxUIRegistration, WEBLib.TMSFNCBloxLayout,
   {$ENDIF}
   UDemoFrame;
 
 type
+  { a logic gate: its inputs on the left, its output on the right (the last link point) }
+  TGateBlock = class(TTMSFNCBloxBlock)
+  protected
+    function GateSize(out AWidth, AHeight: Double): Boolean;
+    procedure SetGateLinks(AInputs: Integer);
+  end;
+
   { an AND gate: two inputs, a flat back and a round front, one output }
-  TAndGateBlock = class(TTMSFNCBloxBlock)
+  TAndGateBlock = class(TGateBlock)
   public
     constructor Create; override;
     procedure GetBlockPath(APath: TTMSFNCBloxPath; ADrawer: TTMSFNCBloxBlockDrawer); override;
   end;
 
   { an OR gate: two inputs, a curved back and a pointed front, one output }
-  TOrGateBlock = class(TTMSFNCBloxBlock)
+  TOrGateBlock = class(TGateBlock)
   public
     constructor Create; override;
     procedure GetBlockPath(APath: TTMSFNCBloxPath; ADrawer: TTMSFNCBloxBlockDrawer); override;
   end;
 
   { a NOT gate: one input, a triangle with a bubble, one output }
-  TNotGateBlock = class(TTMSFNCBloxBlock)
+  TNotGateBlock = class(TGateBlock)
   public
     constructor Create; override;
     procedure GetBlockPath(APath: TTMSFNCBloxPath; ADrawer: TTMSFNCBloxBlockDrawer); override;
@@ -120,26 +127,41 @@ resourcestring
   sCleared = 'The diagram is empty: drag gates from the shape library';
   sStart = 'Drag a gate from the shape library, or add one with the buttons.';
 
-function GateSize(ABlock: TTMSFNCBloxBlock; out AWidth, AHeight: Double): Boolean;
+{ TGateBlock }
+
+{ the size of the gate in its own coordinates (OriginalRect): the path and the link points scale with the block }
+function TGateBlock.GateSize(out AWidth, AHeight: Double): Boolean;
 begin
-  AWidth := ABlock.OriginalRect.Right - ABlock.OriginalRect.Left;
-  AHeight := ABlock.OriginalRect.Bottom - ABlock.OriginalRect.Top;
+  AWidth := OriginalRect.Right - OriginalRect.Left;
+  AHeight := OriginalRect.Bottom - OriginalRect.Top;
   Result := (AWidth > 0) and (AHeight > 0);
+end;
+
+{ one input in the middle of the left side, or two at a quarter and three quarters; the output in the middle of the
+  right side }
+procedure TGateBlock.SetGateLinks(AInputs: Integer);
+var
+  w, h: Double;
+begin
+  if not GateSize(w, h) then
+    Exit;
+  LinkPoints.Clear;
+  if AInputs = 1 then
+    LinkPoints.AddLink(0, h / 2, aoLeft)
+  else
+  begin
+    LinkPoints.AddLink(0, h / 4, aoLeft);
+    LinkPoints.AddLink(0, 3 * h / 4, aoLeft);
+  end;
+  LinkPoints.AddLink(w, h / 2, aoRight);
 end;
 
 { TAndGateBlock }
 
 constructor TAndGateBlock.Create;
-var
-  w, h: Double;
 begin
   inherited;
-  if not GateSize(Self, w, h) then
-    Exit;
-  LinkPoints.Clear;
-  LinkPoints.AddLink(0, h / 4, aoLeft);
-  LinkPoints.AddLink(0, 3 * h / 4, aoLeft);
-  LinkPoints.AddLink(w, h / 2, aoRight);
+  SetGateLinks(2);
 end;
 
 procedure TAndGateBlock.GetBlockPath(APath: TTMSFNCBloxPath; ADrawer: TTMSFNCBloxBlockDrawer);
@@ -148,7 +170,7 @@ var
 begin
   inherited;
   APath.Reset;
-  if not GateSize(Self, w, h) then
+  if not GateSize(w, h) then
     Exit;
   APath.AddLine(0, h / 4, w / 4, h / 4);
   APath.CloseFigure(False);
@@ -166,16 +188,9 @@ end;
 { TOrGateBlock }
 
 constructor TOrGateBlock.Create;
-var
-  w, h: Double;
 begin
   inherited;
-  if not GateSize(Self, w, h) then
-    Exit;
-  LinkPoints.Clear;
-  LinkPoints.AddLink(0, h / 4, aoLeft);
-  LinkPoints.AddLink(0, 3 * h / 4, aoLeft);
-  LinkPoints.AddLink(w, h / 2, aoRight);
+  SetGateLinks(2);
 end;
 
 procedure TOrGateBlock.GetBlockPath(APath: TTMSFNCBloxPath; ADrawer: TTMSFNCBloxBlockDrawer);
@@ -184,7 +199,7 @@ var
 begin
   inherited;
   APath.Reset;
-  if not GateSize(Self, w, h) then
+  if not GateSize(w, h) then
     Exit;
   APath.AddLine(0, h / 4, 0.3 * w, h / 4);
   APath.CloseFigure(False);
@@ -201,15 +216,9 @@ end;
 { TNotGateBlock }
 
 constructor TNotGateBlock.Create;
-var
-  w, h: Double;
 begin
   inherited;
-  if not GateSize(Self, w, h) then
-    Exit;
-  LinkPoints.Clear;
-  LinkPoints.AddLink(0, h / 2, aoLeft);
-  LinkPoints.AddLink(w, h / 2, aoRight);
+  SetGateLinks(1);
 end;
 
 procedure TNotGateBlock.GetBlockPath(APath: TTMSFNCBloxPath; ADrawer: TTMSFNCBloxBlockDrawer);
@@ -218,7 +227,7 @@ var
 begin
   inherited;
   APath.Reset;
-  if not GateSize(Self, w, h) then
+  if not GateSize(w, h) then
     Exit;
   d := h / 6;
   APath.AddLine(0, h / 2, w / 4, h / 2);
