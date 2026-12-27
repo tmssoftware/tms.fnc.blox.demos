@@ -2,11 +2,11 @@
 
 [Blox demos](../../../../README.md) / [Custom shapes](../../../../README.md#custom-shapes) / Paint on Shapes
 
-TODO
+The event `OnElementPainted` paints over a shape after the shape itself is drawn. Here it shows how busy each machine is: a status dot, a load bar and a percentage, in the status colors of the theme. The canvas has the coordinates of the diagram, so the marks move and zoom with their shape. A new value only redraws: the diagram is not changed, saved or added to the undo history. Switch a mark off, pause the values or take the next one; drag a machine and its marks go along.
 
 ## Controls
 
-TODO
+`TTMSFNCBloxControl`
 
 ## Same family: Custom shapes
 
