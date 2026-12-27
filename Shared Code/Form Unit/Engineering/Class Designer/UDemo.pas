@@ -113,6 +113,7 @@ const
 resourcestring
   sFilled = '%d classes read from UShopTypes.pas';
   sNewClass = 'TNewClass';
+  sClassAdded = 'Added a class: name it and add its members in the panel.';
   sMemberAdded = 'Added to %s: %s';
   sMemberChanged = 'Changed in %s: %s';
   sMemberRemoved = 'Removed from %s: %s';
@@ -475,6 +476,7 @@ begin
   Blox.Presenter.PushUndoStack(sNewClass);
   Blox.Presenter.UnselectAll;
   Blox.Presenter.AddSelected(b);
+  ShowLastAction(sClassAdded);
 end;
 
 procedure TForm1.LayoutButtonClick(Sender: TObject);

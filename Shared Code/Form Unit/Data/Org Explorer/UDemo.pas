@@ -12,7 +12,7 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, System.UITypes, System.Variants, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls,
+  System.SysUtils, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls,
   Vcl.ExtCtrls, Data.DB, Datasnap.DBClient, MidasLib, VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxEditor,
   VCL.TMSFNCBloxDatabaseAdapter, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine,
@@ -20,7 +20,7 @@ uses
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, System.UITypes, System.Variants, FMX.Types, FMX.Controls, FMX.Forms,
+  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.StdCtrls, FMX.Edit,
   FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, Data.DB, Datasnap.DBClient,
   {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} // iOS and Android link midas statically; macOS deploys libmidas.dylib
@@ -30,7 +30,7 @@ uses
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, Variants, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls, DB, WEBLib.CDS,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls, DB, WEBLib.CDS,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent,
   WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxEditor,
   WEBLib.TMSFNCBloxDatabaseAdapter,
@@ -77,6 +77,7 @@ type
     procedure AddButtonClick(Sender: TObject);
     procedure RemoveButtonClick(Sender: TObject);
     procedure EditorButtonClick(Sender: TObject);
+    procedure BloxEditorClose(Sender: TObject; AResult: TModalResult);
   private
     { the ids behind the items of ManagerCombo; the first item is nobody }
     FManagerIds: TStringList;
@@ -85,6 +86,7 @@ type
     procedure AddPerson(AId, AManager: Integer; const AName, ATitle, ADepartment: string);
     procedure SetManager(AManager: Integer);
     procedure ShowPerson;
+    procedure ShowWholeChart;
     function ManagerOf(APerson: Integer): Integer;
     function ReportsTo(APerson, AManager: Integer): Boolean;
   protected
@@ -151,8 +153,13 @@ begin
   Blox.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
-{ the whole diagram stays in view }
 procedure TForm1.FormResize(Sender: TObject);
+begin
+  ShowWholeChart;
+end;
+
+{ after a change of the window or of the chart }
+procedure TForm1.ShowWholeChart;
 begin
   if Visible then
     Blox.Presenter.ZoomMoveToFit(FitMargin);
@@ -219,7 +226,7 @@ begin
 end;
 
 { the adapter set the text (the name) and the fill; the block also shows the title in a second text cell and keeps the
-  id of its record. The text and the size come from the record, so the user cannot change them in the chart }
+  ids of its record. The text and the size come from the record, so the user cannot change them in the chart }
 procedure TForm1.PeopleAdapterFieldsToElement(Sender: TObject; ADataSet: TDataSet; AElement: TTMSFNCBloxElement);
 begin
   if AElement.TextCells.Count = 1 then
@@ -236,6 +243,7 @@ begin
   end;
   AElement.TextCells[1].Text := ADataSet.FieldByName('Title').AsString;
   AElement.StringData := ADataSet.FieldByName('Id').AsString;
+  AElement.DataInteger := ADataSet.FieldByName('ManagerId').AsInteger;
 end;
 
 { everybody in the chart can be a manager }
@@ -253,6 +261,7 @@ begin
     ManagerCombo.Items.Add(Blox.Blox.Blocks[I].TextCells[0].Text);
   end;
   ShowPerson;
+  ShowWholeChart;
 end;
 
 procedure TForm1.PeopleSourceDataChange(Sender: TObject; Field: TField);
@@ -306,7 +315,7 @@ begin
     l := Blox.Blox.Elements[I] as TTMSFNCBloxLine;
     manager := RecordId(l.SourceLinkPoint);
     person := RecordId(l.TargetLinkPoint);
-    { Lookup leaves the cursor where it is: a move would update the diagram first and undo the drag }
+    { compared without a move of the cursor: that would update the diagram first and undo the drag }
     if (manager <> NoManager) and (ManagerOf(person) <> manager) then
     begin
       if ReportsTo(person, manager) then
@@ -325,9 +334,10 @@ begin
   PeopleAdapter.UpdateDiagram;
 end;
 
+{ the manager in the record, which the block of the person keeps }
 function TForm1.ManagerOf(APerson: Integer): Integer;
 begin
-  Result := StrToIntDef(VarToStr(People.Lookup('Id', APerson, 'ManagerId')), NoManager);
+  Result := PeopleAdapter.FindBlock(IntToStr(APerson)).DataInteger;
 end;
 
 { True when AManager is APerson or somebody below: APerson is found on the way from AManager to the top }
@@ -392,6 +402,13 @@ end;
 procedure TForm1.EditorButtonClick(Sender: TObject);
 begin
   BloxEditor.Execute;
+end;
+
+{ the look of the edited chart stays; its texts, colours and lines are those of the records again }
+procedure TForm1.BloxEditorClose(Sender: TObject; AResult: TModalResult);
+begin
+  PeopleAdapter.UpdateDiagram;
+  ShowWholeChart;
 end;
 
 end.

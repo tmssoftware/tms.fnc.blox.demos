@@ -340,6 +340,7 @@ inherited Form1: TForm1
   end
   object BloxEditor: TTMSFNCBloxEditor
     BloxControl = Blox
+    OnClose = BloxEditorClose
     Left = 1000
     Top = 560
   end
