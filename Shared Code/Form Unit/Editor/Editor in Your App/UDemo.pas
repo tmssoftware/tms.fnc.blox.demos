@@ -5,102 +5,55 @@ unit UDemo;
   Feature: the diagram editor, TTMSFNCBloxEditor, as a part of your own application. Its Pages property says which
   pages the properties pane has and its Options property which parts and commands the window has; Execute opens it on
   the diagram of BloxControl. The window works on a copy: OK writes the diagram back, Cancel leaves it as it was.
-  On FMX and VCL Title is the title of the window, and OnCustomize lets you change the window itself. On WEB Execute
-  returns at once and calls a method when the window closes. }
+  On WEB Execute returns at once and calls a method when the window closes. }
 
 interface
 
 uses
   {$IFDEF VCL}
   System.SysUtils, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme,
-  VCL.TMSFNCLooks, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxEditor, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock,
-  VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxShapesFlowChart, VCL.TMSFNCBloxShapesDFD, VCL.TMSFNCBloxShapesUML,
+  VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCLooks,
+  VCL.TMSFNCBloxControl, VCL.TMSFNCBloxEditor, VCL.TMSFNCBloxTemplates,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
-  FMX.Layouts, FMX.ListBox, FMX.Memo, FMX.Memo.Types, FMX.ScrollBox, FMX.Controls.Presentation, FMX.TMSFNCTypes,
-  FMX.TMSFNCUtils, FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCLooks,
-  FMX.TMSFNCBloxControl, FMX.TMSFNCBloxEditor, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock,
-  FMX.TMSFNCBloxCoreLine, FMX.TMSFNCBloxShapesFlowChart, FMX.TMSFNCBloxShapesDFD, FMX.TMSFNCBloxShapesUML,
+  FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxEditor,
+  FMX.TMSFNCBloxTemplates,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent,
-  WEBLib.TMSFNCTheme, WEBLib.TMSFNCLooks, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxEditor,
-  WEBLib.TMSFNCBloxCoreElement, WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine,
-  WEBLib.TMSFNCBloxShapesFlowChart, WEBLib.TMSFNCBloxShapesDFD, WEBLib.TMSFNCBloxShapesUML,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme,
+  WEBLib.TMSFNCLooks, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxEditor, WEBLib.TMSFNCBloxTemplates,
   {$ENDIF}
   UDemoFrame;
 
 type
-  {$IFDEF FMX}
-  TDemoScroll = TVertScrollBox;
-  {$ELSE}
-  TDemoScroll = TScrollBox;
-  {$ENDIF}
-
   TForm1 = class(TDemoFrameForm)
-    SettingsScroll: TDemoScroll;
-    ChoiceTitle: TDemoLabel;
+    ChoiceCaption: TDemoLabel;
     ChoiceCombo: TDemoComboBox;
-    PagesTitle: TDemoLabel;
-    ShapePageRow: TDemoBox;
+    PagesCaption: TDemoLabel;
+    PagesRow1: TDemoBox;
+    ShapePageBox: TDemoBox;
     ShapePageCheck: TCheckBox;
     ShapePageLabel: TDemoLabel;
-    TextPageRow: TDemoBox;
+    TextPageBox: TDemoBox;
     TextPageCheck: TCheckBox;
     TextPageLabel: TDemoLabel;
-    LinePageRow: TDemoBox;
+    PagesRow2: TDemoBox;
+    LinePageBox: TDemoBox;
     LinePageCheck: TCheckBox;
     LinePageLabel: TDemoLabel;
-    ArrangePageRow: TDemoBox;
-    ArrangePageCheck: TCheckBox;
-    ArrangePageLabel: TDemoLabel;
-    LayersPageRow: TDemoBox;
+    LayersPageBox: TDemoBox;
     LayersPageCheck: TCheckBox;
     LayersPageLabel: TDemoLabel;
-    PaperPageRow: TDemoBox;
-    PaperPageCheck: TCheckBox;
-    PaperPageLabel: TDemoLabel;
-    MembersPageRow: TDemoBox;
-    MembersPageCheck: TCheckBox;
-    MembersPageLabel: TDemoLabel;
-    PartsTitle: TDemoLabel;
-    LibraryPartRow: TDemoBox;
-    LibraryPartCheck: TCheckBox;
-    LibraryPartLabel: TDemoLabel;
-    OverviewPartRow: TDemoBox;
-    OverviewPartCheck: TCheckBox;
-    OverviewPartLabel: TDemoLabel;
-    StatusPartRow: TDemoBox;
-    StatusPartCheck: TCheckBox;
-    StatusPartLabel: TDemoLabel;
-    LayoutPartRow: TDemoBox;
-    LayoutPartCheck: TCheckBox;
-    LayoutPartLabel: TDemoLabel;
+    PartsCaption: TDemoLabel;
     RunPartRow: TDemoBox;
     RunPartCheck: TCheckBox;
     RunPartLabel: TDemoLabel;
-    DataPartRow: TDemoBox;
-    DataPartCheck: TCheckBox;
-    DataPartLabel: TDemoLabel;
-    ExportPartRow: TDemoBox;
-    ExportPartCheck: TCheckBox;
-    ExportPartLabel: TDemoLabel;
-    PrintPartRow: TDemoBox;
-    PrintPartCheck: TCheckBox;
-    PrintPartLabel: TDemoLabel;
-    CodeCard: TDemoCard;
-    CodeHeader: TDemoBox;
-    CopyButton: TDemoButton;
-    CodeTitle: TDemoLabel;
-    CodeMemo: TMemo;
-    DiagramHeader: TDemoBox;
     EditButton: TDemoButton;
-    DiagramTitle: TDemoLabel;
     Blox: TTMSFNCBloxControl;
     BloxEditor: TTMSFNCBloxEditor;
     procedure FormCreate(Sender: TObject);
@@ -109,15 +62,11 @@ type
     procedure CheckChange(Sender: TObject);
     procedure CheckLabelClick(Sender: TObject);
     procedure EditButtonClick(Sender: TObject);
-    procedure CopyButtonClick(Sender: TObject);
   private
     FUpdating: Boolean;
-    procedure BuildDiagram;
+    procedure SetChecks;
     procedure ShowChoice;
-    procedure ShowCode;
     procedure EditorClosed(AValue: TModalResult);
-    function PageCheck(APage: TTMSFNCBloxEditorPage): TCheckBox;
-    function PartCheck(APart: TTMSFNCBloxEditorOption): TCheckBox;
   protected
     procedure ThemeChanged(Sender: TObject); override;
   end;
@@ -136,40 +85,25 @@ implementation
 
 const
   { the items of ChoiceCombo }
-  ChoicePages: array[0..2] of TTMSFNCBloxEditorPages = (TMSFNCBloxEditorAllPages, [bepShape, bepText], [bepArrange]);
-  ChoiceOptions: array[0..2] of TTMSFNCBloxEditorOptions = (TMSFNCBloxEditorAllOptions,
-    [beoLibrary, beoContextMenu, beoUndo, beoClipboard, beoZoom],
-    [beoNavigator, beoStatusBar, beoUndo, beoArrange, beoLayout, beoZoom, beoFind]);
+  ChoicePages: array[0..2] of TTMSFNCBloxEditorPages = ([bepShape, bepText], [bepShape, bepText, bepLine, bepLayers],
+    TMSFNCBloxEditorAllPages);
+  ChoiceOptions: array[0..2] of TTMSFNCBloxEditorOptions = ([beoLibrary, beoUndo],
+    TMSFNCBloxEditorAllOptions - [beoRun, beoData], TMSFNCBloxEditorAllOptions);
+  ChoiceOptionsCode: array[0..2] of string = ('[beoLibrary, beoUndo]',
+    'TMSFNCBloxEditorAllOptions - [beoRun, beoData]', 'TMSFNCBloxEditorAllOptions');
   OwnChoice = -1;
-
-  { the parts with a check box; the others follow the ready choice }
-  Parts = [beoLibrary, beoNavigator, beoStatusBar, beoLayout, beoRun, beoData, beoExport, beoPrint];
-
+  { the simple choice with Run and Data }
+  RunOptionsCode = '[beoLibrary, beoUndo, beoRun, beoData]';
+  AllPagesCode = 'TMSFNCBloxEditorAllPages';
   PageNames: array[TTMSFNCBloxEditorPage] of string = ('bepShape', 'bepText', 'bepLine', 'bepArrange', 'bepLayers',
     'bepPage', 'bepMembers');
-  OptionNames: array[TTMSFNCBloxEditorOption] of string = ('beoLibrary', 'beoNavigator', 'beoStatusBar',
-    'beoContextMenu', 'beoFiles', 'beoExport', 'beoPrint', 'beoUndo', 'beoClipboard', 'beoArrange', 'beoLayout',
-    'beoZoom', 'beoFind', 'beoRun', 'beoData');
-  { the names of a line of code }
-  NamesPerLine = 6;
-
-  { the link points of a flowchart block }
-  lpTop = 0;
-  lpBottom = 1;
-  lpLeft = 2;
-  lpRight = 3;
   FitMargin = 24;
 
 resourcestring
-  {$IFNDEF WEBLIB}
-  sWindowTitle = 'Lending a book';
-  {$ENDIF}
+  sCode = 'BloxEditor.Pages := %s;' + sLineBreak + 'BloxEditor.Options := %s;' + sLineBreak + 'BloxEditor.Execute;';
   sOK = 'Closed with OK: the diagram has the changes';
   sCancel = 'Closed with Cancel: the diagram is as it was';
-  sChosen = 'Now open the editor';
-  sCopied = 'The code is on the clipboard';
-  sYes = 'Yes';
-  sNo = 'No';
+  sChosen = 'Now edit the diagram';
 
 function IsOn(ACheck: TCheckBox): Boolean;
 begin
@@ -183,14 +117,9 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  {$IFDEF WEBLIB}
-  { the editor of a page has no export and no print }
-  ExportPartRow.Visible := False;
-  PrintPartRow.Visible := False;
-  {$ELSE}
-  BloxEditor.Title := sWindowTitle;
-  {$ENDIF}
-  BuildDiagram;
+  TTMSFNCBloxDiagramTemplates.Build(Blox.Blox, dtFlowchart);
+  Blox.Presenter.ClearUndoStack;
+  Blox.Presenter.ZoomMoveToFit(FitMargin);
   ChoiceComboChange(nil);
 end;
 
@@ -200,107 +129,10 @@ begin
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
-var
-  t: TTMSFNCResolvedTheme;
 begin
   inherited;
-  ColorTexts([ChoiceTitle, PagesTitle, PartsTitle, ShapePageLabel, TextPageLabel, LinePageLabel, ArrangePageLabel,
-    LayersPageLabel, PaperPageLabel, MembersPageLabel, LibraryPartLabel, OverviewPartLabel, StatusPartLabel,
-    LayoutPartLabel, RunPartLabel, DataPartLabel, ExportPartLabel, PrintPartLabel, DiagramTitle, CodeTitle]);
-  ColorCards([CodeCard]);
-  t := ThemeOf(Self);
-  if not Assigned(t) then
-    Exit;
-  {$IFDEF FMX}
-  CodeMemo.TextSettings.FontColor := t[ttText];
-  {$ELSE}
-  SettingsScroll.Color := SettingsPanel.Color;
-  CodeMemo.Color := t[ttSurface];
-  CodeMemo.Font.Color := t[ttText];
-  {$ENDIF}
-end;
-
-{ a flow, and a class so that the Members page of the editor has something to show }
-procedure TForm1.BuildDiagram;
-
-  function AddStep(AClass: TTMSFNCBloxElementClass; const AText: string; ALeft, ATop: Double): TTMSFNCBloxBlock;
-  begin
-    Result := AClass.Create as TTMSFNCBloxBlock;
-    Result.SetBounds(ALeft, ATop, 150, 50);
-    Result.Text := AText;
-    Blox.Blox.Add(Result);
-  end;
-
-  procedure AddFlow(ASource, ATarget: TTMSFNCBloxBlock; ASourcePoint, ATargetPoint: Integer; const AText: string = '');
-  var
-    l: TTMSFNCBloxLine;
-  begin
-    l := TTMSFNCBloxDFDDataFlowLine.Create;
-    l.SourceLinkPoint.AnchorLink := ASource.LinkPoints[ASourcePoint];
-    l.TargetLinkPoint.AnchorLink := ATarget.LinkPoints[ATargetPoint];
-    l.Text := AText;
-    Blox.Blox.Add(l);
-  end;
-
-var
-  ask, shelf, lend, lent, reserve: TTMSFNCBloxBlock;
-  loan: TTMSFNCBloxUMLClassBlock;
-begin
-  Blox.BeginUpdate;
-  try
-    ask := AddStep(TTMSFNCBloxFlowTerminalBlock, 'Member asks', 0, 0);
-    shelf := AddStep(TTMSFNCBloxFlowDecisionBlock, 'On the shelf?', 0, 100);
-    lend := AddStep(TTMSFNCBloxFlowActionBlock, 'Lend the book', 0, 200);
-    reserve := AddStep(TTMSFNCBloxFlowActionBlock, 'Reserve the book', 230, 100);
-    lent := AddStep(TTMSFNCBloxFlowTerminalBlock, 'Done', 230, 200);
-    AddFlow(ask, shelf, lpBottom, lpTop);
-    AddFlow(shelf, lend, lpBottom, lpTop, sYes);
-    AddFlow(shelf, reserve, lpRight, lpLeft, sNo);
-    AddFlow(lend, lent, lpRight, lpLeft);
-    AddFlow(reserve, lent, lpBottom, lpTop);
-
-    loan := TTMSFNCBloxUMLClassBlock.Create;
-    loan.SetBounds(480, 50, 190, 150);
-    Blox.Blox.Add(loan);
-    loan.UMLClassName := 'Loan';
-    loan.Attributes.Add.MemberText := '+ Member: string';
-    loan.Attributes.Add.MemberText := '+ Book: string';
-    loan.Attributes.Add.MemberText := '+ DueDate: TDate';
-    loan.Operations.Add.MemberText := '+ Extend';
-  finally
-    Blox.EndUpdate;
-  end;
-  Blox.Presenter.ClearUndoStack;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-end;
-
-function TForm1.PageCheck(APage: TTMSFNCBloxEditorPage): TCheckBox;
-begin
-  case APage of
-    bepShape: Result := ShapePageCheck;
-    bepText: Result := TextPageCheck;
-    bepLine: Result := LinePageCheck;
-    bepArrange: Result := ArrangePageCheck;
-    bepLayers: Result := LayersPageCheck;
-    bepPage: Result := PaperPageCheck;
-  else
-    Result := MembersPageCheck;
-  end;
-end;
-
-function TForm1.PartCheck(APart: TTMSFNCBloxEditorOption): TCheckBox;
-begin
-  case APart of
-    beoLibrary: Result := LibraryPartCheck;
-    beoNavigator: Result := OverviewPartCheck;
-    beoStatusBar: Result := StatusPartCheck;
-    beoLayout: Result := LayoutPartCheck;
-    beoRun: Result := RunPartCheck;
-    beoData: Result := DataPartCheck;
-    beoExport: Result := ExportPartCheck;
-  else
-    Result := PrintPartCheck;
-  end;
+  ColorTexts([ChoiceCaption, PagesCaption, PartsCaption, ShapePageLabel, TextPageLabel, LinePageLabel, LayersPageLabel,
+    RunPartLabel]);
 end;
 
 procedure TForm1.ChoiceComboChange(Sender: TObject);
@@ -309,28 +141,57 @@ begin
     Exit;
   BloxEditor.Pages := ChoicePages[ChoiceCombo.ItemIndex];
   BloxEditor.Options := ChoiceOptions[ChoiceCombo.ItemIndex];
+  SetChecks;
   ShowChoice;
+end;
+
+procedure TForm1.SetChecks;
+begin
+  FUpdating := True;
+  try
+    SetOn(ShapePageCheck, bepShape in BloxEditor.Pages);
+    SetOn(TextPageCheck, bepText in BloxEditor.Pages);
+    SetOn(LinePageCheck, bepLine in BloxEditor.Pages);
+    SetOn(LayersPageCheck, bepLayers in BloxEditor.Pages);
+    SetOn(RunPartCheck, beoRun in BloxEditor.Options);
+  finally
+    FUpdating := False;
+  end;
 end;
 
 procedure TForm1.CheckChange(Sender: TObject);
 var
-  p: TTMSFNCBloxEditorPage;
-  o: TTMSFNCBloxEditorOption;
   pages: TTMSFNCBloxEditorPages;
-  options: TTMSFNCBloxEditorOptions;
+  I, choice: Integer;
 begin
   if FUpdating then
     Exit;
-  pages := [];
-  for p := Low(TTMSFNCBloxEditorPage) to High(TTMSFNCBloxEditorPage) do
-    if IsOn(PageCheck(p)) then
-      Include(pages, p);
-  options := BloxEditor.Options - Parts;
-  for o := Low(TTMSFNCBloxEditorOption) to High(TTMSFNCBloxEditorOption) do
-    if (o in Parts) and IsOn(PartCheck(o)) then
-      Include(options, o);
+  { the pages without a check box stay as the ready choice has them }
+  pages := BloxEditor.Pages - [bepShape, bepText, bepLine, bepLayers];
+  if IsOn(ShapePageCheck) then
+    Include(pages, bepShape);
+  if IsOn(TextPageCheck) then
+    Include(pages, bepText);
+  if IsOn(LinePageCheck) then
+    Include(pages, bepLine);
+  if IsOn(LayersPageCheck) then
+    Include(pages, bepLayers);
   BloxEditor.Pages := pages;
-  BloxEditor.Options := options;
+  if IsOn(RunPartCheck) then
+    BloxEditor.Options := BloxEditor.Options + [beoRun, beoData]
+  else
+    BloxEditor.Options := BloxEditor.Options - [beoRun, beoData];
+
+  choice := OwnChoice;
+  for I := Low(ChoicePages) to High(ChoicePages) do
+    if (BloxEditor.Pages = ChoicePages[I]) and (BloxEditor.Options = ChoiceOptions[I]) then
+      choice := I;
+  FUpdating := True;
+  try
+    ChoiceCombo.ItemIndex := choice;
+  finally
+    FUpdating := False;
+  end;
   ShowChoice;
 end;
 
@@ -344,72 +205,30 @@ begin
   CheckChange(check);
 end;
 
-{ the combo box, the check boxes and the code show the Pages and Options of the editor }
+{ the code of the Pages and Options of the editor }
 procedure TForm1.ShowChoice;
 var
-  I, choice: Integer;
+  pages, options: string;
   p: TTMSFNCBloxEditorPage;
-  o: TTMSFNCBloxEditorOption;
+  I: Integer;
 begin
-  FUpdating := True;
-  try
-    choice := OwnChoice;
-    for I := Low(ChoicePages) to High(ChoicePages) do
-      if (BloxEditor.Pages = ChoicePages[I]) and (BloxEditor.Options = ChoiceOptions[I]) then
-        choice := I;
-    ChoiceCombo.ItemIndex := choice;
-    for p := Low(TTMSFNCBloxEditorPage) to High(TTMSFNCBloxEditorPage) do
-      SetOn(PageCheck(p), p in BloxEditor.Pages);
-    for o := Low(TTMSFNCBloxEditorOption) to High(TTMSFNCBloxEditorOption) do
-      if o in Parts then
-        SetOn(PartCheck(o), o in BloxEditor.Options);
-  finally
-    FUpdating := False;
-  end;
-  ShowCode;
-  ShowLastAction(sChosen);
-end;
-
-procedure TForm1.ShowCode;
-var
-  code: TStringList;
-  line: string;
-  names: Integer;
-  p: TTMSFNCBloxEditorPage;
-  o: TTMSFNCBloxEditorOption;
-
-  procedure AddName(const AName: string);
-  begin
-    if names > 0 then
-      line := line + ', ';
-    if (names > 0) and (names mod NamesPerLine = 0) then
+  pages := '';
+  for p := Low(TTMSFNCBloxEditorPage) to High(TTMSFNCBloxEditorPage) do
+    if p in BloxEditor.Pages then
     begin
-      code.Add(TrimRight(line));
-      line := '    ';
+      if pages <> '' then
+        pages := pages + ', ';
+      pages := pages + PageNames[p];
     end;
-    line := line + AName;
-    Inc(names);
-  end;
-
-begin
-  code := TStringList.Create;
-  try
-    names := 0;
-    line := 'BloxEditor.Pages := [';
-    for p := Low(TTMSFNCBloxEditorPage) to High(TTMSFNCBloxEditorPage) do
-      if p in BloxEditor.Pages then
-        AddName(PageNames[p]);
-    code.Add(line + '];');
-    names := 0;
-    line := 'BloxEditor.Options := [';
-    for o := Low(TTMSFNCBloxEditorOption) to High(TTMSFNCBloxEditorOption) do
-      if o in BloxEditor.Options then
-        AddName(OptionNames[o]);
-    code.Add(line + '];');
-    CodeMemo.Lines.Text := code.Text;
-  finally
-    code.Free;
-  end;
+  pages := '[' + pages + ']';
+  if BloxEditor.Pages = TMSFNCBloxEditorAllPages then
+    pages := AllPagesCode;
+  options := RunOptionsCode;
+  for I := Low(ChoiceOptions) to High(ChoiceOptions) do
+    if BloxEditor.Options = ChoiceOptions[I] then
+      options := ChoiceOptionsCode[I];
+  ShowCode(Format(sCode, [pages, options]));
+  ShowLastAction(sChosen);
 end;
 
 procedure TForm1.EditButtonClick(Sender: TObject);
@@ -427,12 +246,6 @@ begin
     ShowLastAction(sOK)
   else
     ShowLastAction(sCancel);
-end;
-
-procedure TForm1.CopyButtonClick(Sender: TObject);
-begin
-  TTMSFNCClipBoard.SetText(CodeMemo.Lines.Text);
-  ShowLastAction(sCopied);
 end;
 
 end.
