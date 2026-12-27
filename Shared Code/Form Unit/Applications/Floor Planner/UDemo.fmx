@@ -1,0 +1,289 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Floor Planner'
+  ClientHeight = 720
+  ClientWidth = 1200
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    Size.Width = 1200.000000000000000000
+    Size.PlatformDefault = False
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Applications'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Floor Planner'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Own shapes in real sizes, locked walls, an overlap warning and a PDF at true scale'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 260.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    object CheckCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Overlap check'
+    end
+    object CheckText: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 42.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'No overlaps'
+    end
+    object PlanCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 18.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 112.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Plan'
+    end
+    object RotateButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 140.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Rotate the selection 45 degrees'
+      OnClick = RotateButtonClick
+    end
+    object EditButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 180.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Edit the plan'
+      OnClick = EditButtonClick
+    end
+    object PDFCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 18.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 230.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'PDF at true scale'
+    end
+    object PDFRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 258.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object ScaleCombo: TComboBox
+        Align = Client
+        Items.Strings = (
+          'Scale 1:50'
+          'Scale 1:25'
+          'Scale 1:20')
+        ItemIndex = 0
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 132.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        OnChange = ScaleComboChange
+      end
+      object PDFButton: TButton
+        Align = Right
+        Position.X = 140.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 92.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Save PDF'
+        OnClick = PDFButtonClick
+      end
+    end
+    object PDFNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 296.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'Pages'
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 904.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    object AddBar: TLayout
+      Align = Top
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 904.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object AddCaption: TLabel
+        Align = Left
+        StyledSettings = [Family]
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 84.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Add'
+      end
+      object DeskButton: TButton
+        Align = Left
+        Hint = '160 x 80 cm'
+        Margins.Right = 8.000000000000000000
+        Position.X = 92.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 92.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Tag = 0
+        Text = 'Desk'
+        OnClick = AddButtonClick
+      end
+      object ChairButton: TButton
+        Align = Left
+        Hint = '55 x 55 cm'
+        Margins.Right = 8.000000000000000000
+        Position.X = 192.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 92.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Tag = 1
+        Text = 'Chair'
+        OnClick = AddButtonClick
+      end
+      object TableButton: TButton
+        Align = Left
+        Hint = '240 x 110 cm'
+        Margins.Right = 8.000000000000000000
+        Position.X = 292.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 92.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Tag = 2
+        Text = 'Table'
+        OnClick = AddButtonClick
+      end
+      object CabinetButton: TButton
+        Align = Left
+        Hint = '120 x 45 cm'
+        Margins.Right = 8.000000000000000000
+        Position.X = 392.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 92.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Tag = 3
+        Text = 'Cabinet'
+        OnClick = AddButtonClick
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 904.000000000000000000
+      Size.Height = 592.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      TopRuler.Divisions = 10
+      LeftRuler.Divisions = 10
+      OnElementPainted = BloxElementPainted
+      OnRegisterElements = BloxRegisterElements
+      OnModified = BloxModified
+      OnAfterUndo = BloxModified
+      OnAfterRedo = BloxModified
+      ExportOptions.Scaling = besTiles
+      ExportOptions.PageOrientation = poLandscape
+    end
+  end
+  object BloxEditor: TTMSFNCBloxEditor
+    BloxControl = Blox
+    Left = 1000
+    Top = 640
+  end
+end

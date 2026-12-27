@@ -109,6 +109,8 @@ type
     procedure ColorTexts(const ALabels: array of TDemoLabel; ASecondary: Boolean = False);
     { the surface and border colours of the theme in effect }
     procedure ColorCards(const ACards: array of TDemoCard);
+    { the same colours for a list box in a card; the demo calls it again after it filled the list }
+    procedure ColorList(AList: TListBox);
   public
     destructor Destroy; override;
     { the line at the bottom of the settings: what the user did last }
@@ -445,6 +447,28 @@ begin
     Exit;
   for I := Low(ACards) to High(ACards) do
     SetCardColor(ACards[I], t[ttSurface], t[ttBorder]);
+end;
+
+procedure TDemoFrameForm.ColorList(AList: TListBox);
+var
+  t: TTMSFNCResolvedTheme;
+  {$IFDEF FMX}
+  I: Integer;
+  {$ENDIF}
+begin
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
+  if not Assigned(t) then
+    Exit;
+  {$IFDEF FMX}
+  for I := 0 to AList.Count - 1 do
+  begin
+    AList.ListItems[I].StyledSettings := [TStyledSetting.Family, TStyledSetting.Size, TStyledSetting.Style];
+    AList.ListItems[I].TextSettings.FontColor := t[ttText];
+  end;
+  {$ELSE}
+  AList.Color := t[ttSurface];
+  AList.Font.Color := t[ttText];
+  {$ENDIF}
 end;
 
 procedure TDemoFrameForm.ShowThemeChoice;
