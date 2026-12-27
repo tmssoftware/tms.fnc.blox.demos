@@ -56,6 +56,7 @@ type
     procedure SkipButtonClick(Sender: TObject);
     procedure UndoButtonClick(Sender: TObject);
     procedure BloxModified(Sender: TObject);
+    procedure BloxUndoRedo(Sender: TObject);
     procedure DiagramAIStatusChanged(Sender: TObject);
   private
     procedure BuildOrderFlow;
@@ -252,8 +253,12 @@ end;
 { the undo button takes back the last accepted change, until the diagram changes after it }
 procedure TForm1.BloxModified(Sender: TObject);
 begin
-  if csDestroying in ComponentState then
-    Exit;
+  if not (csDestroying in ComponentState) then
+    UndoButton.Enabled := False;
+end;
+
+procedure TForm1.BloxUndoRedo(Sender: TObject);
+begin
   UndoButton.Enabled := not DiagramAI.ChangeProposed and DiagramAI.CanUndoChange;
 end;
 
@@ -272,7 +277,7 @@ begin
   SetLabelText(AnswerText, text);
   AcceptButton.Enabled := proposed;
   SkipButton.Enabled := proposed;
-  BloxModified(Blox);
+  BloxUndoRedo(Blox);
 end;
 
 end.

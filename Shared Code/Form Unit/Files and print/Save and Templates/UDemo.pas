@@ -69,11 +69,14 @@ type
     procedure LoadButtonClick(Sender: TObject);
     procedure AskLabelClick(Sender: TObject);
     procedure BloxModified(Sender: TObject);
+    procedure BloxUndoRedo(Sender: TObject);
   private
     { the Tag of the small picture the diagram comes from; NoTemplate after a load }
     FTemplate: Integer;
     FFileName: string;
     FChanged: Boolean;
+    { the undo history when the diagram was new, loaded or saved }
+    FUndoMark: Integer;
     {$IFDEF WEBLIB}
     FOpenDialog: TOpenDialog;
     procedure FileRead(Sender: TObject; AFileIndex: Integer; AStream: TStream);
@@ -81,6 +84,7 @@ type
     procedure NewFrom(ATemplate: TTMSFNCBloxDiagramTemplate);
     procedure DiagramLoaded(const AFileName: string);
     function MayReplace: Boolean;
+    procedure SetUnchanged;
     procedure ShowFile;
     procedure MarkTemplate;
   protected
@@ -205,7 +209,7 @@ begin
   Blox.Presenter.ZoomToFit;
   FTemplate := Ord(ATemplate);
   FFileName := '';
-  FChanged := False;
+  SetUnchanged;
   MarkTemplate;
   ShowFile;
   ShowCode(Format(sCode, [TemplateNames[ATemplate]]));
@@ -237,7 +241,7 @@ begin
     Exit;
   Blox.SaveToFile(name);
   FFileName := name;
-  FChanged := False;
+  SetUnchanged;
   ShowFile;
   ShowLastAction(Format(sSaved, [ExtractFileName(name)]));
 end;
@@ -274,16 +278,29 @@ begin
   Blox.Presenter.ZoomToFit;
   FTemplate := NoTemplate;
   FFileName := AFileName;
-  FChanged := False;
+  SetUnchanged;
   MarkTemplate;
   ShowFile;
   ShowLastAction(Format(sLoaded, [ExtractFileName(AFileName)]));
+end;
+
+procedure TForm1.SetUnchanged;
+begin
+  FChanged := False;
+  FUndoMark := Blox.Presenter.UndoStack.Mark;
 end;
 
 procedure TForm1.BloxModified(Sender: TObject);
 begin
   FChanged := True;
   ShowFile;
+end;
+
+{ Ctrl+Z comes here also when there is nothing to undo: then the mark of the history stays the same }
+procedure TForm1.BloxUndoRedo(Sender: TObject);
+begin
+  if Blox.Presenter.UndoStack.Mark <> FUndoMark then
+    BloxModified(Sender);
 end;
 
 procedure TForm1.ShowFile;
