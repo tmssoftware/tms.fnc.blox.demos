@@ -8,22 +8,34 @@ Branch `fix/blox-9-demos-a`, from `fix/blox-8-demos` d79d279. Not pushed.
 - Class Designer (FMX, VCL): UML classes filled from RTTI, members edited in a panel, lines drawn by hand.
 - READMEs, root README lines (Approval Workflow; new sections Data and Engineering).
 
+**On hold**: the user replans the demo set and approves a mockup first. Nothing new is started; no demo is deleted.
+
 ## Results
-- Delphi 13 Win32 FMX and VCL, WEB (compile only, not run in a browser): no errors, hints or warnings.
-- Driver on the hidden desktop: every button, theme switch, 1000 x 700, editor closed with OK: no exceptions.
-- Pictures (scratch): `demos-a/shots/<FMX|VCL>-<A|O|C>/{light,dark,small,...}.png`.
+- Compiled against `tms.fnc.blox-4` (168519e) and `tms.fnc.blox-9/Source` (02c1641 plus uncommitted changes): Delphi 13
+  Win32 FMX and VCL, and WEB, without errors, hints or warnings.
+- Driver on the hidden desktop (every button, theme switch, 1000 x 700, editor closed with OK), no exceptions:
+  Class Designer against blox-9; Approval Workflow and Org Explorer against blox-4 only.
+- Pictures (scratch): `demos-a/shots/<FMX|VCL>-<A|O|C>/{light0,light,dark,small,...}.png`.
+
+## Not checked
+- WEB is compiled only, never run in a browser.
+- Approval Workflow and Org Explorer were not run against blox-9.
+- Approval Workflow: that the lanes are locked. In blox-4 the setter of `LayerName` does nothing, so there the lanes
+  are not on the locked layer, although the comment and the README say so. blox-9 changes the setter; the check is
+  written in the driver (`scenario.inc`), not run.
+- Scaling: VCL was seen at 150 % and FMX at 100 % only, not 125 % or 200 %.
 
 ## Findings for others (Blox, not worked around)
-1. FMX, Modern look: a UML class block is too small, its text runs over the border and into the next compartment.
-   `TTMSFNCBloxUMLBaseClassBlock.BuildBlock` measures on a canvas without the theme's font mapping (`MapFont` does
-   nothing there), but the block is painted in the theme font. Reproduction: a class block with a few members on FMX
-   with Fluent Light: 169 x 78 with the plain font (Arial 10), 226 x 107 once the cells have Segoe UI 14.
-   VCL fits only because its plain font is larger. Visible in Class Designer on FMX.
-2. FMX: a word-wrapping text cell wraps "Louis Hermans" (bold) in a cell that is wide enough. Org Explorer sets
-   `WordWrap := False`, which its one-line cells need anyway.
-3. `ZoomMoveToFit` counts the blocks, not the lines: a line routed left of the blocks of an org chart lies on the
-   edge of the control.
+1. FMX, Modern look: the text of a UML class block ran out of the block. **Fixed in blox-9**, seen in Class Designer on
+   FMX and VCL, light and dark. The class texts are now Arial 10 on FMX, visibly smaller than the labels of the lines
+   (theme font). Class Designer had no workaround to remove.
+2. FMX: a word-wrapping text cell wraps "Louis Hermans" (bold) in a cell that looks wide enough; cause not looked for.
+   Org Explorer sets `WordWrap := False`, which its one-line cells need anyway.
+3. `ZoomMoveToFit` seems to leave out the lines: a line left of the blocks of an org chart lies on the edge of the
+   control. Seen in the pictures, not traced in the source.
 4. FMX: right of the vertical scroll bar a strip of the diagram stays visible.
+5. Org Explorer after the editor closes with OK and no edit: some lines of the org chart have another route (a jog
+   under "Olivia Maes"). Cause not looked for: the editor or the update of the adapter after it.
 
 ## Pitfalls
 - The automatic layout skips a block with `crNoMove`: records drawn by the adapter then stay in one row.
