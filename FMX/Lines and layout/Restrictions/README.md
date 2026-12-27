@@ -2,11 +2,11 @@
 
 [Blox demos](../../../README.md) / [Lines and layout](../../../README.md#lines-and-layout) / Restrictions
 
-TODO
+Shows how to decide per shape what a user may do with it. Six shapes each have their own rule: free, not to be moved, not to be resized, with fixed text, protected from delete, or with fixed proportions. Select a shape and tick its rules at the left; the second line of its text says what is not allowed.
 
 ## Controls
 
-TODO
+`TTMSFNCBloxControl`
 
 ## Same family: Lines and layout
 

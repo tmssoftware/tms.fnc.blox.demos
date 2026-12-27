@@ -1,27 +1,24 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Lines and Links'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
   TextHeight = 15
   inherited DemoHeader: TPanel
-    Width = 1200
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
-        Caption = 'Blox / Engineering'
+        Caption = 'Blox / Lines and layout'
       end
       inherited DemoTitle: TLabel
-        Caption = 'Circuit Editor'
+        Caption = 'Lines and Links'
       end
       inherited DemoDescription: TLabel
-        Caption = 'Link points with rules, wires that need both ends, rotation and a check for open ends'
+        Caption = 'Where a line may start and end, how it runs, and the texts at its ends.'
       end
     end
   end
   inherited SettingsPanel: TPanel
     Width = 260
-    Height = 636
-    object CircuitCaption: TLabel
+    Height = 616
+    object LineCaption: TLabel
       Left = 14
       Top = 14
       Width = 232
@@ -33,7 +30,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Circuit'
+      Caption = 'Selected line'
       Font.Height = -13
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
@@ -41,90 +38,93 @@ inherited Form1: TForm1
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object CircuitCombo: TComboBox
+    object RouteLabel: TLabel
       Left = 14
-      Top = 42
+      Top = 44
+      Width = 232
+      Height = 20
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'Route'
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object RouteCombo: TComboBox
+      Left = 14
+      Top = 68
       Width = 232
       Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
       Style = csDropDownList
       ItemIndex = 0
-      TabOrder = 1
       Items.Strings = (
-        'LED with a resistor'
-        'RC filter')
-      OnChange = CircuitComboChange
+        'Around the shapes'
+        'Right angles'
+        'Straight'
+        'Curved')
+      TabOrder = 2
+      OnChange = LineChange
     end
-    object AddCaption: TLabel
+    object ArrowLabel: TLabel
       Left = 14
-      Top = 92
+      Top = 108
       Width = 232
-      Height = 22
+      Height = 20
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 18
+      Margins.Top = 8
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Add a part'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
+      Caption = 'Arrow'
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
       ParentFont = False
       Transparent = True
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object AddRow1: TPanel
+    object ArrowCombo: TComboBox
       Left = 14
-      Top = 120
+      Top = 132
       Width = 232
       Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
-      ShowCaption = False
-      object ResistorButton: TButton
-        Left = 0
-        Top = 0
-        Width = 112
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'Resistor'
-        TabOrder = 0
-        Tag = 0
-        OnClick = AddButtonClick
-      end
-      object CapacitorButton: TButton
-        Left = 120
-        Top = 0
-        Width = 112
-        Height = 32
-        Align = alClient
-        Caption = 'Capacitor'
-        TabOrder = 1
-        Tag = 1
-        OnClick = AddButtonClick
-      end
+      Style = csDropDownList
+      ItemIndex = 0
+      Items.Strings = (
+        'Solid'
+        'Open'
+        'Diamond'
+        'None')
+      TabOrder = 4
+      OnChange = LineChange
     end
-    object AddRow2: TPanel
+    object TextLabels: TPanel
       Left = 14
-      Top = 160
+      Top = 172
       Width = 232
-      Height = 32
+      Height = 20
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
@@ -132,7 +132,55 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
-      object DiodeButton: TButton
+      object StartLabel: TLabel
+        Left = 0
+        Top = 0
+        Width = 112
+        Height = 20
+        Align = alLeft
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 0
+        Margins.Right = 8
+        Margins.Bottom = 0
+        AutoSize = False
+        Caption = 'Start text'
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+      end
+      object EndLabel: TLabel
+        Left = 120
+        Top = 0
+        Width = 112
+        Height = 20
+        Align = alClient
+        AutoSize = False
+        Caption = 'End text'
+        Font.Height = -12
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+      end
+    end
+    object TextRow: TPanel
+      Left = 14
+      Top = 196
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      ShowCaption = False
+      object StartEdit: TEdit
         Left = 0
         Top = 0
         Width = 112
@@ -143,36 +191,142 @@ inherited Form1: TForm1
         Margins.Top = 0
         Margins.Right = 8
         Margins.Bottom = 0
-        Caption = 'Diode'
+        Text = 'plus'
         TabOrder = 0
-        Tag = 2
-        OnClick = AddButtonClick
+        OnChange = LineChange
       end
-      object LampButton: TButton
+      object EndEdit: TEdit
         Left = 120
         Top = 0
         Width = 112
         Height = 32
         Align = alClient
-        Caption = 'Lamp'
+        Text = 'in'
         TabOrder = 1
-        Tag = 3
-        OnClick = AddButtonClick
+        OnChange = LineChange
       end
     end
-    object WireNote: TLabel
+    object RulesCaption: TLabel
       Left = 14
-      Top = 202
+      Top = 240
       Width = 232
-      Height = 52
+      Height = 22
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 10
+      Margins.Top = 12
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Drag from an output (right) to an input (left) to draw a wire. A wire that breaks the rule is not made.'
+      Caption = 'Rules'
+      Font.Height = -13
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object OutputRow: TPanel
+      Left = 14
+      Top = 270
+      Width = 232
+      Height = 24
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      ShowCaption = False
+      object OutputCheck: TCheckBox
+        Left = 0
+        Top = 0
+        Width = 22
+        Height = 24
+        Align = alLeft
+        Checked = True
+        TabOrder = 0
+        OnClick = RuleChange
+      end
+      object OutputLabel: TLabel
+        Left = 28
+        Top = 0
+        Width = 204
+        Height = 24
+        Align = alClient
+        AlignWithMargins = True
+        Margins.Left = 6
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 0
+        AutoSize = False
+        Caption = 'An output only starts a line'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = CheckLabelClick
+      end
+    end
+    object EndsRow: TPanel
+      Left = 14
+      Top = 302
+      Width = 232
+      Height = 24
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      ShowCaption = False
+      object EndsCheck: TCheckBox
+        Left = 0
+        Top = 0
+        Width = 22
+        Height = 24
+        Align = alLeft
+        Checked = True
+        TabOrder = 0
+        OnClick = RuleChange
+      end
+      object EndsLabel: TLabel
+        Left = 28
+        Top = 0
+        Width = 204
+        Height = 24
+        Align = alClient
+        AlignWithMargins = True
+        Margins.Left = 6
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 0
+        AutoSize = False
+        Caption = 'Lines need both ends'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = CheckLabelClick
+      end
+    end
+    object RuleNote: TLabel
+      Left = 14
+      Top = 334
+      Width = 232
+      Height = 40
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'A line starts at a filled point and ends at an open one.'
       Font.Height = -12
       Font.Name = 'Segoe UI'
       ParentFont = False
@@ -180,147 +334,33 @@ inherited Form1: TForm1
       Layout = tlTop
       WordWrap = True
     end
-    object EditCaption: TLabel
-      Left = 14
-      Top = 272
-      Width = 232
-      Height = 22
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 18
-      Margins.Right = 14
-      Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'Edit'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      Transparent = True
-      Layout = tlCenter
-      EllipsisPosition = epEndEllipsis
-    end
-    object RotateButton: TButton
-      Left = 14
-      Top = 300
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Caption = 'Rotate the selection 90 degrees'
-      TabOrder = 7
-      OnClick = RotateButtonClick
-    end
-    object DeleteButton: TButton
-      Left = 14
-      Top = 340
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Caption = 'Delete the selection'
-      TabOrder = 8
-      OnClick = DeleteButtonClick
-    end
-    object EditButton: TButton
-      Left = 14
-      Top = 380
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Caption = 'Edit the circuit'
-      TabOrder = 9
-      OnClick = EditButtonClick
-    end
   end
   inherited DemoContent: TPanel
-    Width = 904
-    Height = 636
-    object CheckCard: TPanel
-      Left = 0
-      Top = 504
-      Width = 904
-      Height = 132
-      Align = alBottom
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 0
-      Margins.Bottom = 0
-      ShowCaption = False
-      object CheckCaption: TLabel
-        Left = 12
-        Top = 8
-        Width = 880
-        Height = 22
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 12
-        Margins.Top = 8
-        Margins.Right = 12
-        Margins.Bottom = 0
-        AutoSize = False
-        Caption = 'Open ends'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object OpenList: TListBox
-        Left = 8
-        Top = 34
-        Width = 888
-        Height = 90
-        Align = alClient
-        AlignWithMargins = True
-        Margins.Left = 8
-        Margins.Top = 4
-        Margins.Right = 8
-        Margins.Bottom = 8
-        BorderStyle = bsNone
-        ItemHeight = 20
-        TabOrder = 1
-        OnClick = OpenListClick
+    Width = 804
+    Height = 616
+    inherited CodeCard: TPanel
+      inherited CodeText: TLabel
+        Caption = 'Line.Routing := lrOrthogonal;'#13#10'Line.StartLabel := ''plus'';'#13#10'Line.RequiresConnections := True;'#13#10'Shape.LinkPoints[0].LinkConstraint := lcTargetOnly;'
       end
     end
     object Blox: TTMSFNCBloxControl
       Left = 0
       Top = 0
-      Width = 904
-      Height = 492
+      Width = 804
+      Height = 484
       Align = alClient
       TabOrder = 1
       Look = lkModern
+      SnapGrid.Active = False
+      SnapGrid.Visible = False
       TopRuler.Visible = False
       LeftRuler.Visible = False
-      Interaction.ChangeTextWithDoubleClick = True
-      Zoom = 1.250000000000000000
+      OnRegisterElements = BloxRegisterElements
       OnElementInsert = BloxElementInsert
       OnElementPainted = BloxElementPainted
-      OnRegisterElements = BloxRegisterElements
-      OnModified = BloxModified
-      OnAfterUndo = BloxModified
-      OnAfterRedo = BloxModified
+      OnSelectionChange = BloxSelectionChange
+      OnAfterUndo = BloxSelectionChange
+      OnAfterRedo = BloxSelectionChange
     end
-  end
-  object BloxEditor: TTMSFNCBloxEditor
-    BloxControl = Blox
-    Left = 1000
-    Top = 640
   end
 end

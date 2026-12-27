@@ -2,11 +2,11 @@
 
 [Blox demos](../../../README.md) / [Lines and layout](../../../README.md#lines-and-layout) / Align and Snap
 
-TODO
+Shows how to line up and spread the selected shapes with one call, and what helps while you drag: guides that show when shapes line up, a grid the shapes snap to, and rulers. Three shapes are selected at the start, so the buttons work at once.
 
 ## Controls
 
-TODO
+`TTMSFNCBloxControl`
 
 ## Same family: Lines and layout
 

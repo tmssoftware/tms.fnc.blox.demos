@@ -1,38 +1,27 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - UML Classes'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
   TextHeight = 15
   inherited DemoHeader: TPanel
-    Width = 1200
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
-        Caption = 'Blox / Engineering'
+        Caption = 'Blox / Diagrams'
       end
       inherited DemoTitle: TLabel
-        Caption = 'Class Designer'
+        Caption = 'UML Classes'
       end
       inherited DemoDescription: TLabel
-        Caption = 'UML classes read from Delphi types with RTTI: members, associations and generalization'
+        Caption = 'Class blocks with attributes and operations, and the lines of a class diagram.'
       end
     end
   end
   inherited SettingsPanel: TPanel
-    Left = 888
-    Top = 72
-    Width = 300
-    Height = 636
-    Align = alRight
-    AlignWithMargins = True
-    Margins.Left = 0
-    Margins.Top = 0
-    Margins.Right = 12
-    Margins.Bottom = 12
+    Width = 260
+    Height = 616
     object ClassCaption: TLabel
       Left = 14
       Top = 14
-      Width = 272
+      Width = 232
       Height = 22
       Align = alTop
       AlignWithMargins = True
@@ -41,7 +30,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Class'
+      Caption = 'Select a class'
       Font.Height = -13
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
@@ -49,105 +38,89 @@ inherited Form1: TForm1
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object ClassEdit: TEdit
+    object NameLabel: TLabel
       Left = 14
-      Top = 42
-      Width = 272
-      Height = 23
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 9
-      TabOrder = 1
-      OnChange = ClassEditChange
-    end
-    object MemberCaption: TLabel
-      Left = 14
-      Top = 88
-      Width = 272
-      Height = 22
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 14
-      Margins.Right = 14
-      Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'Members'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      Transparent = True
-      Layout = tlCenter
-      EllipsisPosition = epEndEllipsis
-    end
-    object MemberList: TListBox
-      Left = 14
-      Top = 116
-      Width = 272
-      Height = 150
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 0
-      ItemHeight = 17
-      TabOrder = 3
-      OnClick = MemberListChange
-    end
-    object MemberRow: TPanel
-      Left = 14
-      Top = 274
-      Width = 272
-      Height = 32
+      Top = 44
+      Width = 232
+      Height = 20
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 8
       Margins.Right = 14
       Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'Class name'
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object NameEdit: TEdit
+      Left = 14
+      Top = 68
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      TabOrder = 2
+      OnChange = NameEditChange
+    end
+    object AttributesRow: TPanel
+      Left = 14
+      Top = 112
+      Width = 232
+      Height = 24
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
       ShowCaption = False
-      object VisibilityCombo: TComboBox
+      object AttributesCheck: TCheckBox
         Left = 0
         Top = 0
-        Width = 112
-        Height = 32
+        Width = 22
+        Height = 24
         Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Style = csDropDownList
-        ItemIndex = 2
+        Checked = True
         TabOrder = 0
-        Items.Strings = (
-          'Private'
-          'Protected'
-          'Public')
+        OnClick = SectionChange
       end
-      object MemberEdit: TEdit
-        Left = 120
+      object AttributesLabel: TLabel
+        Left = 28
         Top = 0
-        Width = 152
-        Height = 23
+        Width = 204
+        Height = 24
         Align = alClient
         AlignWithMargins = True
-        Margins.Left = 0
+        Margins.Left = 6
         Margins.Top = 0
         Margins.Right = 0
-        Margins.Bottom = 9
-        TabOrder = 1
+        Margins.Bottom = 0
+        AutoSize = False
+        Caption = 'Show the attributes'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = CheckLabelClick
       end
     end
-    object TypeRow: TPanel
+    object OperationsRow: TPanel
       Left = 14
-      Top = 314
-      Width = 272
-      Height = 32
+      Top = 144
+      Width = 232
+      Height = 24
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
@@ -155,238 +128,111 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
-      object KindCombo: TComboBox
+      object OperationsCheck: TCheckBox
         Left = 0
         Top = 0
-        Width = 112
-        Height = 32
+        Width = 22
+        Height = 24
         Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Style = csDropDownList
-        ItemIndex = 0
+        Checked = True
         TabOrder = 0
-        Items.Strings = (
-          'Attribute'
-          'Operation')
+        OnClick = SectionChange
       end
-      object TypeEdit: TEdit
-        Left = 120
+      object OperationsLabel: TLabel
+        Left = 28
         Top = 0
-        Width = 152
-        Height = 23
+        Width = 204
+        Height = 24
         Align = alClient
         AlignWithMargins = True
-        Margins.Left = 0
+        Margins.Left = 6
         Margins.Top = 0
         Margins.Right = 0
-        Margins.Bottom = 9
-        Hint = 'The type of an attribute, the result type of an operation'
-        ParentShowHint = False
-        ShowHint = True
-        TabOrder = 1
+        Margins.Bottom = 0
+        AutoSize = False
+        Caption = 'Show the operations'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = CheckLabelClick
       end
     end
-    object MemberButtons: TPanel
+    object AddLabel: TLabel
       Left = 14
-      Top = 354
-      Width = 272
-      Height = 32
+      Top = 180
+      Width = 232
+      Height = 20
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      ShowCaption = False
-      object AddButton: TButton
-        Left = 0
-        Top = 0
-        Width = 85
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'Add'
-        TabOrder = 0
-        OnClick = AddButtonClick
-      end
-      object ChangeButton: TButton
-        Left = 93
-        Top = 0
-        Width = 85
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'Change'
-        TabOrder = 1
-        OnClick = ChangeButtonClick
-      end
-      object RemoveButton: TButton
-        Left = 186
-        Top = 0
-        Width = 86
-        Height = 32
-        Align = alClient
-        Caption = 'Remove'
-        TabOrder = 2
-        OnClick = RemoveButtonClick
-      end
-    end
-    object LineCaption: TLabel
-      Left = 14
-      Top = 400
-      Width = 272
-      Height = 22
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 14
+      Margins.Top = 12
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Lines drawn from a link point'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
+      Caption = 'Add an attribute'
+      Font.Height = -12
+      Font.Name = 'Segoe UI'
       ParentFont = False
       Transparent = True
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object LineCombo: TComboBox
+    object AttributeEdit: TEdit
       Left = 14
-      Top = 428
-      Width = 272
+      Top = 204
+      Width = 232
       Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
-      Style = csDropDownList
-      ItemIndex = 0
-      TabOrder = 8
-      Items.Strings = (
-        'Association'
-        'Composition'
-        'Generalization')
-      OnChange = LineComboChange
+      Text = '+ Email: string'
+      TabOrder = 6
+    end
+    object AddButton: TButton
+      Left = 14
+      Top = 244
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Caption = 'Add'
+      TabOrder = 7
+      OnClick = AddButtonClick
     end
   end
   inherited DemoContent: TPanel
-    Left = 12
-    Top = 72
-    Width = 864
-    Height = 636
-    Align = alClient
-    AlignWithMargins = True
-    Margins.Left = 12
-    Margins.Top = 0
-    Margins.Right = 12
-    Margins.Bottom = 12
-    object ToolBar: TPanel
-      Left = 0
-      Top = 0
-      Width = 864
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 0
-      Margins.Bottom = 12
-      ShowCaption = False
-      object FillButton: TButton
-        Left = 0
-        Top = 0
-        Width = 150
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Hint = 'Draws the classes of UShopTypes.pas again'
-        ParentShowHint = False
-        ShowHint = True
-        Caption = 'Fill from RTTI'
-        TabOrder = 0
-        OnClick = FillButtonClick
-      end
-      object NewClassButton: TButton
-        Left = 158
-        Top = 0
-        Width = 110
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'New class'
-        TabOrder = 1
-        OnClick = NewClassButtonClick
-      end
-      object LayoutButton: TButton
-        Left = 276
-        Top = 0
-        Width = 110
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'Lay out'
-        TabOrder = 2
-        OnClick = LayoutButtonClick
-      end
-      object EditorButton: TButton
-        Left = 704
-        Top = 0
-        Width = 160
-        Height = 32
-        Align = alRight
-        AlignWithMargins = True
-        Margins.Left = 8
-        Margins.Top = 0
-        Margins.Right = 0
-        Margins.Bottom = 0
-        Caption = 'Edit the diagram'
-        TabOrder = 3
-        OnClick = EditorButtonClick
+    Width = 804
+    Height = 616
+    inherited CodeCard: TPanel
+      inherited CodeText: TLabel
+        Caption = 'c.Stereotype := ''entity'';'#13#10'c.Attributes.Add.MemberText := ''+ Name: string'';'#13#10'c.Operations.Add.MemberText := ''+ PlaceOrder(ANo: Integer)'';'#13#10''
       end
     end
     object Blox: TTMSFNCBloxControl
       Left = 0
-      Top = 44
-      Width = 864
-      Height = 592
+      Top = 0
+      Width = 804
+      Height = 484
       Align = alClient
       TabOrder = 1
-      LeftRuler.Visible = False
-      TopRuler.Visible = False
-      OnSelectionChange = BloxSelectionChange
       Look = lkModern
+      SnapGrid.Active = False
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+      OnSelectionChange = BloxSelectionChange
+      OnAfterUndo = BloxSelectionChange
+      OnAfterRedo = BloxSelectionChange
     end
-  end
-  object BloxEditor: TTMSFNCBloxEditor
-    BloxControl = Blox
-    Left = 1000
-    Top = 640
   end
 end
