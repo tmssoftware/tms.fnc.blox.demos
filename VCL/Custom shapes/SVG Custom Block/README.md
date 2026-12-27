@@ -11,5 +11,6 @@ A solar field of blocks that show an SVG picture instead of an outline: a solar 
 ## Same family: Custom shapes
 
 - [Draw Custom Block](../Draw%20Custom%20Block/README.md)
+- [Paint on Shapes](../Paint%20on%20Shapes/README.md)
 
 Frameworks: FMX, VCL, WEB

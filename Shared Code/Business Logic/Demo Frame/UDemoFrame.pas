@@ -4,8 +4,9 @@
 
   A demo form inherits TDemoFrameForm (File > New > Inheritable Items, or "inherited Form1: TForm1" in its form
   file) and sets in the designer: the Caption ("TMS FNC Blox - <name>"), the texts of DemoCrumb ("Blox / <family>"),
-  DemoTitle and DemoDescription, its settings in SettingsPanel and its subject in DemoContent. Code calls
-  ShowLastAction for the line at the bottom of the settings. The frame gives the rest: the theme family and the
+  DemoTitle and DemoDescription, its settings in SettingsPanel, its subject in DemoContent and the two to four lines
+  that matter in CodeText (a demo without them hides CodeCard). Code calls ShowLastAction for the line at the bottom
+  of the settings, and ShowCode when a setting changes the lines. The frame gives the rest: the theme family and the
   Light / Dark / Auto mode, "About this demo" with the README of the demo and its family, and the text colours of
   the theme. It is the frame of the TMS FNC Core demos: Core has no FNC label, button or combo box, so the frame is
   made of native controls, the same parts and sizes as the UI Pack frame. VCL and WEB share the form file (the WEB
@@ -69,6 +70,9 @@ type
     LastActionCaption: TDemoLabel;
     LastActionText: TDemoLabel;
     DemoContent: TDemoBox;
+    CodeCard: TDemoCard;
+    CodeCaption: TDemoLabel;
+    CodeText: TDemoLabel;
     AboutPane: TDemoCard;
     AboutHeader: TDemoBox;
     AboutCloseButton: TDemoButton;
@@ -115,6 +119,8 @@ type
     destructor Destroy; override;
     { the line at the bottom of the settings: what the user did last }
     procedure ShowLastAction(const AText: string);
+    { the lines of code of the card under the subject }
+    procedure ShowCode(const ACode: string);
   end;
 
 { helpers for a control a demo paints itself }
@@ -368,13 +374,24 @@ begin
 end;
 {$ENDIF}
 
-procedure TDemoFrameForm.ShowLastAction(const AText: string);
+{ the text of a label, under the name each framework gives it }
+procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
 begin
   {$IFDEF FMX}
-  LastActionText.Text := AText;
+  ALabel.Text := AText;
   {$ELSE}
-  LastActionText.Caption := AText;
+  ALabel.Caption := AText;
   {$ENDIF}
+end;
+
+procedure TDemoFrameForm.ShowLastAction(const AText: string);
+begin
+  SetLabelText(LastActionText, AText);
+end;
+
+procedure TDemoFrameForm.ShowCode(const ACode: string);
+begin
+  SetLabelText(CodeText, ACode);
 end;
 
 { the theme in effect: the text colours of the native labels, the cards and the theme choice }
@@ -390,12 +407,15 @@ begin
     sec := t[ttTextSecondary];
     SetTextColor(DemoTitle, txt);
     SetTextColor(LastActionCaption, txt);
+    SetTextColor(CodeCaption, txt);
+    SetTextColor(CodeText, txt);
     SetTextColor(AboutTitle, txt);
     SetTextColor(AboutText, txt);
     SetTextColor(DemoCrumb, sec);
     SetTextColor(DemoDescription, sec);
     SetTextColor(LastActionText, sec);
     SetCardColor(SettingsPanel, t[ttSurface], t[ttBorder]);
+    SetCardColor(CodeCard, t[ttSurface], t[ttBorder]);
     SetCardColor(AboutPane, t[ttSurface], t[ttBorder]);
     SetCardColor(LastActionLine, t[ttDivider], t[ttDivider]);
     {$IFDEF WEBLIB}

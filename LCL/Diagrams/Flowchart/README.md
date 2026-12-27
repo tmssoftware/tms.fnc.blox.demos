@@ -10,8 +10,10 @@ A video upload flowchart built in code: terminal, action and decision blocks lin
 
 ## Same family: Diagrams
 
-- [Layout and Export](../../../FMX/Diagrams/Layout%20and%20Export/README.md)
-- [Navigator](../../../FMX/Diagrams/Navigator/README.md)
 - [Shape Gallery](../../../FMX/Diagrams/Shape%20Gallery/README.md)
+- [Navigator](../../../FMX/Diagrams/Navigator/README.md)
+- [Layers](../../../FMX/Diagrams/Layers/README.md)
+- [UML Classes](../../../FMX/Diagrams/UML%20Classes/README.md)
+- [Themes and Look](../../../FMX/Diagrams/Themes%20and%20Look/README.md)
 
 Frameworks: FMX, VCL, LCL

@@ -8,8 +8,4 @@ One window with the main features of Blox: a live order flow walked step by step
 
 `TTMSFNCBloxControl`, `TTMSFNCBloxSelector`, `TTMSFNCBloxNavigator`, `TTMSFNCBloxEditor`, `TTMSFNCBloxFlowRunner`, `TTMSFNCBloxDatabaseAdapter`, `TTMSFNCBloxAI` (FMX, VCL)
 
-## Same family: Start here
-
-- (the only demo of this family)
-
 Frameworks: FMX, VCL, WEB

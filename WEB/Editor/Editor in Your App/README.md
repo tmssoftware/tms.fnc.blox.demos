@@ -10,6 +10,6 @@ Shows the diagram editor, `TTMSFNCBloxEditor`, as a part of your own application
 
 ## Same family: Editor
 
-- [Ask AI](../Ask%20AI/README.md)
+- [Ask AI](../../../FMX/Editor/Ask%20AI/README.md)
 
 Frameworks: FMX, VCL, WEB

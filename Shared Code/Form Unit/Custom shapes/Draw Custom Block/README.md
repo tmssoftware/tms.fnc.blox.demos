@@ -11,5 +11,6 @@ Three logic gates written for the demo (AND, OR, NOT): each block draws its own 
 ## Same family: Custom shapes
 
 - [SVG Custom Block](../SVG%20Custom%20Block/README.md)
+- [Paint on Shapes](../Paint%20on%20Shapes/README.md)
 
 Frameworks: FMX, VCL, WEB

@@ -203,6 +203,54 @@ object DemoFrameForm: TDemoFrameForm
     Size.Width = 804.000000000000000000
     Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
+    object CodeCard: TRectangle
+      Align = Bottom
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 496.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CodeCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 776.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        Text = 'The code'
+      end
+      object CodeText: TLabel
+        Align = Client
+        StyledSettings = []
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 34.000000000000000000
+        Size.Width = 776.000000000000000000
+        Size.Height = 78.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = False
+        Text = ''
+      end
+    end
   end
   object AboutPane: TRectangle
     Anchors = [akTop, akRight, akBottom]

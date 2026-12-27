@@ -10,8 +10,10 @@ Shows the registered shapes and lines and their look settings. Search the galler
 
 ## Same family: Diagrams
 
-- [Flowchart](../Flowchart/README.md)
-- [Layout and Export](../Layout%20and%20Export/README.md)
+- [Flowchart](../../../FMX/Diagrams/Flowchart/README.md)
 - [Navigator](../Navigator/README.md)
+- [Layers](../Layers/README.md)
+- [UML Classes](../../../FMX/Diagrams/UML%20Classes/README.md)
+- [Themes and Look](../Themes%20and%20Look/README.md)
 
 Frameworks: FMX, VCL, WEB
