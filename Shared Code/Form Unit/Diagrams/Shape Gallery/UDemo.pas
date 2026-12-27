@@ -200,15 +200,6 @@ resourcestring
   sEdited = 'The code shows the shape of the diagram editor';
   sNoShape = '{ choose a shape in the gallery }';
 
-procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
-begin
-  {$IFDEF FMX}
-  ALabel.Text := AText;
-  {$ELSE}
-  ALabel.Caption := AText;
-  {$ENDIF}
-end;
-
 function ComboColor(AIndex: Integer): TTMSFNCGraphicsColor;
 begin
   Result := TTMSFNCGraphics.HTMLToColor(Colors[AIndex]);

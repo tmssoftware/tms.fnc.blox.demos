@@ -94,11 +94,6 @@ resourcestring
   sStart = 'Three shapes are selected: line them up';
   sDrag = 'Drag a shape to try it';
 
-function IsOn(ACheck: TCheckBox): Boolean;
-begin
-  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
-end;
-
 { TForm1 }
 
 procedure TForm1.FormCreate(Sender: TObject);

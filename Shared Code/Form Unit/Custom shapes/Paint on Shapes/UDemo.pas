@@ -114,11 +114,6 @@ resourcestring
   sPaused = 'Paused';
   sLive = 'A new value every 1.5 seconds';
 
-function IsOn(ACheck: TCheckBox): Boolean;
-begin
-  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
-end;
-
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   BuildLine;

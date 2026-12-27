@@ -99,6 +99,9 @@ type
     {$ENDIF}
     {$IFNDEF FMX}
     procedure SetPanelLook;
+    {$IFNDEF WEBLIB}
+    procedure ColorNativeControls(ASurface, AText: TTMSFNCGraphicsColor);
+    {$ENDIF}
     {$ENDIF}
     {$IFDEF WEBLIB}
     procedure ColorNativeControls(AColor: TTMSFNCGraphicsColor);
@@ -133,6 +136,11 @@ function ThemeOf(AControl: TComponent): TTMSFNCResolvedTheme;
   a form on another DPI, so there the height is set in pixels of the form that owns AControl }
 procedure DemoPixelFont(AFont: TTMSFNCGraphicsFont; ASize: Single; AControl: TControl);
 
+{ the text of a label and the state of a check box, under the name each framework gives them }
+procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
+function IsOn(ACheck: TCheckBox): Boolean;
+procedure SetOn(ACheck: TCheckBox; AOn: Boolean);
+
 { a file the demo ships next to its project (an SVG picture): on FMX and VCL its path, found from the folder of the
   executable up ('' when it is not there); on WEB its name, as the file is deployed next to the page }
 function DemoFile(const AName: string): string;
@@ -141,7 +149,7 @@ implementation
 
 {$IFNDEF WEBLIB}
 uses
-  System.IOUtils, {$IFDEF FMX}FMX.TMSFNCUtils{$ELSE}VCL.TMSFNCUtils{$ENDIF};
+  System.IOUtils, {$IFDEF FMX}FMX.TMSFNCUtils{$ELSE}Winapi.UxTheme, VCL.TMSFNCUtils{$ENDIF};
 {$ENDIF}
 
 {$IFDEF FMX}
@@ -149,6 +157,14 @@ uses
 {$ENDIF}
 {$IFNDEF FMX}
 {$R *.dfm}
+{$ENDIF}
+
+{$IFNDEF FMX}
+{$IFNDEF WEBLIB}
+type
+  { gives the colour and the font of any input }
+  TDemoInput = class(TWinControl);
+{$ENDIF}
 {$ENDIF}
 
 const
@@ -374,7 +390,45 @@ begin
 end;
 {$ENDIF}
 
-{ the text of a label, under the name each framework gives it }
+{$IFNDEF FMX}
+{$IFNDEF WEBLIB}
+{ Windows draws the native controls light or dark by the theme of their window; an input also takes the surface and text
+  colours }
+procedure TDemoFrameForm.ColorNativeControls(ASurface, AText: TTMSFNCGraphicsColor);
+const
+  ButtonThemes: array[Boolean] of string = ('Explorer', 'DarkMode_Explorer');
+  InputThemes: array[Boolean] of string = ('CFD', 'DarkMode_CFD');
+var
+  I: Integer;
+  c: TComponent;
+begin
+  for I := 0 to ComponentCount - 1 do
+  begin
+    c := Components[I];
+    if (c is TButton) or (c is TCheckBox) or (c is TListBox) or (c is TMemo) then
+      SetWindowTheme(TWinControl(c).Handle, PChar(ButtonThemes[CurrentIsDark]), nil)
+    else if (c is TComboBox) or (c is TEdit) then
+      SetWindowTheme(TWinControl(c).Handle, PChar(InputThemes[CurrentIsDark]), nil);
+    if (c is TCustomCombo) or (c is TCustomEdit) then
+    begin
+      TDemoInput(c).Color := ASurface;
+      TDemoInput(c).Font.Color := AText;
+    end;
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
+
+function IsOn(ACheck: TCheckBox): Boolean;
+begin
+  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
+end;
+
+procedure SetOn(ACheck: TCheckBox; AOn: Boolean);
+begin
+  ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := AOn;
+end;
+
 procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
 begin
   {$IFDEF FMX}
@@ -420,6 +474,11 @@ begin
     SetCardColor(LastActionLine, t[ttDivider], t[ttDivider]);
     {$IFDEF WEBLIB}
     ColorNativeControls(txt);
+    {$ENDIF}
+    {$IFNDEF FMX}
+    {$IFNDEF WEBLIB}
+    ColorNativeControls(t[ttSurface], txt);
+    {$ENDIF}
     {$ENDIF}
   end;
   ShowThemeChoice;

@@ -166,15 +166,6 @@ resourcestring
   sPage = '1 m of the floor is %d cm on paper: one A4 page.';
   sSaved = 'Saved %s in your documents folder';
 
-procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
-begin
-  {$IFDEF FMX}
-  ALabel.Text := AText;
-  {$ELSE}
-  ALabel.Caption := AText;
-  {$ENDIF}
-end;
-
 { whether the rotated outlines of two blocks overlap. Two rectangles are apart when they are apart along a side of one
   of them, so the corners of both are measured along the two directions of each }
 function Overlap(ABlock1, ABlock2: TTMSFNCBloxBlock): Boolean;

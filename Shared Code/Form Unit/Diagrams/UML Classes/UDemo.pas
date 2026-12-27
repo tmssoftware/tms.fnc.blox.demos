@@ -90,21 +90,6 @@ resourcestring
   sHidden = 'hidden';
   sUndoName = 'class';
 
-function IsOn(ACheck: TCheckBox): Boolean;
-begin
-  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
-end;
-
-procedure SetOn(ACheck: TCheckBox; AOn: Boolean);
-begin
-  ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := AOn;
-end;
-
-procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
-begin
-  ALabel.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := AText;
-end;
-
 function ShownText(AShown: Boolean): string;
 begin
   if AShown then

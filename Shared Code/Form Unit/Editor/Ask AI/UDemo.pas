@@ -111,6 +111,8 @@ resourcestring
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  { the lines the AI adds are the ones the control draws: with an arrow }
+  Blox.Presenter.ConnectionLineId := TTMSFNCBloxDFDDataFlowLine.ClassName;
   BuildOrderFlow;
 end;
 

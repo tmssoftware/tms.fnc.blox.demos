@@ -94,11 +94,6 @@ resourcestring
   sMixed = 'Mixed up: now lay it out';
   sMix = 'mix up';
 
-function IsOn(ACheck: TCheckBox): Boolean;
-begin
-  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
-end;
-
 { TForm1 }
 
 procedure TForm1.FormCreate(Sender: TObject);

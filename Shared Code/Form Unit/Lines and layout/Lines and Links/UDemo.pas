@@ -133,16 +133,6 @@ resourcestring
   sLineChanged = 'The line is changed';
   sTryRules = 'Drag from a point of a shape to draw a line';
 
-function IsOn(ACheck: TCheckBox): Boolean;
-begin
-  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
-end;
-
-procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
-begin
-  ALabel.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := AText;
-end;
-
 { TWire }
 
 constructor TWire.Create;
