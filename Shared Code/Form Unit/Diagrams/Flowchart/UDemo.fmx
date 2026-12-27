@@ -1,11 +1,9 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Flowchart'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
   DesignerMasterStyle = 0
   inherited DemoHeader: TLayout
-    Size.Width = 1200.000000000000000000
+    Size.Width = 1100.000000000000000000
     Size.PlatformDefault = False
     inherited DemoTexts: TLayout
       inherited DemoCrumb: TLabel
@@ -15,15 +13,15 @@ inherited Form1: TForm1
         Text = 'Flowchart'
       end
       inherited DemoDescription: TLabel
-        Text = 'A flowchart built in code: blocks, lines with text, its own colours or the colours of the theme'
+        Text = 'Blocks and lines made in code: a line holds on to the link points of its shapes.'
       end
     end
   end
   inherited SettingsPanel: TRectangle
     Size.Width = 260.000000000000000000
-    Size.Height = 636.000000000000000000
+    Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
-    object ColorsCaption: TLabel
+    object DiagramCaption: TLabel
       Align = Top
       StyledSettings = [Family]
       Margins.Left = 14.000000000000000000
@@ -39,34 +37,92 @@ inherited Form1: TForm1
       TextSettings.VertAlign = Center
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
-      Text = 'Colours'
+      Text = 'Diagram'
     end
-    object ColorsCombo: TComboBox
+    object LibraryRow: TLayout
       Align = Top
-      Hint = 'Own colours: fill, outline and text set on every shape'
-      Items.Strings = (
-        'Own colours'
-        'Theme colours')
-      ItemIndex = 0
       Margins.Left = 14.000000000000000000
       Margins.Top = 6.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
       Position.Y = 42.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 32.000000000000000000
+      Size.Height = 26.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 2
-      OnChange = ColorsComboChange
+      object LibraryCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = LibraryCheckChange
+      end
+      object LibraryLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Show the shape library'
+        OnClick = CheckLabelClick
+      end
     end
-    object ViewCaption: TLabel
+    object ThemeColorsRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 74.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object ThemeColorsCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = ThemeColorsCheckChange
+      end
+      object ThemeColorsLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Colors of the theme'
+        OnClick = CheckLabelClick
+      end
+    end
+    object ZoomCaption: TLabel
       Align = Top
       StyledSettings = [Family]
       Margins.Left = 14.000000000000000000
-      Margins.Top = 18.000000000000000000
+      Margins.Top = 12.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 92.000000000000000000
+      Position.Y = 112.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 22.000000000000000000
       Size.PlatformDefault = False
@@ -75,152 +131,84 @@ inherited Form1: TForm1
       TextSettings.VertAlign = Center
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
-      Text = 'View'
+      Text = 'Zoom'
     end
-    object ViewRow: TLayout
+    object ZoomCombo: TComboBox
       Align = Top
+      Items.Strings = (
+        'Fit'
+        '75 %'
+        '100 %'
+        '150 %')
+      ItemIndex = 2
       Margins.Left = 14.000000000000000000
-      Margins.Top = 6.000000000000000000
+      Margins.Top = 4.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 120.000000000000000000
+      Position.Y = 138.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      object FitButton: TButton
-        Align = Left
-        Margins.Right = 8.000000000000000000
-        Position.X = 0.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 112.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 0
-        Text = 'Fit'
-        OnClick = FitButtonClick
-      end
-      object ActualSizeButton: TButton
-        Align = Client
-        Position.X = 120.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 112.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 1
-        Text = '100 %'
-        OnClick = ActualSizeButtonClick
-      end
+      TabOrder = 4
+      OnChange = ZoomComboChange
     end
-    object LibraryCombo: TComboBox
+    object BuildButton: TButton
       Align = Top
-      Items.Strings = (
-        'Show the shape library'
-        'Hide the shape library')
-      ItemIndex = 0
       Margins.Left = 14.000000000000000000
-      Margins.Top = 8.000000000000000000
+      Margins.Top = 12.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 160.000000000000000000
+      Position.Y = 182.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 5
-      OnChange = LibraryComboChange
-    end
-    object ExportCaption: TLabel
-      Align = Top
-      StyledSettings = [Family]
-      Margins.Left = 14.000000000000000000
-      Margins.Top = 18.000000000000000000
-      Margins.Right = 14.000000000000000000
-      Position.X = 14.000000000000000000
-      Position.Y = 210.000000000000000000
-      Size.Width = 232.000000000000000000
-      Size.Height = 22.000000000000000000
-      Size.PlatformDefault = False
-      TextSettings.Font.Size = 13.000000000000000000
-      TextSettings.Font.StyleExt = {00060000000000000004000000}
-      TextSettings.VertAlign = Center
-      TextSettings.WordWrap = False
-      TextSettings.Trimming = Character
-      Text = 'Export'
-    end
-    object SaveImageButton: TButton
-      Align = Top
-      Hint = 'Saves the diagram as a PNG image in your documents folder'
-      Margins.Left = 14.000000000000000000
-      Margins.Top = 6.000000000000000000
-      Margins.Right = 14.000000000000000000
-      Position.X = 14.000000000000000000
-      Position.Y = 238.000000000000000000
-      Size.Width = 232.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 7
-      Text = 'Save as image'
-      OnClick = SaveImageButtonClick
+      Text = 'Build it again'
+      OnClick = BuildButtonClick
     end
   end
   inherited DemoContent: TLayout
-    Size.Width = 904.000000000000000000
-    Size.Height = 636.000000000000000000
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
-    object LibraryCard: TRectangle
+    inherited CodeCard: TRectangle
+      Size.Width = 804.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      inherited CodeText: TLabel
+        Text =
+          'Shape := TTMSFNCBloxFlowActionBlock.Create;'#13#10 +
+          'Shape.Text := ''Check stock'';'#13#10 +
+          'Blox.Blox.Add(Shape);'#13#10 +
+          'Line.SourceLinkPoint.AnchorLink := Shape.LinkPoints[3]; // its right side'
+      end
+    end
+    object ShapeLibrary: TTMSFNCBloxSelector
       Align = Left
-      Fill.Color = claWhite
-      Stroke.Color = xFFE0E0E0
       Margins.Right = 12.000000000000000000
       Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 232.000000000000000000
-      Size.Height = 636.000000000000000000
+      Size.Width = 172.000000000000000000
+      Size.Height = 484.000000000000000000
       Size.PlatformDefault = False
-      XRadius = 8.000000000000000000
-      YRadius = 8.000000000000000000
-      object LibraryTitle: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 12.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 12.000000000000000000
-        Position.X = 12.000000000000000000
-        Position.Y = 8.000000000000000000
-        Size.Width = 208.000000000000000000
-        Size.Height = 22.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 13.000000000000000000
-        TextSettings.Font.StyleExt = {00060000000000000004000000}
-        TextSettings.VertAlign = Center
-        TextSettings.WordWrap = False
-        TextSettings.Trimming = Character
-        Text = 'Shapes'
-      end
-      object Selector: TTMSFNCBloxSelector
-        Align = Client
-        Margins.Left = 8.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 8.000000000000000000
-        Margins.Bottom = 8.000000000000000000
-        Position.X = 8.000000000000000000
-        Position.Y = 36.000000000000000000
-        Size.Width = 216.000000000000000000
-        Size.Height = 592.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 1
-        Look = lkModern
-        BloxControl = Blox
-      end
+      TabOrder = 1
+      BloxControl = Blox
+      Columns = 2
+      Look = lkModern
+      Modes = [bsmBlocks]
     end
     object Blox: TTMSFNCBloxControl
       Align = Client
-      Position.X = 244.000000000000000000
+      Position.X = 184.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 660.000000000000000000
-      Size.Height = 636.000000000000000000
+      Size.Width = 620.000000000000000000
+      Size.Height = 484.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 1
+      TabOrder = 2
       Look = lkModern
+      LeftRuler.Visible = False
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
     end
   end
 end

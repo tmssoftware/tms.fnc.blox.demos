@@ -1,11 +1,9 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Flowchart'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
   TextHeight = 15
   inherited DemoHeader: TPanel
-    Width = 1200
+    Width = 1100
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
         Caption = 'Blox / Diagrams'
@@ -14,14 +12,14 @@ inherited Form1: TForm1
         Caption = 'Flowchart'
       end
       inherited DemoDescription: TLabel
-        Caption = 'A flowchart built in code: blocks, lines with text, its own colours or the colours of the theme'
+        Caption = 'Blocks and lines made in code: a line holds on to the link points of its shapes.'
       end
     end
   end
   inherited SettingsPanel: TPanel
     Width = 260
-    Height = 636
-    object ColorsCaption: TLabel
+    Height = 616
+    object DiagramCaption: TLabel
       Left = 14
       Top = 14
       Width = 232
@@ -33,7 +31,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Colours'
+      Caption = 'Diagram'
       Font.Height = -13
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
@@ -41,53 +39,11 @@ inherited Form1: TForm1
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object ColorsCombo: TComboBox
+    object LibraryRow: TPanel
       Left = 14
       Top = 42
       Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Hint = 'Own colours: fill, outline and text set on every shape'
-      ParentShowHint = False
-      ShowHint = True
-      Style = csDropDownList
-      ItemIndex = 0
-      TabOrder = 2
-      Items.Strings = (
-        'Own colours'
-        'Theme colours')
-      OnChange = ColorsComboChange
-    end
-    object ViewCaption: TLabel
-      Left = 14
-      Top = 92
-      Width = 232
-      Height = 22
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 18
-      Margins.Right = 14
-      Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'View'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      Transparent = True
-      Layout = tlCenter
-      EllipsisPosition = epEndEllipsis
-    end
-    object ViewRow: TPanel
-      Left = 14
-      Top = 120
-      Width = 232
-      Height = 32
+      Height = 26
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
@@ -95,64 +51,87 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
-      object FitButton: TButton
+      object LibraryCheck: TCheckBox
         Left = 0
         Top = 0
-        Width = 112
-        Height = 32
+        Width = 26
+        Height = 26
         Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'Fit'
+        Checked = True
+        State = cbChecked
         TabOrder = 0
-        OnClick = FitButtonClick
+        OnClick = LibraryCheckChange
       end
-      object ActualSizeButton: TButton
-        Left = 120
+      object LibraryLabel: TLabel
+        Left = 26
         Top = 0
-        Width = 112
-        Height = 32
+        Width = 206
+        Height = 26
         Align = alClient
-        Caption = '100 %'
-        TabOrder = 1
-        OnClick = ActualSizeButtonClick
+        AutoSize = False
+        Caption = 'Show the shape library'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = CheckLabelClick
       end
     end
-    object LibraryCombo: TComboBox
+    object ThemeColorsRow: TPanel
       Left = 14
-      Top = 160
+      Top = 74
       Width = 232
-      Height = 32
+      Height = 26
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 8
+      Margins.Top = 6
       Margins.Right = 14
       Margins.Bottom = 0
-      Style = csDropDownList
-      ItemIndex = 0
-      TabOrder = 5
-      Items.Strings = (
-        'Show the shape library'
-        'Hide the shape library')
-      OnChange = LibraryComboChange
+      ShowCaption = False
+      object ThemeColorsCheck: TCheckBox
+        Left = 0
+        Top = 0
+        Width = 26
+        Height = 26
+        Align = alLeft
+        Checked = True
+        State = cbChecked
+        TabOrder = 0
+        OnClick = ThemeColorsCheckChange
+      end
+      object ThemeColorsLabel: TLabel
+        Left = 26
+        Top = 0
+        Width = 206
+        Height = 26
+        Align = alClient
+        AutoSize = False
+        Caption = 'Colors of the theme'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = CheckLabelClick
+      end
     end
-    object ExportCaption: TLabel
+    object ZoomCaption: TLabel
       Left = 14
-      Top = 210
+      Top = 112
       Width = 232
       Height = 22
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 18
+      Margins.Top = 12
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Export'
+      Caption = 'Zoom'
       Font.Height = -13
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
@@ -160,84 +139,85 @@ inherited Form1: TForm1
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object SaveImageButton: TButton
+    object ZoomCombo: TComboBox
       Left = 14
-      Top = 238
+      Top = 138
       Width = 232
       Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
-      Hint = 'Saves the diagram as a PNG image in your documents folder'
-      ParentShowHint = False
-      ShowHint = True
-      Caption = 'Save as image'
-      TabOrder = 7
-      OnClick = SaveImageButtonClick
+      Style = csDropDownList
+      ItemIndex = 2
+      Items.Strings = (
+        'Fit'
+        '75 %'
+        '100 %'
+        '150 %')
+      TabOrder = 4
+      OnChange = ZoomComboChange
+    end
+    object BuildButton: TButton
+      Left = 14
+      Top = 182
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Caption = 'Build it again'
+      TabOrder = 5
+      OnClick = BuildButtonClick
     end
   end
   inherited DemoContent: TPanel
-    Width = 904
-    Height = 636
-    object LibraryCard: TPanel
+    Width = 804
+    Height = 616
+    inherited CodeCard: TPanel
+      Width = 804
+      Height = 120
+      inherited CodeText: TLabel
+        Caption =
+          'Shape := TTMSFNCBloxFlowActionBlock.Create;'#13#10 +
+          'Shape.Text := ''Check stock'';'#13#10 +
+          'Blox.Blox.Add(Shape);'#13#10 +
+          'Line.SourceLinkPoint.AnchorLink := Shape.LinkPoints[3]; // its right side'
+      end
+    end
+    object ShapeLibrary: TTMSFNCBloxSelector
       Left = 0
       Top = 0
-      Width = 232
-      Height = 636
+      Width = 172
+      Height = 484
       Align = alLeft
       AlignWithMargins = True
       Margins.Left = 0
       Margins.Top = 0
       Margins.Right = 12
       Margins.Bottom = 0
-      ShowCaption = False
-      object LibraryTitle: TLabel
-        Left = 12
-        Top = 8
-        Width = 208
-        Height = 22
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 12
-        Margins.Top = 8
-        Margins.Right = 12
-        Margins.Bottom = 0
-        AutoSize = False
-        Caption = 'Shapes'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object Selector: TTMSFNCBloxSelector
-        Left = 8
-        Top = 36
-        Width = 216
-        Height = 592
-        Align = alClient
-        AlignWithMargins = True
-        Margins.Left = 8
-        Margins.Top = 6
-        Margins.Right = 8
-        Margins.Bottom = 8
-        TabOrder = 1
-        Look = lkModern
-        BloxControl = Blox
-      end
+      TabOrder = 1
+      BloxControl = Blox
+      Columns = 2
+      Look = lkModern
+      Modes = [bsmBlocks]
     end
     object Blox: TTMSFNCBloxControl
-      Left = 244
+      Left = 184
       Top = 0
-      Width = 660
-      Height = 636
+      Width = 620
+      Height = 484
       Align = alClient
-      TabOrder = 1
+      TabOrder = 2
       Look = lkModern
+      LeftRuler.Visible = False
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
     end
   end
 end
