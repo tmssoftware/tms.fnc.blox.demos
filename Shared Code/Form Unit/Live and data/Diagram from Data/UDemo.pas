@@ -139,6 +139,8 @@ begin
   People.FieldDefs.Add('Department', ftString, 20);
   People.FieldDefs.Add('Color', ftString, 20);
   People.CreateDataSet;
+  { TMS WEB Core does not open it with CreateDataSet }
+  People.Open;
   FNextId := 1;
   People.DisableControls;
   try

@@ -324,6 +324,8 @@ begin
   People.FieldDefs.Add('ManagerId', ftInteger);
   People.FieldDefs.Add('Name', ftString, 40);
   People.CreateDataSet;
+  { TMS WEB Core does not open it with CreateDataSet }
+  People.Open;
   AddPerson(1, 0, 'Emma Peeters');
   AddPerson(2, 1, 'Lucas Janssens');
   AddPerson(3, 1, 'Olivia Maes');
