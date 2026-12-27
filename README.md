@@ -14,7 +14,15 @@ The tour of Blox: the main features in one window.
 Diagrams built in code, their colours, zoom and the overview of a large diagram.
 
 - [Flowchart](FMX/Diagrams/Flowchart/README.md) - FMX, VCL, LCL
+- [Layout and Export](FMX/Diagrams/Layout%20and%20Export/README.md) - FMX, VCL, WEB
 - [Navigator](FMX/Diagrams/Navigator/README.md) - FMX, VCL, WEB
+- [Shape Gallery](FMX/Diagrams/Shape%20Gallery/README.md) - FMX, VCL, WEB
+
+## Editor
+
+Working on a diagram: the diagram editor and the AI functions.
+
+- [Ask AI](FMX/Editor/Ask%20AI/README.md) - FMX, VCL
 
 ## Custom shapes
 
