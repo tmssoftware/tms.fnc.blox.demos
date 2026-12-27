@@ -84,6 +84,7 @@ type
     procedure ShowFile;
     procedure MarkTemplate;
   protected
+    procedure DoShow; override;
     procedure ThemeChanged(Sender: TObject); override;
   end;
 
@@ -137,13 +138,25 @@ begin
     begin
       thumb := TTMSFNCBloxControl(Components[I]);
       TTMSFNCBloxDiagramTemplates.Build(thumb.Blox, TTMSFNCBloxDiagramTemplate(thumb.Tag));
-      thumb.Presenter.ZoomMoveToFit(ThumbMargin);
     end;
   NewFrom(dtFlowchart);
 end;
 
-procedure TForm1.FormResize(Sender: TObject);
+{ the browser has given the small pictures their size by now }
+procedure TForm1.DoShow;
 begin
+  inherited;
+  FormResize(nil);
+end;
+
+procedure TForm1.FormResize(Sender: TObject);
+var
+  I: Integer;
+begin
+  { a small picture shows its template in full, the diagram has more room around it }
+  for I := 0 to ComponentCount - 1 do
+    if (Components[I] is TTMSFNCBloxControl) and (Components[I] <> Blox) then
+      TTMSFNCBloxControl(Components[I]).Presenter.ZoomMoveToFit(ThumbMargin);
   Blox.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
