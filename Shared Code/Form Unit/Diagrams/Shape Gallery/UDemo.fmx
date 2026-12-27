@@ -1,12 +1,10 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Shape Gallery'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
   OnResize = FormResize
   DesignerMasterStyle = 0
   inherited DemoHeader: TLayout
-    Size.Width = 1200.000000000000000000
+    Size.Width = 1100.000000000000000000
     Size.PlatformDefault = False
     inherited DemoTexts: TLayout
       inherited DemoCrumb: TLabel
@@ -16,642 +14,323 @@ inherited Form1: TForm1
         Text = 'Shape Gallery'
       end
       inherited DemoDescription: TLabel
-        Text = 'Every registered shape and line, its look settings and the code that makes it'
+        Text = 'Every shape that comes with Blox, and how to change its look.'
       end
     end
   end
   inherited SettingsPanel: TRectangle
-    Align = Right
-    Margins.Left = 0.000000000000000000
-    Margins.Top = 0.000000000000000000
-    Margins.Right = 12.000000000000000000
-    Margins.Bottom = 12.000000000000000000
-    Position.X = 928.000000000000000000
-    Position.Y = 72.000000000000000000
     Size.Width = 260.000000000000000000
-    Size.Height = 636.000000000000000000
+    Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
-    object SettingsScroll: TVertScrollBox
-      Align = Client
-      Position.X = 0.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 260.000000000000000000
-      Size.Height = 562.000000000000000000
+    object FindCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
       Size.PlatformDefault = False
-      object LookRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 14.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 14.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Find'
+    end
+    object FindEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TextPrompt = 'A name or a use'
+      TabOrder = 1
+      OnChangeTracking = FindEditChange
+    end
+    object CategoryCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Category'
+    end
+    object CategoryCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'All'
+        'Basic'
+        'Flowchart'
+        'Data Flow'
+        'Arrows'
+        'Electric'
+        'UML Use Case'
+        'UML Activity'
+        'UML Sequence'
+        'UML Static'
+        'UML Component')
+      ItemIndex = 2
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      OnChange = CategoryComboChange
+    end
+    object FillCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 154.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Fill'
+    end
+    object FillCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Theme'
+        'One color'
+        'Gradient'
+        'None')
+      ItemIndex = 2
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 180.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      OnChange = LookChange
+    end
+    object ColorCaptions: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 224.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      object ColorCaption: TLabel
+        Align = Left
+        StyledSettings = [Family]
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 22.000000000000000000
         Size.PlatformDefault = False
-        object LookLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Look'
-        end
-        object LookCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'Modern'
-            'Classic')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = LookComboChange
-        end
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Color'
       end
-      object FillRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 16.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 62.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
+      object LineCaption: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 22.000000000000000000
         Size.PlatformDefault = False
-        object FillLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Fill'
-        end
-        object FillCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            'Solid'
-            'Gradient across'
-            'Gradient down'
-            'None')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = FillChange
-        end
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Line'
       end
-      object FillColorRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 100.000000000000000000
-        Size.Width = 232.000000000000000000
+    end
+    object ColorRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 250.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object ColorCombo: TComboBox
+        Align = Left
+        Items.Strings = (
+          'Blue'
+          'Green'
+          'Orange'
+          'Red'
+          'Purple')
+        ItemIndex = 0
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        object FillColorLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Colour'
-        end
-        object FillColorCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'Blue'
-            'Sky'
-            'Teal'
-            'Green'
-            'Amber'
-            'Red'
-            'Purple'
-            'Grey'
-            'White'
-            'Black')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = FillChange
-        end
+        TabOrder = 0
+        OnChange = LookChange
       end
-      object FillToRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 138.000000000000000000
-        Size.Width = 232.000000000000000000
+      object LineCombo: TComboBox
+        Align = Client
+        Items.Strings = (
+          '1'
+          '2'
+          '3'
+          '5')
+        ItemIndex = 0
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
-        object FillToLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'To colour'
-        end
-        object FillToCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'Blue'
-            'Sky'
-            'Teal'
-            'Green'
-            'Amber'
-            'Red'
-            'Purple'
-            'Grey'
-            'White'
-            'Black')
-          ItemIndex = 8
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = FillChange
-        end
+        TabOrder = 1
+        OnChange = LookChange
       end
-      object ShadowRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 176.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
+    end
+    object ShadowRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 294.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object ShadowCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 26.000000000000000000
         Size.PlatformDefault = False
-        object ShadowLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Shadow'
-        end
-        object ShadowCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            'None'
-            'Small'
-            'Large')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = ShadowComboChange
-        end
+        IsChecked = False
+        TabOrder = 0
+        OnChange = LookChange
       end
-      object StrokeRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 16.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 224.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
+      object ShadowLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 26.000000000000000000
         Size.PlatformDefault = False
-        object StrokeLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Outline'
-        end
-        object StrokeColorCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            'Blue'
-            'Sky'
-            'Teal'
-            'Green'
-            'Amber'
-            'Red'
-            'Purple'
-            'Grey'
-            'White'
-            'Black')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = StrokeChange
-        end
-      end
-      object StrokeWidthRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 262.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        object StrokeWidthLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Width'
-        end
-        object StrokeWidthCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            '1'
-            '2'
-            '3'
-            '5')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = StrokeChange
-        end
-      end
-      object StrokeStyleRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 300.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        object StrokeStyleLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Dash'
-        end
-        object StrokeStyleCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            'None'
-            'Solid'
-            'Dash'
-            'Dot'
-            'Dash dot'
-            'Dash dot dot')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = StrokeChange
-        end
-      end
-      object SourceArrowRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 338.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        object SourceArrowLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Line start'
-        end
-        object SourceArrowCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            'None'
-            'Solid arrow'
-            'Open arrow'
-            'Diamond'
-            'Rectangle'
-            'Ellipse'
-            'Half line'
-            'Angled diamond')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = ArrowChange
-        end
-      end
-      object TargetArrowRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 376.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        object TargetArrowLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Line end'
-        end
-        object TargetArrowCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            'None'
-            'Solid arrow'
-            'Open arrow'
-            'Diamond'
-            'Rectangle'
-            'Ellipse'
-            'Half line'
-            'Angled diamond')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = ArrowChange
-        end
-      end
-      object TextRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 16.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 424.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        object TextLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Text'
-        end
-        object TextEdit: TEdit
-          Align = Client
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          Touch.InteractiveGestures = [LongTap, DoubleTap]
-          Text = 'Blox'
-          TabOrder = 1
-          OnChangeTracking = TextChange
-        end
-      end
-      object TextSizeRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 462.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        object TextSizeLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Size'
-        end
-        object TextSizeCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            '12'
-            '16'
-            '20'
-            '28')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = TextChange
-        end
-      end
-      object TextColorRow: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 500.000000000000000000
-        Size.Width = 232.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        object TextColorLabel: TLabel
-          Align = Left
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 78.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 12.000000000000000000
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Colour'
-        end
-        object TextColorCombo: TComboBox
-          Align = Client
-          Items.Strings = (
-            'As registered'
-            'Blue'
-            'Sky'
-            'Teal'
-            'Green'
-            'Amber'
-            'Red'
-            'Purple'
-            'Grey'
-            'White'
-            'Black')
-          ItemIndex = 0
-          Position.X = 78.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 154.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          OnChange = TextChange
-        end
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Shadow'
+        OnClick = CheckLabelClick
       end
     end
   end
   inherited DemoContent: TLayout
-    Size.Width = 904.000000000000000000
-    Size.Height = 636.000000000000000000
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
-    object GalleryCard: TRectangle
-      Align = Left
-      Fill.Color = claWhite
-      Stroke.Color = xFFE0E0E0
-      Margins.Right = 12.000000000000000000
-      Position.X = 0.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 348.000000000000000000
-      Size.Height = 636.000000000000000000
+    inherited CodeCard: TRectangle
+      Size.Width = 804.000000000000000000
+      Size.Height = 120.000000000000000000
       Size.PlatformDefault = False
-      XRadius = 8.000000000000000000
-      YRadius = 8.000000000000000000
-      object SearchEdit: TEdit
-        Align = Top
-        Margins.Left = 12.000000000000000000
-        Margins.Top = 12.000000000000000000
-        Margins.Right = 12.000000000000000000
-        Position.X = 12.000000000000000000
-        Position.Y = 12.000000000000000000
-        Size.Width = 324.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        Touch.InteractiveGestures = [LongTap, DoubleTap]
-        TextPrompt = 'Search a shape, a category or a use'
-        TabOrder = 0
-        OnChangeTracking = SearchEditChange
+      inherited CodeText: TLabel
+        Text =
+          'Shape.FillType := ftGradient;'
       end
-      object CountLabel: TLabel
+    end
+    object ShapeBox: TLayout
+      Align = Right
+      Margins.Left = 12.000000000000000000
+      Position.X = 524.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      object ShapeCaption: TLabel
         Align = Top
         StyledSettings = [Family]
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 12.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 50.000000000000000000
-        Size.Width = 322.000000000000000000
-        Size.Height = 20.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 22.000000000000000000
         Size.PlatformDefault = False
-        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Database'
+      end
+      object Blox: TTMSFNCBloxControl
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 30.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 454.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Look = lkModern
+        LeftRuler.Visible = False
+        SnapGrid.Visible = False
+        TopRuler.Visible = False
+      end
+    end
+    object GalleryBox: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 512.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      object CountCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 512.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
         TextSettings.VertAlign = Center
         TextSettings.WordWrap = False
         TextSettings.Trimming = Character
@@ -659,168 +338,15 @@ inherited Form1: TForm1
       end
       object Gallery: TTMSFNCBloxSelector
         Align = Client
-        Margins.Left = 8.000000000000000000
-        Margins.Top = 4.000000000000000000
-        Margins.Right = 8.000000000000000000
-        Margins.Bottom = 8.000000000000000000
-        Position.X = 8.000000000000000000
-        Position.Y = 74.000000000000000000
-        Size.Width = 332.000000000000000000
-        Size.Height = 554.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 30.000000000000000000
+        Size.Width = 512.000000000000000000
+        Size.Height = 454.000000000000000000
         Size.PlatformDefault = False
-        TabOrder = 2
+        TabOrder = 1
         Look = lkModern
-        BloxControl = Blox
         OnItemClick = GalleryItemClick
       end
     end
-    object ShapeBox: TLayout
-      Align = Client
-      Position.X = 360.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 544.000000000000000000
-      Size.Height = 636.000000000000000000
-      Size.PlatformDefault = False
-      object CodeCard: TRectangle
-        Align = Bottom
-        Fill.Color = claWhite
-        Stroke.Color = xFFE0E0E0
-        Margins.Top = 12.000000000000000000
-        Position.X = 0.000000000000000000
-        Position.Y = 420.000000000000000000
-        Size.Width = 544.000000000000000000
-        Size.Height = 216.000000000000000000
-        Size.PlatformDefault = False
-        XRadius = 8.000000000000000000
-        YRadius = 8.000000000000000000
-        object CodeHeader: TLayout
-          Align = Top
-          Margins.Left = 14.000000000000000000
-          Margins.Top = 10.000000000000000000
-          Margins.Right = 10.000000000000000000
-          Position.X = 14.000000000000000000
-          Position.Y = 10.000000000000000000
-          Size.Width = 520.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          object CopyButton: TButton
-            Align = Right
-            Position.X = 408.000000000000000000
-            Position.Y = 0.000000000000000000
-            Size.Width = 112.000000000000000000
-            Size.Height = 32.000000000000000000
-            Size.PlatformDefault = False
-            TabOrder = 0
-            Text = 'Copy the code'
-            OnClick = CopyButtonClick
-          end
-          object CodeTitle: TLabel
-            Align = Client
-            StyledSettings = [Family]
-            Position.X = 0.000000000000000000
-            Position.Y = 0.000000000000000000
-            Size.Width = 408.000000000000000000
-            Size.Height = 32.000000000000000000
-            Size.PlatformDefault = False
-            TextSettings.Font.Size = 13.000000000000000000
-            TextSettings.Font.StyleExt = {00060000000000000004000000}
-            TextSettings.VertAlign = Center
-            TextSettings.WordWrap = False
-            TextSettings.Trimming = Character
-            Text = 'Delphi code of this shape'
-          end
-        end
-        object CodeMemo: TMemo
-          Align = Client
-          Margins.Left = 10.000000000000000000
-          Margins.Top = 8.000000000000000000
-          Margins.Right = 10.000000000000000000
-          Margins.Bottom = 10.000000000000000000
-          Position.X = 10.000000000000000000
-          Position.Y = 50.000000000000000000
-          Size.Width = 524.000000000000000000
-          Size.Height = 156.000000000000000000
-          Size.PlatformDefault = False
-          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
-          DataDetectorTypes = []
-          StyledSettings = []
-          TextSettings.Font.Family = 'Consolas'
-          TextSettings.Font.Size = 12.000000000000000000
-          ReadOnly = True
-          TabOrder = 1
-        end
-      end
-      object ShapeHeader: TLayout
-        Align = Top
-        Position.X = 0.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 544.000000000000000000
-        Size.Height = 40.000000000000000000
-        Size.PlatformDefault = False
-        object EditButton: TButton
-          Align = Right
-          Hint = 'Opens this diagram in the diagram editor'
-          Margins.Left = 8.000000000000000000
-          Margins.Top = 4.000000000000000000
-          Margins.Bottom = 4.000000000000000000
-          Position.X = 456.000000000000000000
-          Position.Y = 4.000000000000000000
-          Size.Width = 88.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 0
-          Text = 'Edit'
-          OnClick = EditButtonClick
-        end
-        object ResetButton: TButton
-          Align = Right
-          Hint = 'The shape as it is registered'
-          Margins.Left = 8.000000000000000000
-          Margins.Top = 4.000000000000000000
-          Margins.Bottom = 4.000000000000000000
-          Position.X = 360.000000000000000000
-          Position.Y = 4.000000000000000000
-          Size.Width = 88.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          Text = 'Reset'
-          OnClick = ResetButtonClick
-        end
-        object ShapeTitle: TLabel
-          Align = Client
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 352.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Shape'
-        end
-      end
-      object Blox: TTMSFNCBloxControl
-        Align = Client
-        Position.X = 0.000000000000000000
-        Position.Y = 40.000000000000000000
-        Size.Width = 544.000000000000000000
-        Size.Height = 368.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 2
-        Look = lkModern
-        OnElementClick = BloxElementClick
-        OnModified = BloxModified
-        OnElementRemove = BloxElementRemove
-      end
-    end
-  end
-  object BloxEditor: TTMSFNCBloxEditor
-    BloxControl = Blox
-    Left = 1000
-    Top = 640
   end
 end
