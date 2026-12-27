@@ -223,8 +223,6 @@ begin
   w.SourceLinkPoint.AnchorLink := ASource.LinkPoints[lpOutput];
   w.TargetLinkPoint.AnchorLink := ATarget.LinkPoints[lpInput];
   Blox.Blox.Add(w);
-  { in the diagram the route goes around the parts }
-  w.UpdateRoute;
 end;
 
 { a battery, a resistor and a diode in one loop }
