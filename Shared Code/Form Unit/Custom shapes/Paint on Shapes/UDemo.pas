@@ -213,16 +213,19 @@ begin
   ACanvas.Brush.BrushMode := bmSolid;
   ACanvas.Brush.Color := t[token];
   if IsOn(DotCheck) then
-    ACanvas.Ellipse(r.Right - MarkMargin - DotSize, r.Top + MarkMargin, r.Right - MarkMargin, r.Top + MarkMargin + DotSize);
+    ACanvas.Ellipse(r.Right - MarkMargin - DotSize, r.Top + MarkMargin, r.Right - MarkMargin,
+      r.Top + MarkMargin + DotSize);
   if IsOn(BarCheck) then
-    ACanvas.FillRectangle(r.Left, r.Bottom - BarHeight, r.Left + (r.Right - r.Left) * ABlock.DataInteger / 100, r.Bottom);
+    ACanvas.FillRectangle(r.Left, r.Bottom - BarHeight, r.Left + (r.Right - r.Left) * ABlock.DataInteger / 100,
+      r.Bottom);
   if IsOn(PercentCheck) then
   begin
     f := ACanvas.CreateFont;
     try
       f.Size := PercentFontSize;
       ACanvas.DrawString(Format(sPercent, [ABlock.DataInteger]), f,
-        TMSFNCBloxRect(r.Left + MarkMargin, r.Top + MarkMargin, r.Right - MarkMargin, r.Top + MarkMargin + PercentHeight),
+        TMSFNCBloxRect(r.Left + MarkMargin, r.Top + MarkMargin, r.Right - MarkMargin,
+        r.Top + MarkMargin + PercentHeight),
         taLeftJustify, False, t[ttTextSecondary]);
     finally
       f.Free;
