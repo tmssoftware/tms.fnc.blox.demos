@@ -2,11 +2,11 @@
 
 [Blox demos](../../../../README.md) / [Custom shapes](../../../../README.md#custom-shapes) / Draw Custom Block
 
-Three logic gates written for the demo (AND, OR, NOT): each block draws its own outline in GetBlockPath and sets its own link points, the inputs on the left and the output on the right. RegisterElement puts them in the shape library under "Logic gates"; add one with a button or drag it onto the diagram and wire it. The diagram starts with a small circuit; "Lay out" arranges it from left to right.
+Three logic gates written for the demo (AND, OR, NOT). Each block draws its own outline in `GetBlockPath` and sets its own link points: the inputs on the left, the output on the right. The outline scales with the block and the theme colors it like every other shape. Add a gate, point at it to see its link points and drag from one to another gate to draw a wire. `RegisterElement` makes the blocks known, so that they can be copied, undone and loaded with a diagram.
 
 ## Controls
 
-`TTMSFNCBloxControl`, `TTMSFNCBloxSelector`
+`TTMSFNCBloxControl`
 
 ## Same family: Custom shapes
 

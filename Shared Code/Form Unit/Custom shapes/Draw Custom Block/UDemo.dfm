@@ -1,11 +1,9 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Draw Custom Block'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
+  OnResize = FormResize
   TextHeight = 15
   inherited DemoHeader: TPanel
-    Width = 1200
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
         Caption = 'Blox / Custom shapes'
@@ -14,14 +12,14 @@ inherited Form1: TForm1
         Caption = 'Draw Custom Block'
       end
       inherited DemoDescription: TLabel
-        Caption = 'Logic gates that draw their own outline and set their own link points, in the shape library'
+        Caption = 'A shape of your own: draw its outline and set its link points.'
       end
     end
   end
   inherited SettingsPanel: TPanel
     Width = 260
-    Height = 636
-    object GatesCaption: TLabel
+    Height = 616
+    object GateCaption: TLabel
       Left = 14
       Top = 14
       Width = 232
@@ -41,198 +39,92 @@ inherited Form1: TForm1
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object GatesRow: TPanel
+    object AndButton: TButton
       Left = 14
-      Top = 42
+      Top = 40
       Width = 232
       Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
-      ShowCaption = False
-      object AndButton: TButton
-        Left = 0
-        Top = 0
-        Width = 72
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'AND'
-        TabOrder = 0
-        OnClick = AndButtonClick
-      end
-      object OrButton: TButton
-        Left = 80
-        Top = 0
-        Width = 72
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'OR'
-        TabOrder = 1
-        OnClick = OrButtonClick
-      end
-      object NotButton: TButton
-        Left = 160
-        Top = 0
-        Width = 72
-        Height = 32
-        Align = alClient
-        Caption = 'NOT'
-        TabOrder = 2
-        OnClick = NotButtonClick
-      end
+      Caption = 'AND'
+      TabOrder = 1
+      OnClick = GateButtonClick
     end
-    object GatesNote: TLabel
+    object OrButton: TButton
       Left = 14
       Top = 80
       Width = 232
-      Height = 70
+      Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Caption = 'OR'
+      TabOrder = 2
+      OnClick = GateButtonClick
+    end
+    object NotButton: TButton
+      Left = 14
+      Top = 120
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 8
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Caption = 'NOT'
+      TabOrder = 3
+      OnClick = GateButtonClick
+    end
+    object LinkNote: TLabel
+      Left = 14
+      Top = 164
+      Width = 232
+      Height = 56
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'The gates are in the shape library under "Logic gates" too: drag one onto the diagram and wire it from its link points.'
-      Font.Height = -12
+      Caption = 'Point at a gate to see its link points, and drag from one to another gate to draw a wire.'
+      Font.Height = -13
       Font.Name = 'Segoe UI'
       ParentFont = False
       Transparent = True
       Layout = tlTop
       WordWrap = True
     end
-    object DiagramCaption: TLabel
-      Left = 14
-      Top = 168
-      Width = 232
-      Height = 22
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 18
-      Margins.Right = 14
-      Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'Diagram'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      Transparent = True
-      Layout = tlCenter
-      EllipsisPosition = epEndEllipsis
-    end
-    object DiagramRow: TPanel
-      Left = 14
-      Top = 196
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 0
-      ShowCaption = False
-      object LayoutButton: TButton
-        Left = 0
-        Top = 0
-        Width = 112
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'Lay out'
-        TabOrder = 0
-        OnClick = LayoutButtonClick
-      end
-      object ClearButton: TButton
-        Left = 120
-        Top = 0
-        Width = 112
-        Height = 32
-        Align = alClient
-        Caption = 'Clear'
-        TabOrder = 1
-        OnClick = ClearButtonClick
-      end
-    end
   end
   inherited DemoContent: TPanel
-    Width = 904
-    Height = 636
-    object LibraryCard: TPanel
+    Width = 804
+    Height = 616
+    object Blox: TTMSFNCBloxControl
       Left = 0
       Top = 0
-      Width = 232
-      Height = 636
-      Align = alLeft
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 12
-      Margins.Bottom = 0
-      ShowCaption = False
-      object LibraryTitle: TLabel
-        Left = 12
-        Top = 8
-        Width = 208
-        Height = 22
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 12
-        Margins.Top = 8
-        Margins.Right = 12
-        Margins.Bottom = 0
-        AutoSize = False
-        Caption = 'Shapes'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object Selector: TTMSFNCBloxSelector
-        Left = 8
-        Top = 36
-        Width = 216
-        Height = 592
-        Align = alClient
-        AlignWithMargins = True
-        Margins.Left = 8
-        Margins.Top = 6
-        Margins.Right = 8
-        Margins.Bottom = 8
-        TabOrder = 1
-        Look = lkModern
-        BloxControl = Blox
-      end
-    end
-    object Blox: TTMSFNCBloxControl
-      Left = 244
-      Top = 0
-      Width = 660
-      Height = 636
+      Width = 804
+      Height = 484
       Align = alClient
-      TabOrder = 1
+      TabOrder = 0
       Look = lkModern
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
       OnRegisterElements = BloxRegisterElements
+    end
+    inherited CodeCard: TPanel
+      inherited CodeText: TLabel
+        Caption = '// TAndGateBlock.GetBlockPath: the outline, part by part'#13#10'APath.AddLine(w / 4, h, w / 4, 0);'#13#10'APath.AddLine(w / 4, 0, w / 2, 0);'#13#10'APath.AddArc(w / 4, 0, w / 2, h, 270, 180);'
+      end
     end
   end
 end

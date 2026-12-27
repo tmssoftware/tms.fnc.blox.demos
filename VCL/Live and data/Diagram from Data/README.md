@@ -2,11 +2,11 @@
 
 [Blox demos](../../../README.md) / [Live and data](../../../README.md#live-and-data) / Diagram from Data
 
-A diagram from records. The database adapter, set up in the designer, draws a block for every record of a dataset, a line from the block of its manager (`DataOptions.ParentField`) and the colour of its department (`DataOptions.ColorField`); the control lays the blocks out as an org chart. Change, add or delete a record below the chart and the chart follows. Drag the upper end of a line to another person and the record gets the new manager. "Edit" opens the chart in the diagram editor.
+The database adapter `TTMSFNCBloxDatabaseAdapter` draws a shape for every record and a line to it from the shape of its parent (`DataOptions.ParentField`); the control lays them out as a tree. Choose the fields for the parent, the text and the color. Click a shape or a record to select it, add a record under it or delete it: the diagram follows the dataset. The adapter is set up in the designer.
 
 ## Controls
 
-`TTMSFNCBloxControl`, `TTMSFNCBloxDatabaseAdapter`, `TTMSFNCBloxEditor`
+`TTMSFNCBloxControl`, `TTMSFNCBloxDatabaseAdapter`
 
 ## Same family: Live and data
 

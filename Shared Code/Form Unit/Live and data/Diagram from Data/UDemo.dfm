@@ -1,371 +1,296 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Diagram from Data'
-  ClientHeight = 760
-  ClientWidth = 1200
   OnCreate = FormCreate
-  OnDestroy = FormDestroy
   OnResize = FormResize
   TextHeight = 15
   inherited DemoHeader: TPanel
-    Width = 1200
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
-        Caption = 'Blox / Data'
+        Caption = 'Blox / Live and data'
       end
       inherited DemoTitle: TLabel
-        Caption = 'Org Explorer'
+        Caption = 'Diagram from Data'
       end
       inherited DemoDescription: TLabel
-        Caption = 'The database adapter draws a chart from records: change a record, or drag a line to another manager'
+        Caption = 'A shape per record and a line to its parent; change a record and the diagram follows.'
       end
     end
   end
   inherited SettingsPanel: TPanel
-    Left = 12
-    Top = 644
-    Width = 1176
-    Height = 104
-    Align = alBottom
-    AlignWithMargins = True
-    Margins.Left = 12
-    Margins.Top = 12
-    Margins.Right = 12
-    Margins.Bottom = 12
-    object NameBox: TPanel
+    Width = 260
+    Height = 616
+    object ParentCaption: TLabel
       Left = 14
-      Top = 12
-      Width = 150
-      Height = 92
-      Align = alLeft
+      Top = 14
+      Width = 232
+      Height = 22
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
+      Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'Parent'
+      Font.Height = -13
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object ParentCombo: TComboBox
+      Left = 14
+      Top = 40
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Style = csDropDownList
+      ItemIndex = 0
+      Items.Strings = (
+        'ManagerId'
+        '(none)')
+      TabOrder = 1
+      OnChange = FieldComboChange
+    end
+    object TextCaption: TLabel
+      Left = 14
+      Top = 84
+      Width = 232
+      Height = 22
+      Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 12
-      Margins.Right = 10
+      Margins.Right = 14
       Margins.Bottom = 0
-      ShowCaption = False
-      object NameCaption: TLabel
-        Left = 0
-        Top = 0
-        Width = 150
-        Height = 22
-        Align = alTop
-        AutoSize = False
-        Caption = 'Name'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object NameEdit: TEdit
-        Left = 0
-        Top = 28
-        Width = 150
-        Height = 23
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 6
-        Margins.Right = 0
-        Margins.Bottom = 9
-        TabOrder = 1
-      end
+      AutoSize = False
+      Caption = 'Text'
+      Font.Height = -13
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
     end
-    object TitleBox: TPanel
-      Left = 174
-      Top = 12
-      Width = 150
-      Height = 92
-      Align = alLeft
+    object TextCombo: TComboBox
+      Left = 14
+      Top = 110
+      Width = 232
+      Height = 32
+      Align = alTop
       AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 10
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
       Margins.Bottom = 0
-      ShowCaption = False
-      object TitleCaption: TLabel
-        Left = 0
-        Top = 0
-        Width = 150
-        Height = 22
-        Align = alTop
-        AutoSize = False
-        Caption = 'Title'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object TitleEdit: TEdit
-        Left = 0
-        Top = 28
-        Width = 150
-        Height = 23
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 6
-        Margins.Right = 0
-        Margins.Bottom = 9
-        TabOrder = 1
-      end
+      Style = csDropDownList
+      ItemIndex = 0
+      Items.Strings = (
+        'Name'
+        'Department'
+        'Id')
+      TabOrder = 3
+      OnChange = FieldComboChange
     end
-    object DepartmentBox: TPanel
-      Left = 334
-      Top = 12
-      Width = 126
-      Height = 92
-      Align = alLeft
+    object ColorCaption: TLabel
+      Left = 14
+      Top = 154
+      Width = 232
+      Height = 22
+      Align = alTop
       AlignWithMargins = True
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 12
-      Margins.Right = 10
+      Margins.Right = 14
+      Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'Color'
+      Font.Height = -13
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object ColorCombo: TComboBox
+      Left = 14
+      Top = 180
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Style = csDropDownList
+      ItemIndex = 0
+      Items.Strings = (
+        'Color'
+        '(none)')
+      TabOrder = 5
+      OnChange = FieldComboChange
+    end
+    object RecordCaption: TLabel
+      Left = 14
+      Top = 224
+      Width = 232
+      Height = 22
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'Record'
+      Font.Height = -13
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object RecordRow: TPanel
+      Left = 14
+      Top = 250
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
-      object DepartmentCaption: TLabel
+      object AddButton: TButton
         Left = 0
         Top = 0
-        Width = 126
-        Height = 22
-        Align = alTop
-        AutoSize = False
-        Caption = 'Department'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object DepartmentCombo: TComboBox
-        Left = 0
-        Top = 28
-        Width = 126
+        Width = 112
         Height = 32
-        Align = alTop
+        Align = alLeft
         AlignWithMargins = True
         Margins.Left = 0
-        Margins.Top = 6
-        Margins.Right = 0
+        Margins.Top = 0
+        Margins.Right = 8
         Margins.Bottom = 0
-        Style = csDropDownList
-        ItemIndex = 0
+        Caption = 'Add'
+        TabOrder = 0
+        OnClick = AddButtonClick
+      end
+      object DeleteButton: TButton
+        Left = 120
+        Top = 0
+        Width = 112
+        Height = 32
+        Align = alClient
+        Caption = 'Delete'
         TabOrder = 1
-        Items.Strings = (
-          'Board'
-          'Sales'
-          'Operations'
-          'Engineering'
-          'Finance')
+        OnClick = DeleteButtonClick
       end
     end
-    object ManagerBox: TPanel
-      Left = 470
-      Top = 12
-      Width = 150
-      Height = 92
-      Align = alLeft
+  end
+  inherited DemoContent: TPanel
+    Width = 804
+    Height = 616
+    object RecordsCard: TPanel
+      Left = 0
+      Top = 324
+      Width = 804
+      Height = 160
+      Align = alBottom
       AlignWithMargins = True
       Margins.Left = 0
-      Margins.Top = 12
-      Margins.Right = 10
-      Margins.Bottom = 0
-      ShowCaption = False
-      object ManagerCaption: TLabel
-        Left = 0
-        Top = 0
-        Width = 150
-        Height = 22
-        Align = alTop
-        AutoSize = False
-        Caption = 'Reports to'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object ManagerCombo: TComboBox
-        Left = 0
-        Top = 28
-        Width = 150
-        Height = 32
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 6
-        Margins.Right = 0
-        Margins.Bottom = 0
-        Style = csDropDownList
-        TabOrder = 1
-      end
-    end
-    object ButtonsBox: TPanel
-      Left = 634
-      Top = 12
-      Width = 216
-      Height = 92
-      Align = alLeft
-      AlignWithMargins = True
-      Margins.Left = 4
       Margins.Top = 12
       Margins.Right = 0
       Margins.Bottom = 0
       ShowCaption = False
-      object ButtonRow1: TPanel
-        Left = 0
-        Top = 0
-        Width = 216
-        Height = 32
-        Align = alTop
-        ShowCaption = False
-        object SaveButton: TButton
-          Left = 0
-          Top = 0
-          Width = 104
-          Height = 32
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 8
-          Margins.Bottom = 0
-          Hint = 'Posts the record: the chart follows'
-          ParentShowHint = False
-          ShowHint = True
-          Caption = 'Save'
-          TabOrder = 0
-          OnClick = SaveButtonClick
-        end
-        object AddButton: TButton
-          Left = 112
-          Top = 0
-          Width = 104
-          Height = 32
-          Align = alClient
-          Hint = 'A new person under the selected one'
-          ParentShowHint = False
-          ShowHint = True
-          Caption = 'Add'
-          TabOrder = 1
-          OnClick = AddButtonClick
-        end
-      end
-      object ButtonRow2: TPanel
-        Left = 0
-        Top = 40
-        Width = 216
-        Height = 32
+      object RecordsCaption: TLabel
+        Left = 14
+        Top = 6
+        Width = 776
+        Height = 22
         Align = alTop
         AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 8
-        Margins.Right = 0
+        Margins.Left = 14
+        Margins.Top = 6
+        Margins.Right = 14
         Margins.Bottom = 0
-        ShowCaption = False
-        object RemoveButton: TButton
-          Left = 0
-          Top = 0
-          Width = 104
-          Height = 32
-          Align = alLeft
-          AlignWithMargins = True
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 8
-          Margins.Bottom = 0
-          Caption = 'Remove'
-          TabOrder = 0
-          OnClick = RemoveButtonClick
-        end
-        object EditorButton: TButton
-          Left = 112
-          Top = 0
-          Width = 104
-          Height = 32
-          Align = alClient
-          Hint = 'Opens the chart in the diagram editor'
-          ParentShowHint = False
-          ShowHint = True
-          Caption = 'Edit'
-          TabOrder = 1
-          OnClick = EditorButtonClick
-        end
+        AutoSize = False
+        Caption = 'The records: Id, Name, ManagerId, Department, Color'
+        Font.Height = -13
+        Font.Name = 'Segoe UI Semibold'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+      end
+      object RecordsList: TListBox
+        Left = 12
+        Top = 32
+        Width = 784
+        Height = 120
+        Align = alClient
+        AlignWithMargins = True
+        Margins.Left = 12
+        Margins.Top = 4
+        Margins.Right = 8
+        Margins.Bottom = 8
+        BorderStyle = bsNone
+        ItemHeight = 20
+        TabOrder = 1
+        OnClick = RecordsListClick
       end
     end
-    inherited LastActionPanel: TPanel
-      Left = 864
-      Top = 6
-      Width = 298
-      Height = 88
-      Align = alClient
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 10
-    end
-  end
-  inherited DemoContent: TPanel
-    Left = 12
-    Top = 72
-    Width = 1176
-    Height = 560
-    Align = alClient
-    AlignWithMargins = True
-    Margins.Left = 12
-    Margins.Top = 0
-    Margins.Right = 12
-    Margins.Bottom = 0
     object Blox: TTMSFNCBloxControl
       Left = 0
       Top = 0
-      Width = 1176
-      Height = 560
+      Width = 804
+      Height = 312
       Align = alClient
-      TabOrder = 0
-      LeftRuler.Visible = False
-      TopRuler.Visible = False
-      Interaction.KeyActions = [kaEscape, kaMove, kaPage, kaSelect]
-      SnapGrid.Visible = False
-      Layout.Kind = blkOrgChart
-      OnElementClick = BloxElementClick
-      OnAfterResize = BloxAfterResize
+      TabOrder = 1
       Look = lkModern
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+      Layout.Kind = blkTree
+      Interaction.KeyActions = [kaEscape, kaMove, kaPage, kaSelect]
+      Interaction.ChangeTextWithDoubleClick = False
+      OnElementClick = BloxElementClick
+    end
+    inherited CodeCard: TPanel
+      inherited CodeText: TLabel
+        Caption = 'Adapter.DataOptions.ParentField := ''ManagerId'';'#13#10'Adapter.DataOptions.TextField := ''Name'';'#13#10'Adapter.DataOptions.ColorField := ''Color'';'#13#10'Adapter.DataSource := PeopleSource;'
+      end
     end
   end
-  object BloxEditor: TTMSFNCBloxEditor
-    BloxControl = Blox
-    OnClose = BloxEditorClose
-    Left = 1000
-    Top = 560
-  end
-  object PeopleAdapter: TTMSFNCBloxDatabaseAdapter
+  object Adapter: TTMSFNCBloxDatabaseAdapter
     BloxControl = Blox
     DataSource = PeopleSource
     DataOptions.KeyField = 'Id'
     DataOptions.ParentField = 'ManagerId'
     DataOptions.TextField = 'Name'
     DataOptions.ColorField = 'Color'
-    DataOptions.ShapeWidth = 150.000000000000000000
-    DataOptions.ShapeHeight = 56.000000000000000000
-    OnFieldsToElement = PeopleAdapterFieldsToElement
-    OnAfterUpdateDiagram = PeopleAdapterAfterUpdateDiagram
-    Left = 1040
-    Top = 560
+    DataOptions.ShapeWidth = 120.000000000000000000
+    DataOptions.ShapeHeight = 40.000000000000000000
+    OnFieldsToElement = AdapterFieldsToElement
+    OnAfterUpdateDiagram = AdapterAfterUpdateDiagram
+    Left = 112
+    Top = 640
   end
   object People: TClientDataSet
-    Left = 1080
-    Top = 560
+    Left = 184
+    Top = 640
   end
   object PeopleSource: TDataSource
     DataSet = People
-    OnDataChange = PeopleSourceDataChange
-    Left = 1120
-    Top = 560
+    Left = 256
+    Top = 640
   end
 end

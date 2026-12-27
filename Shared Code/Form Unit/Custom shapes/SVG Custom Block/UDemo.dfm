@@ -1,11 +1,9 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - SVG Custom Block'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
+  OnResize = FormResize
   TextHeight = 15
   inherited DemoHeader: TPanel
-    Width = 1200
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
         Caption = 'Blox / Custom shapes'
@@ -14,14 +12,14 @@ inherited Form1: TForm1
         Caption = 'SVG Custom Block'
       end
       inherited DemoDescription: TLabel
-        Caption = 'A solar field of blocks that show an SVG picture: panels cabled to a converter that adds up their power'
+        Caption = 'An SVG picture as a shape, with its own proportions and link points.'
       end
     end
   end
   inherited SettingsPanel: TPanel
     Width = 260
-    Height = 636
-    object FieldCaption: TLabel
+    Height = 616
+    object PanelsCaption: TLabel
       Left = 14
       Top = 14
       Width = 232
@@ -33,7 +31,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Solar field'
+      Caption = 'Panels'
       Font.Height = -13
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
@@ -41,19 +39,19 @@ inherited Form1: TForm1
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object FieldRow: TPanel
+    object PanelsRow: TPanel
       Left = 14
-      Top = 42
+      Top = 40
       Width = 232
       Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
-      object AddPanelButton: TButton
+      object RemoveButton: TButton
         Left = 0
         Top = 0
         Width = 112
@@ -64,35 +62,75 @@ inherited Form1: TForm1
         Margins.Top = 0
         Margins.Right = 8
         Margins.Bottom = 0
-        Caption = 'Add a panel'
+        Caption = 'Remove'
         TabOrder = 0
-        OnClick = AddPanelButtonClick
+        OnClick = RemoveButtonClick
       end
-      object RemovePanelButton: TButton
+      object AddButton: TButton
         Left = 120
         Top = 0
         Width = 112
         Height = 32
         Align = alClient
-        Caption = 'Remove one'
+        Caption = 'Add'
         TabOrder = 1
-        OnClick = RemovePanelButtonClick
+        OnClick = AddButtonClick
       end
     end
-    object FieldNote: TLabel
+    object RatioRow: TPanel
       Left = 14
-      Top = 80
+      Top = 84
       Width = 232
-      Height = 70
+      Height = 24
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      ShowCaption = False
+      object RatioCheck: TCheckBox
+        Left = 0
+        Top = 0
+        Width = 26
+        Height = 24
+        Align = alLeft
+        Checked = True
+        State = cbChecked
+        TabOrder = 0
+        OnClick = SetProportions
+      end
+      object RatioLabel: TLabel
+        Left = 26
+        Top = 0
+        Width = 206
+        Height = 24
+        Align = alClient
+        AutoSize = False
+        Caption = 'Keep the proportions'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = RatioLabelClick
+      end
+    end
+    object PowerNote: TLabel
+      Left = 14
+      Top = 120
+      Width = 232
+      Height = 40
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'The panel and the converter are in the shape library under "Solar energy": each shows its SVG picture and keeps its proportions.'
-      Font.Height = -12
+      Caption = 'The converter shows the power of all panels.'
+      Font.Height = -13
       Font.Name = 'Segoe UI'
       ParentFont = False
       Transparent = True
@@ -101,65 +139,30 @@ inherited Form1: TForm1
     end
   end
   inherited DemoContent: TPanel
-    Width = 904
-    Height = 636
-    object LibraryCard: TPanel
+    Width = 804
+    Height = 616
+    object Blox: TTMSFNCBloxControl
       Left = 0
       Top = 0
-      Width = 232
-      Height = 636
-      Align = alLeft
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 12
-      Margins.Bottom = 0
-      ShowCaption = False
-      object LibraryTitle: TLabel
-        Left = 12
-        Top = 8
-        Width = 208
-        Height = 22
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 12
-        Margins.Top = 8
-        Margins.Right = 12
-        Margins.Bottom = 0
-        AutoSize = False
-        Caption = 'Shapes'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object Selector: TTMSFNCBloxSelector
-        Left = 8
-        Top = 36
-        Width = 216
-        Height = 592
-        Align = alClient
-        AlignWithMargins = True
-        Margins.Left = 8
-        Margins.Top = 6
-        Margins.Right = 8
-        Margins.Bottom = 8
-        TabOrder = 1
-        Look = lkModern
-        BloxControl = Blox
-      end
-    end
-    object Blox: TTMSFNCBloxControl
-      Left = 244
-      Top = 0
-      Width = 660
-      Height = 636
+      Width = 804
+      Height = 484
       Align = alClient
-      TabOrder = 1
+      TabOrder = 0
       Look = lkModern
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
       OnRegisterElements = BloxRegisterElements
+      OnElementInsert = BloxElementsChange
+      OnElementRemove = BloxElementsChange
+      OnModified = BloxModified
+      OnAfterUndo = SetProportions
+      OnAfterRedo = SetProportions
+    end
+    inherited CodeCard: TPanel
+      inherited CodeText: TLabel
+        Caption = '// TSolarPanelBlock.Create'#13#10'Restrictions := [crKeepRatio];'#13#10'Picture.LoadFromFile(DemoFile(''solar-panel.svg''));'#13#10'LinkPoints.AddLink(w / 2, h * PanelBottom, aoDown);'
+      end
     end
   end
 end
