@@ -1,0 +1,272 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Restrictions'
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Lines and layout'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Restrictions'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Decide per shape what a user may do with it: try each one.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 260.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    object ShapeCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Select a shape'
+    end
+    object RulesBox: TLayout
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 160.000000000000000000
+      Size.PlatformDefault = False
+      object MoveRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object MoveCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          OnChange = CheckChange
+        end
+        object MoveLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Margins.Left = 6.000000000000000000
+          Position.X = 28.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 204.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Lock position'
+          OnClick = CheckLabelClick
+        end
+      end
+      object SizeRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 40.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object SizeCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Tag = 1
+          OnChange = CheckChange
+        end
+        object SizeLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Margins.Left = 6.000000000000000000
+          Position.X = 28.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 204.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Lock size'
+          OnClick = CheckLabelClick
+        end
+      end
+      object RatioRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 72.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object RatioCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Tag = 2
+          OnChange = CheckChange
+        end
+        object RatioLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Margins.Left = 6.000000000000000000
+          Position.X = 28.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 204.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Keep proportions'
+          OnClick = CheckLabelClick
+        end
+      end
+      object TextRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 104.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object TextCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Tag = 3
+          OnChange = CheckChange
+        end
+        object TextLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Margins.Left = 6.000000000000000000
+          Position.X = 28.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 204.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Lock text'
+          OnClick = CheckLabelClick
+        end
+      end
+      object DeleteRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 136.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object DeleteCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Tag = 4
+          OnChange = CheckChange
+        end
+        object DeleteLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Margins.Left = 6.000000000000000000
+          Position.X = 28.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 204.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Protect from delete'
+          OnClick = CheckLabelClick
+        end
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'Shape := Blox.Presenter.Selecteds[0];'#13#10'Shape.Restrictions := [crNoResize];'
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      SnapGrid.Active = False
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+      Interaction.ChangeTextWithDoubleClick = True
+      OnSelectionChange = BloxSelectionChange
+      OnModified = BloxModified
+      OnAfterUndo = BloxModified
+      OnAfterRedo = BloxModified
+    end
+  end
+end
