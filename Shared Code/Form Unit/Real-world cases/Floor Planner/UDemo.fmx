@@ -9,7 +9,7 @@ inherited Form1: TForm1
     Size.PlatformDefault = False
     inherited DemoTexts: TLayout
       inherited DemoCrumb: TLabel
-        Text = 'Blox / Applications'
+        Text = 'Blox / Real-world cases'
       end
       inherited DemoTitle: TLabel
         Text = 'Floor Planner'
@@ -180,6 +180,9 @@ inherited Form1: TForm1
     Size.Width = 904.000000000000000000
     Size.Height = 636.000000000000000000
     Size.PlatformDefault = False
+    inherited CodeCard: TRectangle
+      Visible = False
+    end
     object AddBar: TLayout
       Align = Top
       Margins.Bottom = 12.000000000000000000
