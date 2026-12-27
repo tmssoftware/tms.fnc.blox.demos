@@ -2,11 +2,11 @@
 
 [Blox demos](../../../README.md) / [Diagrams](../../../README.md#diagrams) / Themes and Look
 
-TODO
+One flowchart in two diagram controls: the Classic look on the left and the Modern look on the right. Choose a theme family, light or dark in the header and both follow. One shape has a color of its own, which stays under every theme; clear the check box and it takes the colors of the theme again, because its fill is back at the default of the shape.
 
 ## Controls
 
-TODO
+`TTMSFNCBloxControl`, `TTMSFNCThemeManager`
 
 ## Same family: Diagrams
 
