@@ -28,3 +28,11 @@ Shapes of your own in the shape library: drawn outlines and SVG pictures.
 Complete applications built on Blox.
 
 - [Blox Studio](FMX/Applications/Blox%20Studio/README.md) - FMX
+- [Floor Planner](FMX/Applications/Floor%20Planner/README.md) - FMX, VCL
+- [Network Monitor](FMX/Applications/Network%20Monitor/README.md) - FMX, VCL, WEB
+
+## Engineering
+
+Technical drawings with rules of their own.
+
+- [Circuit Editor](FMX/Engineering/Circuit%20Editor/README.md) - FMX, VCL, WEB
