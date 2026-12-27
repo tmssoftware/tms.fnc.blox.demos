@@ -1,308 +1,113 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Flow Runner'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
   OnResize = FormResize
   TextHeight = 15
   inherited DemoHeader: TPanel
-    Width = 1200
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
-        Caption = 'Blox / Applications'
+        Caption = 'Blox / Live and data'
       end
       inherited DemoTitle: TLabel
-        Caption = 'Approval Workflow'
+        Caption = 'Flow Runner'
       end
       inherited DemoDescription: TLabel
-        Caption = 'The flow runner walks a flowchart: data answers some decisions, a person the others'
+        Caption = 'Walk a flowchart step by step and choose the way at a decision.'
       end
     end
   end
   inherited SettingsPanel: TPanel
-    Left = 12
-    Top = 72
     Width = 260
-    Height = 636
-    Align = alLeft
-    AlignWithMargins = True
-    Margins.Left = 12
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 12
-    object RequestCaption: TLabel
+    Height = 616
+    object RunRow: TPanel
       Left = 14
       Top = 14
       Width = 232
-      Height = 22
+      Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 14
       Margins.Right = 14
       Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'The request (data)'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      Transparent = True
-      Layout = tlCenter
-      EllipsisPosition = epEndEllipsis
-    end
-    object AmountCombo: TComboBox
-      Left = 14
-      Top = 42
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Style = csDropDownList
-      ItemIndex = 1
-      TabOrder = 1
-      Items.Strings = (
-        'Amount: '#8364' 300'
-        'Amount: '#8364' 1,200')
-    end
-    object BudgetCombo: TComboBox
-      Left = 14
-      Top = 82
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Style = csDropDownList
-      ItemIndex = 1
-      TabOrder = 2
-      Items.Strings = (
-        'Budget available'
-        'Budget used up')
-    end
-    object PersonCaption: TLabel
-      Left = 14
-      Top = 132
-      Width = 232
-      Height = 22
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 18
-      Margins.Right = 14
-      Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'A person decides'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      Transparent = True
-      Layout = tlCenter
-      EllipsisPosition = epEndEllipsis
-    end
-    object WaitText: TLabel
-      Left = 14
-      Top = 160
-      Width = 232
-      Height = 36
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'Run the flow: at the blue and the green step it waits for one of these buttons.'
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      ParentFont = False
-      Transparent = True
-      Layout = tlTop
-      WordWrap = True
-    end
-    object ApproveButton: TButton
-      Left = 14
-      Top = 204
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Caption = 'Approve'
-      TabOrder = 5
-      Enabled = False
-      OnClick = AnswerButtonClick
-    end
-    object ReturnButton: TButton
-      Left = 14
-      Top = 244
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Caption = 'Return for changes'
-      TabOrder = 6
-      Enabled = False
-      OnClick = AnswerButtonClick
-    end
-    object RejectButton: TButton
-      Left = 14
-      Top = 284
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Caption = 'Reject'
-      TabOrder = 7
-      Enabled = False
-      OnClick = AnswerButtonClick
-    end
-    object ViewCaption: TLabel
-      Left = 14
-      Top = 334
-      Width = 232
-      Height = 22
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 18
-      Margins.Right = 14
-      Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'Flow runner'
-      Font.Height = -13
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      Transparent = True
-      Layout = tlCenter
-      EllipsisPosition = epEndEllipsis
-    end
-    object PathCombo: TComboBox
-      Left = 14
-      Top = 362
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Hint = 'TTMSFNCBloxFlowRunner.ShowVisited'
-      ParentShowHint = False
-      ShowHint = True
-      Style = csDropDownList
-      ItemIndex = 0
-      TabOrder = 9
-      Items.Strings = (
-        'Show the visited path'
-        'Only the active step')
-      OnChange = PathComboChange
-    end
-    object SpeedCombo: TComboBox
-      Left = 14
-      Top = 402
-      Width = 232
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 8
-      Margins.Right = 14
-      Margins.Bottom = 0
-      Hint = 'TTMSFNCBloxFlowRunner.Interval'
-      ParentShowHint = False
-      ShowHint = True
-      Style = csDropDownList
-      ItemIndex = 1
-      TabOrder = 10
-      Items.Strings = (
-        'A step every 0.3 s'
-        'A step every 0.8 s'
-        'A step every 2 s')
-      OnChange = SpeedComboChange
-    end
-  end
-  inherited DemoContent: TPanel
-    Left = 284
-    Top = 72
-    Width = 904
-    Height = 636
-    Align = alClient
-    AlignWithMargins = True
-    Margins.Left = 12
-    Margins.Top = 0
-    Margins.Right = 12
-    Margins.Bottom = 12
-    object RunBar: TPanel
-      Left = 0
-      Top = 0
-      Width = 904
-      Height = 32
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 0
-      Margins.Bottom = 12
       ShowCaption = False
       object RunButton: TButton
         Left = 0
         Top = 0
-        Width = 96
+        Width = 73
         Height = 32
         Align = alLeft
         AlignWithMargins = True
         Margins.Left = 0
         Margins.Top = 0
-        Margins.Right = 8
+        Margins.Right = 6
         Margins.Bottom = 0
-        Hint = 'Walks the flow on a timer; Pause stops it where it is'
-        ParentShowHint = False
-        ShowHint = True
         Caption = 'Run'
         TabOrder = 0
         OnClick = RunButtonClick
       end
       object StepButton: TButton
-        Left = 104
+        Left = 79
         Top = 0
-        Width = 96
+        Width = 73
         Height = 32
         Align = alLeft
         AlignWithMargins = True
         Margins.Left = 0
         Margins.Top = 0
-        Margins.Right = 8
+        Margins.Right = 6
         Margins.Bottom = 0
-        Hint = 'One step of the flow'
-        ParentShowHint = False
-        ShowHint = True
         Caption = 'Step'
         TabOrder = 1
         OnClick = StepButtonClick
       end
       object ResetButton: TButton
-        Left = 208
+        Left = 158
         Top = 0
-        Width = 96
+        Width = 74
+        Height = 32
+        Align = alClient
+        Caption = 'Reset'
+        TabOrder = 2
+        OnClick = ResetButtonClick
+      end
+    end
+    object DecisionCaption: TLabel
+      Left = 14
+      Top = 58
+      Width = 232
+      Height = 22
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'Approved?'
+      Font.Height = -13
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object AnswerRow: TPanel
+      Left = 14
+      Top = 84
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      ShowCaption = False
+      object YesButton: TButton
+        Left = 0
+        Top = 0
+        Width = 112
         Height = 32
         Align = alLeft
         AlignWithMargins = True
@@ -310,55 +115,132 @@ inherited Form1: TForm1
         Margins.Top = 0
         Margins.Right = 8
         Margins.Bottom = 0
-        Hint = 'Back to the start, the marks cleared'
-        ParentShowHint = False
-        ShowHint = True
-        Caption = 'Reset'
-        TabOrder = 2
-        OnClick = ResetButtonClick
+        Caption = 'Yes'
+        TabOrder = 0
+        Enabled = False
+        OnClick = AnswerButtonClick
       end
-      object EditorButton: TButton
-        Left = 744
+      object NoButton: TButton
+        Left = 120
         Top = 0
-        Width = 160
+        Width = 112
         Height = 32
-        Align = alRight
-        AlignWithMargins = True
-        Margins.Left = 8
-        Margins.Top = 0
-        Margins.Right = 0
-        Margins.Bottom = 0
-        Caption = 'Edit the diagram'
-        TabOrder = 3
-        OnClick = EditorButtonClick
+        Align = alClient
+        Caption = 'No'
+        TabOrder = 1
+        Enabled = False
+        OnClick = AnswerButtonClick
       end
     end
-    object Blox: TTMSFNCBloxControl
-      Left = 0
-      Top = 44
-      Width = 904
-      Height = 592
-      Align = alClient
-      TabOrder = 1
-      LeftRuler.Visible = False
-      TopRuler.Visible = False
-      Look = lkModern
-      SnapGrid.Visible = False
+    object SpeedCaption: TLabel
+      Left = 14
+      Top = 128
+      Width = 232
+      Height = 22
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'Speed'
+      Font.Height = -13
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object SpeedCombo: TComboBox
+      Left = 14
+      Top = 154
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Style = csDropDownList
+      ItemIndex = 1
+      Items.Strings = (
+        'Half a second'
+        '1 second'
+        '2 seconds')
+      TabOrder = 4
+      OnChange = SpeedComboChange
+    end
+    object VisitedRow: TPanel
+      Left = 14
+      Top = 198
+      Width = 232
+      Height = 24
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      ShowCaption = False
+      object VisitedCheck: TCheckBox
+        Left = 0
+        Top = 0
+        Width = 26
+        Height = 24
+        Align = alLeft
+        Checked = True
+        State = cbChecked
+        TabOrder = 0
+        OnClick = VisitedCheckChange
+      end
+      object VisitedLabel: TLabel
+        Left = 26
+        Top = 0
+        Width = 206
+        Height = 24
+        Align = alClient
+        AutoSize = False
+        Caption = 'Mark the visited steps'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = VisitedLabelClick
+      end
     end
   end
-  object BloxEditor: TTMSFNCBloxEditor
-    BloxControl = Blox
-    Left = 1000
-    Top = 640
+  inherited DemoContent: TPanel
+    Width = 804
+    Height = 616
+    object Blox: TTMSFNCBloxControl
+      Left = 0
+      Top = 0
+      Width = 804
+      Height = 484
+      Align = alClient
+      TabOrder = 0
+      Look = lkModern
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+    end
+    inherited CodeCard: TPanel
+      inherited CodeText: TLabel
+        Caption = 'FlowRunner.Interval := 1000;'#13#10'FlowRunner.Run;'#13#10'// the event OnDecision: the text of the line to follow'#13#10'AAnswer := FAnswer;'
+      end
+    end
   end
   object FlowRunner: TTMSFNCBloxFlowRunner
     BloxControl = Blox
-    Interval = 800
     OnStep = FlowRunnerStep
     OnDecision = FlowRunnerDecision
     OnError = FlowRunnerError
     OnFinish = FlowRunnerFinish
-    Left = 1040
+    Left = 112
     Top = 640
   end
 end
