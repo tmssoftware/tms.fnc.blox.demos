@@ -1,11 +1,10 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Navigator'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
+  OnResize = FormResize
   DesignerMasterStyle = 0
   inherited DemoHeader: TLayout
-    Size.Width = 1200.000000000000000000
+    Size.Width = 1100.000000000000000000
     Size.PlatformDefault = False
     inherited DemoTexts: TLayout
       inherited DemoCrumb: TLabel
@@ -15,15 +14,15 @@ inherited Form1: TForm1
         Text = 'Navigator'
       end
       inherited DemoDescription: TLabel
-        Text = 'An overview of a diagram larger than the window: drag the frame to move, zoom and the frame follows'
+        Text = 'A small picture of the whole diagram: drag its frame to move, zoom and the frame follows.'
       end
     end
   end
   inherited SettingsPanel: TRectangle
     Size.Width = 260.000000000000000000
-    Size.Height = 636.000000000000000000
+    Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
-    object ViewCaption: TLabel
+    object ZoomCaption: TLabel
       Align = Top
       StyledSettings = [Family]
       Margins.Left = 14.000000000000000000
@@ -44,10 +43,10 @@ inherited Form1: TForm1
     object ZoomRow: TLayout
       Align = Top
       Margins.Left = 14.000000000000000000
-      Margins.Top = 6.000000000000000000
+      Margins.Top = 4.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 42.000000000000000000
+      Position.Y = 40.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
@@ -56,83 +55,59 @@ inherited Form1: TForm1
         Margins.Right = 8.000000000000000000
         Position.X = 0.000000000000000000
         Position.Y = 0.000000000000000000
-        Size.Width = 112.000000000000000000
+        Size.Width = 72.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
-        Text = 'Zoom out'
+        Text = '-'
         OnClick = ZoomOutButtonClick
       end
-      object ZoomInButton: TButton
-        Align = Client
-        Position.X = 120.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 112.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 1
-        Text = 'Zoom in'
-        OnClick = ZoomInButtonClick
-      end
-    end
-    object FitRow: TLayout
-      Align = Top
-      Margins.Left = 14.000000000000000000
-      Margins.Top = 8.000000000000000000
-      Margins.Right = 14.000000000000000000
-      Position.X = 14.000000000000000000
-      Position.Y = 82.000000000000000000
-      Size.Width = 232.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      object ZoomFitButton: TButton
+      object ActualSizeButton: TButton
         Align = Left
         Margins.Right = 8.000000000000000000
-        Position.X = 0.000000000000000000
+        Position.X = 80.000000000000000000
         Position.Y = 0.000000000000000000
-        Size.Width = 112.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 0
-        Text = 'Fit'
-        OnClick = ZoomFitButtonClick
-      end
-      object ActualSizeButton: TButton
-        Align = Client
-        Position.X = 120.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 112.000000000000000000
+        Size.Width = 72.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         Text = '100 %'
         OnClick = ActualSizeButtonClick
       end
+      object ZoomInButton: TButton
+        Align = Client
+        Position.X = 160.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = '+'
+        OnClick = ZoomInButtonClick
+      end
     end
-    object ViewNote: TLabel
+    object FitButton: TButton
       Align = Top
-      StyledSettings = [Family]
       Margins.Left = 14.000000000000000000
-      Margins.Top = 6.000000000000000000
+      Margins.Top = 8.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 120.000000000000000000
+      Position.Y = 80.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 53.000000000000000000
+      Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      TextSettings.Font.Size = 12.000000000000000000
-      TextSettings.VertAlign = Leading
-      TextSettings.WordWrap = True
-      Text = 'Drag the frame in the overview, or click in it, to move the diagram. The wheel with Ctrl zooms too.'
+      TabOrder = 2
+      Text = 'Fit the diagram'
+      OnClick = FitButtonClick
     end
-    object DiagramCaption: TLabel
+    object OverviewCaption: TLabel
       Align = Top
       StyledSettings = [Family]
       Margins.Left = 14.000000000000000000
-      Margins.Top = 18.000000000000000000
+      Margins.Top = 12.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 191.000000000000000000
+      Position.Y = 124.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 22.000000000000000000
       Size.PlatformDefault = False
@@ -141,133 +116,131 @@ inherited Form1: TForm1
       TextSettings.VertAlign = Center
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
-      Text = 'Diagram'
+      Text = 'Overview'
     end
-    object DiagramRow: TLayout
+    object OverviewRow: TLayout
       Align = Top
       Margins.Left = 14.000000000000000000
       Margins.Top = 6.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 219.000000000000000000
+      Position.Y = 152.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object OverviewCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = OverviewCheckChange
+      end
+      object OverviewLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Show the overview'
+        OnClick = CheckLabelClick
+      end
+    end
+    object PositionCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 190.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Position'
+    end
+    object PositionCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Right below'
+        'Left below'
+        'Right above'
+        'Left above')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 216.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      object RebuildButton: TButton
-        Align = Left
-        Margins.Right = 8.000000000000000000
-        Position.X = 0.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 112.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 0
-        Text = 'Build again'
-        OnClick = RebuildButtonClick
-      end
-      object ClearButton: TButton
-        Align = Client
-        Position.X = 120.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 112.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 1
-        Text = 'Clear'
-        OnClick = ClearButtonClick
-      end
+      TabOrder = 6
+      OnChange = PositionComboChange
     end
   end
   inherited DemoContent: TLayout
-    Size.Width = 904.000000000000000000
-    Size.Height = 636.000000000000000000
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
-    object OverviewCard: TRectangle
-      Align = Left
-      Fill.Color = claWhite
-      Stroke.Color = xFFE0E0E0
-      Margins.Right = 12.000000000000000000
+    inherited CodeCard: TRectangle
+      Size.Width = 804.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      inherited CodeText: TLabel
+        Text =
+          'Navigator.BloxControl := Blox; // or in the Object Inspector'#13#10 +
+          'Blox.Zoom := 1.25;'#13#10 +
+          'Blox.Presenter.ZoomToFit;'
+      end
+    end
+    object DiagramBox: TLayout
+      Align = Client
       Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 260.000000000000000000
-      Size.Height = 636.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
       Size.PlatformDefault = False
-      XRadius = 8.000000000000000000
-      YRadius = 8.000000000000000000
-      object OverviewTitle: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 12.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 12.000000000000000000
-        Position.X = 12.000000000000000000
-        Position.Y = 8.000000000000000000
-        Size.Width = 236.000000000000000000
-        Size.Height = 22.000000000000000000
+      object Blox: TTMSFNCBloxControl
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 484.000000000000000000
         Size.PlatformDefault = False
-        TextSettings.Font.Size = 13.000000000000000000
-        TextSettings.Font.StyleExt = {00060000000000000004000000}
-        TextSettings.VertAlign = Center
-        TextSettings.WordWrap = False
-        TextSettings.Trimming = Character
-        Text = 'Overview'
+        TabOrder = 0
+        Look = lkModern
+        LeftRuler.Visible = False
+        SnapGrid.Visible = False
+        TopRuler.Visible = False
+        OnZoomChanged = BloxZoomChanged
       end
       object Navigator: TTMSFNCBloxNavigator
-        Align = Top
-        Margins.Left = 8.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 8.000000000000000000
-        Position.X = 8.000000000000000000
-        Position.Y = 36.000000000000000000
-        Size.Width = 244.000000000000000000
-        Size.Height = 180.000000000000000000
+        Align = None
+        Position.X = 520.000000000000000000
+        Position.Y = 340.000000000000000000
+        Size.Width = 260.000000000000000000
+        Size.Height = 120.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         BloxControl = Blox
-      end
-      object LibraryTitle: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 12.000000000000000000
-        Margins.Top = 12.000000000000000000
-        Margins.Right = 12.000000000000000000
-        Position.X = 12.000000000000000000
-        Position.Y = 224.000000000000000000
-        Size.Width = 236.000000000000000000
-        Size.Height = 22.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 13.000000000000000000
-        TextSettings.Font.StyleExt = {00060000000000000004000000}
-        TextSettings.VertAlign = Center
-        TextSettings.WordWrap = False
-        TextSettings.Trimming = Character
-        Text = 'Shapes'
-      end
-      object Selector: TTMSFNCBloxSelector
-        Align = Client
-        Margins.Left = 8.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 8.000000000000000000
-        Margins.Bottom = 8.000000000000000000
-        Position.X = 8.000000000000000000
-        Position.Y = 252.000000000000000000
-        Size.Width = 244.000000000000000000
-        Size.Height = 376.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 3
         Look = lkModern
-        BloxControl = Blox
       end
-    end
-    object Blox: TTMSFNCBloxControl
-      Align = Client
-      Position.X = 272.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 632.000000000000000000
-      Size.Height = 636.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 1
-      Look = lkModern
     end
   end
 end

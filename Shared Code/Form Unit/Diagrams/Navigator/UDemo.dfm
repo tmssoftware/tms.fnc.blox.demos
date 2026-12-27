@@ -1,11 +1,10 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Navigator'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
+  OnResize = FormResize
   TextHeight = 15
   inherited DemoHeader: TPanel
-    Width = 1200
+    Width = 1100
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
         Caption = 'Blox / Diagrams'
@@ -14,14 +13,14 @@ inherited Form1: TForm1
         Caption = 'Navigator'
       end
       inherited DemoDescription: TLabel
-        Caption = 'An overview of a diagram larger than the window: drag the frame to move, zoom and the frame follows'
+        Caption = 'A small picture of the whole diagram: drag its frame to move, zoom and the frame follows.'
       end
     end
   end
   inherited SettingsPanel: TPanel
     Width = 260
-    Height = 636
-    object ViewCaption: TLabel
+    Height = 616
+    object ZoomCaption: TLabel
       Left = 14
       Top = 14
       Width = 232
@@ -43,20 +42,20 @@ inherited Form1: TForm1
     end
     object ZoomRow: TPanel
       Left = 14
-      Top = 42
+      Top = 40
       Width = 232
       Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 4
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
       object ZoomOutButton: TButton
         Left = 0
         Top = 0
-        Width = 112
+        Width = 72
         Height = 32
         Align = alLeft
         AlignWithMargins = True
@@ -64,24 +63,39 @@ inherited Form1: TForm1
         Margins.Top = 0
         Margins.Right = 8
         Margins.Bottom = 0
-        Caption = 'Zoom out'
+        Caption = '-'
         TabOrder = 0
         OnClick = ZoomOutButtonClick
       end
-      object ZoomInButton: TButton
-        Left = 120
+      object ActualSizeButton: TButton
+        Left = 80
         Top = 0
-        Width = 112
+        Width = 72
+        Height = 32
+        Align = alLeft
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 0
+        Margins.Right = 8
+        Margins.Bottom = 0
+        Caption = '100 %'
+        TabOrder = 1
+        OnClick = ActualSizeButtonClick
+      end
+      object ZoomInButton: TButton
+        Left = 160
+        Top = 0
+        Width = 72
         Height = 32
         Align = alClient
-        Caption = 'Zoom in'
-        TabOrder = 1
+        Caption = '+'
+        TabOrder = 2
         OnClick = ZoomInButtonClick
       end
     end
-    object FitRow: TPanel
+    object FitButton: TButton
       Left = 14
-      Top = 82
+      Top = 80
       Width = 232
       Height = 32
       Align = alTop
@@ -90,66 +104,23 @@ inherited Form1: TForm1
       Margins.Top = 8
       Margins.Right = 14
       Margins.Bottom = 0
-      ShowCaption = False
-      object ZoomFitButton: TButton
-        Left = 0
-        Top = 0
-        Width = 112
-        Height = 32
-        Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'Fit'
-        TabOrder = 0
-        OnClick = ZoomFitButtonClick
-      end
-      object ActualSizeButton: TButton
-        Left = 120
-        Top = 0
-        Width = 112
-        Height = 32
-        Align = alClient
-        Caption = '100 %'
-        TabOrder = 1
-        OnClick = ActualSizeButtonClick
-      end
+      Caption = 'Fit the diagram'
+      TabOrder = 2
+      OnClick = FitButtonClick
     end
-    object ViewNote: TLabel
+    object OverviewCaption: TLabel
       Left = 14
-      Top = 120
-      Width = 232
-      Height = 53
-      Align = alTop
-      AlignWithMargins = True
-      Margins.Left = 14
-      Margins.Top = 6
-      Margins.Right = 14
-      Margins.Bottom = 0
-      AutoSize = False
-      Caption = 'Drag the frame in the overview, or click in it, to move the diagram. The wheel with Ctrl zooms too.'
-      Font.Height = -12
-      Font.Name = 'Segoe UI'
-      ParentFont = False
-      Transparent = True
-      Layout = tlTop
-      WordWrap = True
-    end
-    object DiagramCaption: TLabel
-      Left = 14
-      Top = 191
+      Top = 124
       Width = 232
       Height = 22
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 18
+      Margins.Top = 12
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Diagram'
+      Caption = 'Overview'
       Font.Height = -13
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
@@ -157,11 +128,11 @@ inherited Form1: TForm1
       Layout = tlCenter
       EllipsisPosition = epEndEllipsis
     end
-    object DiagramRow: TPanel
+    object OverviewRow: TPanel
       Left = 14
-      Top = 219
+      Top = 152
       Width = 232
-      Height = 32
+      Height = 26
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
@@ -169,126 +140,119 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
-      object RebuildButton: TButton
+      object OverviewCheck: TCheckBox
         Left = 0
         Top = 0
-        Width = 112
-        Height = 32
+        Width = 26
+        Height = 26
         Align = alLeft
-        AlignWithMargins = True
-        Margins.Left = 0
-        Margins.Top = 0
-        Margins.Right = 8
-        Margins.Bottom = 0
-        Caption = 'Build again'
+        Checked = True
+        State = cbChecked
         TabOrder = 0
-        OnClick = RebuildButtonClick
+        OnClick = OverviewCheckChange
       end
-      object ClearButton: TButton
-        Left = 120
+      object OverviewLabel: TLabel
+        Left = 26
         Top = 0
-        Width = 112
-        Height = 32
+        Width = 206
+        Height = 26
         Align = alClient
-        Caption = 'Clear'
-        TabOrder = 1
-        OnClick = ClearButtonClick
+        AutoSize = False
+        Caption = 'Show the overview'
+        Font.Height = -13
+        Font.Name = 'Segoe UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+        OnClick = CheckLabelClick
       end
+    end
+    object PositionCaption: TLabel
+      Left = 14
+      Top = 190
+      Width = 232
+      Height = 22
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 12
+      Margins.Right = 14
+      Margins.Bottom = 0
+      AutoSize = False
+      Caption = 'Position'
+      Font.Height = -13
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      Transparent = True
+      Layout = tlCenter
+      EllipsisPosition = epEndEllipsis
+    end
+    object PositionCombo: TComboBox
+      Left = 14
+      Top = 216
+      Width = 232
+      Height = 32
+      Align = alTop
+      AlignWithMargins = True
+      Margins.Left = 14
+      Margins.Top = 4
+      Margins.Right = 14
+      Margins.Bottom = 0
+      Style = csDropDownList
+      ItemIndex = 0
+      Items.Strings = (
+        'Right below'
+        'Left below'
+        'Right above'
+        'Left above')
+      TabOrder = 6
+      OnChange = PositionComboChange
     end
   end
   inherited DemoContent: TPanel
-    Width = 904
-    Height = 636
-    object OverviewCard: TPanel
-      Left = 0
-      Top = 0
-      Width = 260
-      Height = 636
-      Align = alLeft
-      AlignWithMargins = True
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 12
-      Margins.Bottom = 0
-      ShowCaption = False
-      object OverviewTitle: TLabel
-        Left = 12
-        Top = 8
-        Width = 236
-        Height = 22
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 12
-        Margins.Top = 8
-        Margins.Right = 12
-        Margins.Bottom = 0
-        AutoSize = False
-        Caption = 'Overview'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object Navigator: TTMSFNCBloxNavigator
-        Left = 8
-        Top = 36
-        Width = 244
-        Height = 180
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 8
-        Margins.Top = 6
-        Margins.Right = 8
-        Margins.Bottom = 0
-        TabOrder = 1
-        BloxControl = Blox
-      end
-      object LibraryTitle: TLabel
-        Left = 12
-        Top = 224
-        Width = 236
-        Height = 22
-        Align = alTop
-        AlignWithMargins = True
-        Margins.Left = 12
-        Margins.Top = 12
-        Margins.Right = 12
-        Margins.Bottom = 0
-        AutoSize = False
-        Caption = 'Shapes'
-        Font.Height = -13
-        Font.Name = 'Segoe UI Semibold'
-        ParentFont = False
-        Transparent = True
-        Layout = tlCenter
-        EllipsisPosition = epEndEllipsis
-      end
-      object Selector: TTMSFNCBloxSelector
-        Left = 8
-        Top = 252
-        Width = 244
-        Height = 376
-        Align = alClient
-        AlignWithMargins = True
-        Margins.Left = 8
-        Margins.Top = 6
-        Margins.Right = 8
-        Margins.Bottom = 8
-        TabOrder = 3
-        Look = lkModern
-        BloxControl = Blox
+    Width = 804
+    Height = 616
+    inherited CodeCard: TPanel
+      Width = 804
+      Height = 120
+      inherited CodeText: TLabel
+        Caption =
+          'Navigator.BloxControl := Blox; // or in the Object Inspector'#13#10 +
+          'Blox.Zoom := 1.25;'#13#10 +
+          'Blox.Presenter.ZoomToFit;'
       end
     end
-    object Blox: TTMSFNCBloxControl
-      Left = 272
+    object DiagramBox: TPanel
+      Left = 0
       Top = 0
-      Width = 632
-      Height = 636
+      Width = 804
+      Height = 484
       Align = alClient
-      TabOrder = 1
-      Look = lkModern
+      ShowCaption = False
+      object Blox: TTMSFNCBloxControl
+        Left = 0
+        Top = 0
+        Width = 804
+        Height = 484
+        Align = alClient
+        TabOrder = 0
+        Look = lkModern
+        LeftRuler.Visible = False
+        SnapGrid.Visible = False
+        TopRuler.Visible = False
+        OnZoomChanged = BloxZoomChanged
+      end
+      object Navigator: TTMSFNCBloxNavigator
+        Left = 520
+        Top = 340
+        Width = 260
+        Height = 120
+        Align = alNone
+        TabOrder = 1
+        BloxControl = Blox
+        Look = lkModern
+      end
     end
   end
 end

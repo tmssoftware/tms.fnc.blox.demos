@@ -2,10 +2,8 @@ unit UDemo;
 
 { TMS FNC Blox - Navigator
 
-  A release pipeline larger than the window, and a TTMSFNCBloxNavigator linked to the diagram (BloxControl): it
-  shows the whole diagram with a frame around the part in view. Drag the frame or click in the overview to move
-  there; the zoom buttons and Ctrl with the wheel zoom the diagram and the frame follows. The shape library
-  (TTMSFNCBloxSelector) sits under the overview. }
+  A diagram wider than the window and a TTMSFNCBloxNavigator, linked to it in the designer (BloxControl). The frame
+  in the navigator is the part in view: drag it to move the diagram, zoom the diagram and the frame follows. }
 
 interface
 
@@ -13,55 +11,53 @@ uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCLooks, VCL.TMSFNCBloxControl,
-  VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxNavigator, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock,
-  VCL.TMSFNCBloxCoreLine,
+  VCL.TMSFNCBloxNavigator, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
   FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxNavigator,
-  FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
+  FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxNavigator, FMX.TMSFNCBloxCoreElement,
+  FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCLooks, WEBLib.TMSFNCBloxControl,
-  WEBLib.TMSFNCBloxSelector, WEBLib.TMSFNCBloxNavigator, WEBLib.TMSFNCBloxCoreElement, WEBLib.TMSFNCBloxCoreBlock,
-  WEBLib.TMSFNCBloxCoreLine,
+  WEBLib.TMSFNCBloxNavigator, WEBLib.TMSFNCBloxCoreElement, WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine,
   {$ENDIF}
   UDemoFrame;
 
 type
   TForm1 = class(TDemoFrameForm)
-    ViewCaption: TDemoLabel;
+    ZoomCaption: TDemoLabel;
     ZoomRow: TDemoBox;
     ZoomOutButton: TDemoButton;
-    ZoomInButton: TDemoButton;
-    FitRow: TDemoBox;
-    ZoomFitButton: TDemoButton;
     ActualSizeButton: TDemoButton;
-    DiagramCaption: TDemoLabel;
-    DiagramRow: TDemoBox;
-    RebuildButton: TDemoButton;
-    ClearButton: TDemoButton;
-    ViewNote: TDemoLabel;
-    OverviewCard: TDemoCard;
-    OverviewTitle: TDemoLabel;
-    Navigator: TTMSFNCBloxNavigator;
-    LibraryTitle: TDemoLabel;
-    Selector: TTMSFNCBloxSelector;
+    ZoomInButton: TDemoButton;
+    FitButton: TDemoButton;
+    OverviewCaption: TDemoLabel;
+    OverviewRow: TDemoBox;
+    OverviewCheck: TCheckBox;
+    OverviewLabel: TDemoLabel;
+    PositionCaption: TDemoLabel;
+    PositionCombo: TDemoComboBox;
+    DiagramBox: TDemoBox;
     Blox: TTMSFNCBloxControl;
+    Navigator: TTMSFNCBloxNavigator;
     procedure FormCreate(Sender: TObject);
+    procedure FormResize(Sender: TObject);
     procedure ZoomOutButtonClick(Sender: TObject);
-    procedure ZoomFitButtonClick(Sender: TObject);
-    procedure ZoomInButtonClick(Sender: TObject);
     procedure ActualSizeButtonClick(Sender: TObject);
-    procedure RebuildButtonClick(Sender: TObject);
-    procedure ClearButtonClick(Sender: TObject);
+    procedure ZoomInButtonClick(Sender: TObject);
+    procedure FitButtonClick(Sender: TObject);
+    procedure OverviewCheckChange(Sender: TObject);
+    procedure CheckLabelClick(Sender: TObject);
+    procedure PositionComboChange(Sender: TObject);
+    procedure BloxZoomChanged(ASender: TObject; AZoom: Double);
   private
-    procedure BuildPipeline;
-    procedure ShowZoom;
+    procedure BuildPlan;
+    procedure ZoomTo(AZoom: Double);
   protected
     procedure ThemeChanged(Sender: TObject); override;
   end;
@@ -84,144 +80,148 @@ uses
   {$IFDEF WEBLIB}WEBLib.TMSFNCBloxShapesFlowChart, WEBLib.TMSFNCBloxShapesDFD{$ENDIF};
 
 const
-  { the stages of the pipeline (a column each) and the tasks of every stage, top to bottom }
-  Stages: array[0..5] of string = ('Plan', 'Build', 'Test', 'Review', 'Release', 'Monitor');
-  TaskCount = 5;
-  Tasks: array[0..5, 0..TaskCount - 1] of string = (
-    ('Gather requests', 'Size the work', 'Set the scope', 'Plan the sprint', 'Assign owners'),
-    ('Write the code', 'Write the tests', 'Update the docs', 'Merge the branch', 'Nightly build'),
-    ('Unit tests', 'Integration tests', 'Interface walk', 'Speed check', 'Fix the findings'),
-    ('Code review', 'Security review', 'Docs review', 'Sign-off', 'Release notes'),
-    ('Tag the version', 'Build installers', 'Sign installers', 'Publish', 'Announce'),
-    ('Watch errors', 'Answer support', 'Collect feedback', 'Measure use', 'Plan the next'));
-  StageStepX = 230;
-  TaskStepY = 100;
-  ShapeWidth = 170;
-  ShapeHeight = 56;
-  { the flowchart blocks link at the middle of their top, bottom, left and right side }
-  lpTop = 0;
-  lpBottom = 1;
-  lpLeft = 2;
-  lpRight = 3;
   ZoomStep = 1.25;
-  MinZoom = 0.2;
+  MinZoom = 0.25;
   MaxZoom = 4;
-  FitMargin = 24;
+  { the items of PositionCombo }
+  PositionsLeft = [1, 3];
+  PositionsAbove = [2, 3];
+  { the room between the overview and the sides of the diagram, scroll bars included }
+  OverviewMargin = 24;
 
 resourcestring
-  sZoom = 'Zoom %d %%: the frame in the overview follows';
-  sRebuilt = 'The release pipeline: 6 stages of 5 tasks';
-  sCleared = 'The diagram is empty: drag shapes from the shape library';
+  sStart = 'Drag the frame in the overview';
+  sZoom = 'Zoom %d %%';
+
+function IsOn(ACheck: TCheckBox): Boolean;
+begin
+  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
+end;
+
+procedure SetOn(ACheck: TCheckBox; AOn: Boolean);
+begin
+  ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := AOn;
+end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  BuildPipeline;
-  ShowLastAction(sRebuilt);
+  BuildPlan;
+  ShowLastAction(sStart);
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
 begin
   inherited;
-  ColorTexts([ViewCaption, DiagramCaption, OverviewTitle, LibraryTitle]);
-  ColorTexts([ViewNote], True);
-  ColorCards([OverviewCard]);
+  ColorTexts([ZoomCaption, OverviewCaption, OverviewLabel, PositionCaption]);
 end;
 
-{ a column per stage: the stage on top, its tasks under it; the stages lead to each other, the tasks of a stage
-  follow each other }
-procedure TForm1.BuildPipeline;
-
-  function AddShape(AClass: TTMSFNCBloxElementClass; const AText: string; AColumn, ARow: Integer): TTMSFNCBloxBlock;
-  begin
-    Result := AClass.Create as TTMSFNCBloxBlock;
-    Result.Left := 40 + AColumn * StageStepX;
-    Result.Top := 30 + ARow * TaskStepY;
-    Result.Width := ShapeWidth;
-    Result.Height := ShapeHeight;
-    Result.Text := AText;
-    Blox.Blox.Add(Result);
-  end;
-
-  procedure AddFlow(ASource, ATarget: TTMSFNCBloxBlock; ASourcePoint, ATargetPoint: Integer);
-  var
-    l: TTMSFNCBloxLine;
-  begin
-    l := TTMSFNCBloxDFDDataFlowLine.Create;
-    l.SourceLinkPoint.AnchorLink := ASource.LinkPoints[ASourcePoint];
-    l.TargetLinkPoint.AnchorLink := ATarget.LinkPoints[ATargetPoint];
-    Blox.Blox.Add(l);
-  end;
-
+{ the stages of a release, each linked to the next one }
+procedure TForm1.BuildPlan;
+const
+  Stages: array[0..8] of string = ('Plan', 'Design', 'Build', 'Test', 'Review', 'Write the guide', 'Release',
+    'Announce', 'Watch');
+  { the link points of a flowchart shape }
+  lpLeft = 2;
+  lpRight = 3;
 var
-  s, t: Integer;
-  stage, prevStage, task, prevTask: TTMSFNCBloxBlock;
+  I: Integer;
+  b, prev: TTMSFNCBloxBlock;
+  l: TTMSFNCBloxLine;
 begin
   Blox.BeginUpdate;
   try
-    Blox.Blox.Clear;
-    prevStage := nil;
-    for s := Low(Stages) to High(Stages) do
+    prev := nil;
+    for I := Low(Stages) to High(Stages) do
     begin
-      stage := AddShape(TTMSFNCBloxFlowTerminalBlock, Stages[s], s, 0);
-      if Assigned(prevStage) then
-        AddFlow(prevStage, stage, lpRight, lpLeft);
-      prevTask := stage;
-      for t := 0 to TaskCount - 1 do
+      if (I = Low(Stages)) or (I = High(Stages)) then
+        b := TTMSFNCBloxFlowTerminalBlock.Create
+      else
+        b := TTMSFNCBloxFlowActionBlock.Create;
+      b.SetBounds(40 + I * 220, 90 + (I mod 2) * 130, 150, 64);
+      b.Text := Stages[I];
+      Blox.Blox.Add(b);
+      if Assigned(prev) then
       begin
-        task := AddShape(TTMSFNCBloxFlowActionBlock, Tasks[s, t], s, t + 1);
-        AddFlow(prevTask, task, lpBottom, lpTop);
-        prevTask := task;
+        l := TTMSFNCBloxDFDDataFlowLine.Create;
+        l.SourceLinkPoint.AnchorLink := prev.LinkPoints[lpRight];
+        l.TargetLinkPoint.AnchorLink := b.LinkPoints[lpLeft];
+        Blox.Blox.Add(l);
       end;
-      prevStage := stage;
+      prev := b;
     end;
   finally
     Blox.EndUpdate;
   end;
   Blox.Presenter.ClearUndoStack;
-  Blox.Zoom := 1;
 end;
 
-procedure TForm1.ShowZoom;
+procedure TForm1.ZoomTo(AZoom: Double);
 begin
-  ShowLastAction(Format(sZoom, [Round(Blox.Zoom * 100)]));
+  if (AZoom >= MinZoom) and (AZoom <= MaxZoom) then
+    Blox.Zoom := AZoom;
 end;
 
 procedure TForm1.ZoomOutButtonClick(Sender: TObject);
 begin
-  if Blox.Zoom / ZoomStep >= MinZoom then
-    Blox.Zoom := Blox.Zoom / ZoomStep;
-  ShowZoom;
-end;
-
-procedure TForm1.ZoomInButtonClick(Sender: TObject);
-begin
-  if Blox.Zoom * ZoomStep <= MaxZoom then
-    Blox.Zoom := Blox.Zoom * ZoomStep;
-  ShowZoom;
-end;
-
-procedure TForm1.ZoomFitButtonClick(Sender: TObject);
-begin
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-  ShowZoom;
+  ZoomTo(Blox.Zoom / ZoomStep);
 end;
 
 procedure TForm1.ActualSizeButtonClick(Sender: TObject);
 begin
-  Blox.Zoom := 1;
-  ShowZoom;
+  ZoomTo(1);
 end;
 
-procedure TForm1.RebuildButtonClick(Sender: TObject);
+procedure TForm1.ZoomInButtonClick(Sender: TObject);
 begin
-  BuildPipeline;
-  ShowLastAction(sRebuilt);
+  ZoomTo(Blox.Zoom * ZoomStep);
 end;
 
-procedure TForm1.ClearButtonClick(Sender: TObject);
+procedure TForm1.FitButtonClick(Sender: TObject);
 begin
-  Blox.Blox.Clear;
-  ShowLastAction(sCleared);
+  Blox.Presenter.ZoomToFit;
+end;
+
+procedure TForm1.BloxZoomChanged(ASender: TObject; AZoom: Double);
+begin
+  ShowLastAction(Format(sZoom, [Round(AZoom * 100)]));
+end;
+
+procedure TForm1.OverviewCheckChange(Sender: TObject);
+begin
+  Navigator.Visible := IsOn(OverviewCheck);
+  PositionCombo.Enabled := Navigator.Visible;
+end;
+
+{ the text beside the check box switches it too }
+procedure TForm1.CheckLabelClick(Sender: TObject);
+begin
+  SetOn(OverviewCheck, not IsOn(OverviewCheck));
+  OverviewCheckChange(OverviewCheck);
+end;
+
+{ the overview in its corner of the diagram }
+procedure TForm1.PositionComboChange(Sender: TObject);
+var
+  l, t: Single;
+begin
+  l := OverviewMargin;
+  t := OverviewMargin;
+  if not (PositionCombo.ItemIndex in PositionsLeft) then
+    l := DiagramBox.Width - Navigator.Width - OverviewMargin;
+  if not (PositionCombo.ItemIndex in PositionsAbove) then
+    t := DiagramBox.Height - Navigator.Height - OverviewMargin;
+  {$IFDEF FMX}
+  Navigator.Position.X := l;
+  Navigator.Position.Y := t;
+  {$ELSE}
+  Navigator.Left := Round(l);
+  Navigator.Top := Round(t);
+  {$ENDIF}
+end;
+
+procedure TForm1.FormResize(Sender: TObject);
+begin
+  PositionComboChange(PositionCombo);
 end;
 
 end.
