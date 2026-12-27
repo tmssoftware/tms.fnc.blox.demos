@@ -42,7 +42,8 @@ implementation
 {$R *.fmx}
 
 const
-  { the room around a diagram that is fitted in the window }
+  { the room around the diagram of the records. ZoomMoveToFit moves the shapes, so a new or opened diagram is shown
+    as it is: moved, it would count as changed }
   FitMargin = 20;
 
 resourcestring
@@ -90,13 +91,11 @@ end;
 procedure TBloxStudioDiagramForm.NewDiagram(ATemplate: TTMSFNCBloxDiagramTemplate);
 begin
   FWindow.NewDiagram(ATemplate);
-  FWindow.Diagram.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
 procedure TBloxStudioDiagramForm.OpenFile(const AFileName: string);
 begin
   FWindow.OpenFile(AFileName);
-  FWindow.Diagram.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
 { a changed diagram: Yes saves it (Cancel in the save dialog keeps the window), No discards it, Cancel keeps the

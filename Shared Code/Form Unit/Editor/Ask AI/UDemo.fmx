@@ -1,13 +1,9 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Ask AI'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
   OnResize = FormResize
   DesignerMasterStyle = 0
   inherited DemoHeader: TLayout
-    Size.Width = 1200.000000000000000000
-    Size.PlatformDefault = False
     inherited DemoTexts: TLayout
       inherited DemoCrumb: TLabel
         Text = 'Blox / Editor'
@@ -16,267 +12,144 @@ inherited Form1: TForm1
         Text = 'Ask AI'
       end
       inherited DemoDescription: TLabel
-        Text = 'The AI functions of a diagram: explain it, tidy it up, and see a change before it is made'
+        Text = 'Explain a diagram, tidy it up, or accept a proposed change; one Undo takes it back.'
       end
     end
   end
   inherited SettingsPanel: TRectangle
-    Align = Right
-    Margins.Left = 0.000000000000000000
-    Margins.Top = 0.000000000000000000
-    Margins.Right = 12.000000000000000000
-    Margins.Bottom = 12.000000000000000000
-    Position.X = 888.000000000000000000
-    Position.Y = 72.000000000000000000
-    Size.Width = 300.000000000000000000
-    Size.Height = 636.000000000000000000
-    Size.PlatformDefault = False
-    inherited LastActionPanel: TLayout
+    object ExplainButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 64.000000000000000000
+      Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      Visible = False
+      TabOrder = 0
+      Text = 'Explain'
+      OnClick = ExplainButtonClick
     end
-    object SettingsScroll: TVertScrollBox
-      Align = Client
-      Position.X = 0.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 300.000000000000000000
-      Size.Height = 636.000000000000000000
+    object TidyButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 54.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      object ReadTitle: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 14.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 14.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 22.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 13.000000000000000000
-        TextSettings.Font.StyleExt = {00060000000000000004000000}
-        TextSettings.VertAlign = Center
-        TextSettings.WordWrap = False
-        TextSettings.Trimming = Character
-        Text = 'Explain and tidy'
-      end
-      object ReadNote: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 4.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 40.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 50.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.VertAlign = Leading
-        TextSettings.WordWrap = True
-        Text = 'Reads the steps, branches, loops and dead ends, or lays the diagram out. No AI model is needed.'
-      end
-      object ReadButtons: TLayout
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 98.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        object ExplainButton: TButton
-          Align = Left
-          Margins.Right = 8.000000000000000000
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 132.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 0
-          Text = 'Explain'
-          OnClick = ExplainButtonClick
-        end
-        object TidyButton: TButton
-          Align = Client
-          Position.X = 140.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 132.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          Text = 'Tidy up'
-          OnClick = TidyButtonClick
-        end
-      end
-      object ChangeTitle: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 24.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 154.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 22.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 13.000000000000000000
-        TextSettings.Font.StyleExt = {00060000000000000004000000}
-        TextSettings.VertAlign = Center
-        TextSettings.WordWrap = False
-        TextSettings.Trimming = Character
-        Text = 'Prepared changes'
-      end
-      object ChangeNote: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 4.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 180.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 34.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.VertAlign = Leading
-        TextSettings.WordWrap = True
-        Text = 'The steps an AI model answers with, ready made: see the proposal without a model.'
-      end
-      object ConnectButton: TButton
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 222.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 5
-        Text = 'Connect the dead end'
-        OnClick = ConnectButtonClick
-      end
-      object TestButton: TButton
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 262.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 6
-        Text = 'Add a test after the fix'
-        OnClick = TestButtonClick
-      end
-      object QuestionButton: TButton
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 302.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 7
-        Text = 'Rename and colour the question'
-        OnClick = QuestionButtonClick
-      end
-      object AskTitle: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 24.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 358.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 22.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 13.000000000000000000
-        TextSettings.Font.StyleExt = {00060000000000000004000000}
-        TextSettings.VertAlign = Center
-        TextSettings.WordWrap = False
-        TextSettings.Trimming = Character
-        Text = 'In your own words'
-      end
-      object AskNote: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 4.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 384.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 34.000000000000000000
-        Size.PlatformDefault = False
-        TextSettings.Font.Size = 12.000000000000000000
-        TextSettings.VertAlign = Leading
-        TextSettings.WordWrap = True
-        Text = 'For the application with an AI service: see the README for the two steps.'
-      end
-      object AskEdit: TEdit
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 426.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        Touch.InteractiveGestures = [LongTap, DoubleTap]
-        Text = 'Send a survey after closing the ticket'
-        TabOrder = 10
-      end
-      object AskButton: TButton
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 466.000000000000000000
-        Size.Width = 272.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 11
-        Text = 'Ask'
-        OnClick = AskButtonClick
-      end
+      TabOrder = 1
+      Text = 'Tidy up'
+      OnClick = TidyButtonClick
+    end
+    object ChangeCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 98.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Prepared changes'
+    end
+    object ConnectButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 124.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Connect the dead end'
+      OnClick = ConnectButtonClick
+    end
+    object CheckButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 164.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Add a check'
+      OnClick = CheckButtonClick
+    end
+    object UndoButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 204.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'Undo'
+      Enabled = False
+      OnClick = UndoButtonClick
+    end
+    object KeyNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 248.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'Works without a key: the answers are prepared.'
     end
   end
   inherited DemoContent: TLayout
-    Size.Width = 864.000000000000000000
-    Size.Height = 636.000000000000000000
-    Size.PlatformDefault = False
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'if DiagramAI.ExplainDiagram then'#13#10'  Memo.Text := DiagramAI.Explanation;'
+      end
+    end
     object AnswerCard: TRectangle
-      Align = Left
+      Align = Right
       Fill.Color = claWhite
       Stroke.Color = xFFE0E0E0
-      Margins.Right = 12.000000000000000000
-      Position.X = 0.000000000000000000
+      Margins.Left = 12.000000000000000000
+      Position.X = 540.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 252.000000000000000000
-      Size.Height = 636.000000000000000000
+      Size.Width = 264.000000000000000000
+      Size.Height = 484.000000000000000000
       Size.PlatformDefault = False
       XRadius = 8.000000000000000000
       YRadius = 8.000000000000000000
-      object AnswerTitle: TLabel
+      object AnswerCaption: TLabel
         Align = Top
         StyledSettings = [Family]
         Margins.Left = 14.000000000000000000
-        Margins.Top = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
         Margins.Right = 14.000000000000000000
         Position.X = 14.000000000000000000
-        Position.Y = 14.000000000000000000
-        Size.Width = 224.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 236.000000000000000000
         Size.Height = 22.000000000000000000
         Size.PlatformDefault = False
         TextSettings.Font.Size = 13.000000000000000000
@@ -284,16 +157,16 @@ inherited Form1: TForm1
         TextSettings.VertAlign = Center
         TextSettings.WordWrap = False
         TextSettings.Trimming = Character
-        Text = 'Answer'
+        Text = 'Ask AI'
       end
       object DecideButtons: TLayout
-        Align = Top
+        Align = Bottom
         Margins.Left = 14.000000000000000000
-        Margins.Top = 10.000000000000000000
         Margins.Right = 14.000000000000000000
+        Margins.Bottom = 14.000000000000000000
         Position.X = 14.000000000000000000
-        Position.Y = 46.000000000000000000
-        Size.Width = 224.000000000000000000
+        Position.Y = 438.000000000000000000
+        Size.Width = 236.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         object AcceptButton: TButton
@@ -301,7 +174,7 @@ inherited Form1: TForm1
           Margins.Right = 8.000000000000000000
           Position.X = 0.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 108.000000000000000000
+          Size.Width = 114.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
@@ -311,9 +184,9 @@ inherited Form1: TForm1
         end
         object SkipButton: TButton
           Align = Client
-          Position.X = 116.000000000000000000
+          Position.X = 122.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 108.000000000000000000
+          Size.Width = 114.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
@@ -322,138 +195,43 @@ inherited Form1: TForm1
           OnClick = SkipButtonClick
         end
       end
-      object CompareButton: TButton
-        Align = Top
-        Margins.Left = 14.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 14.000000000000000000
-        Position.X = 14.000000000000000000
-        Position.Y = 86.000000000000000000
-        Size.Width = 224.000000000000000000
-        Size.Height = 32.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 2
-        Text = 'Show before'
-        Enabled = False
-        OnClick = CompareButtonClick
-      end
       object AnswerText: TLabel
         Align = Client
         StyledSettings = [Family]
         Margins.Left = 14.000000000000000000
-        Margins.Top = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
         Margins.Right = 14.000000000000000000
-        Margins.Bottom = 14.000000000000000000
+        Margins.Bottom = 8.000000000000000000
         Position.X = 14.000000000000000000
-        Position.Y = 132.000000000000000000
-        Size.Width = 224.000000000000000000
-        Size.Height = 490.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 236.000000000000000000
+        Size.Height = 392.000000000000000000
         Size.PlatformDefault = False
         TextSettings.Font.Size = 13.000000000000000000
         TextSettings.VertAlign = Leading
         TextSettings.WordWrap = True
-        Text = 'Explain the diagram, or choose a change: it is shown in the diagram first, and nothing is changed until you accept it.'
+        Text = 'Explain the diagram, tidy it up, or let a prepared change be proposed.'
       end
     end
-    object DiagramBox: TLayout
+    object Blox: TTMSFNCBloxControl
       Align = Client
-      Position.X = 264.000000000000000000
+      Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 600.000000000000000000
-      Size.Height = 636.000000000000000000
+      Size.Width = 528.000000000000000000
+      Size.Height = 484.000000000000000000
       Size.PlatformDefault = False
-      object DiagramHeader: TLayout
-        Align = Top
-        Position.X = 0.000000000000000000
-        Position.Y = 0.000000000000000000
-        Size.Width = 600.000000000000000000
-        Size.Height = 40.000000000000000000
-        Size.PlatformDefault = False
-        object EditButton: TButton
-          Align = Right
-          Hint = 'Opens this diagram in the diagram editor, with its own Ask AI pane'
-          Margins.Left = 8.000000000000000000
-          Margins.Top = 4.000000000000000000
-          Margins.Bottom = 4.000000000000000000
-          Position.X = 520.000000000000000000
-          Position.Y = 4.000000000000000000
-          Size.Width = 80.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 0
-          Text = 'Edit'
-          OnClick = EditButtonClick
-        end
-        object ResetButton: TButton
-          Align = Right
-          Margins.Left = 8.000000000000000000
-          Margins.Top = 4.000000000000000000
-          Margins.Bottom = 4.000000000000000000
-          Position.X = 432.000000000000000000
-          Position.Y = 4.000000000000000000
-          Size.Width = 80.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 1
-          Text = 'Reset'
-          OnClick = ResetButtonClick
-        end
-        object UndoButton: TButton
-          Align = Right
-          Hint = 'Takes the last AI change back'
-          Margins.Left = 8.000000000000000000
-          Margins.Top = 4.000000000000000000
-          Margins.Bottom = 4.000000000000000000
-          Position.X = 344.000000000000000000
-          Position.Y = 4.000000000000000000
-          Size.Width = 80.000000000000000000
-          Size.Height = 32.000000000000000000
-          Size.PlatformDefault = False
-          TabOrder = 2
-          Text = 'Undo'
-          Enabled = False
-          OnClick = UndoButtonClick
-        end
-        object DiagramTitle: TLabel
-          Align = Client
-          StyledSettings = [Family]
-          Position.X = 0.000000000000000000
-          Position.Y = 0.000000000000000000
-          Size.Width = 336.000000000000000000
-          Size.Height = 40.000000000000000000
-          Size.PlatformDefault = False
-          TextSettings.Font.Size = 16.000000000000000000
-          TextSettings.Font.StyleExt = {00060000000000000004000000}
-          TextSettings.VertAlign = Center
-          TextSettings.WordWrap = False
-          TextSettings.Trimming = Character
-          Text = 'Support ticket'
-        end
-      end
-      object Blox: TTMSFNCBloxControl
-        Align = Client
-        Position.X = 0.000000000000000000
-        Position.Y = 40.000000000000000000
-        Size.Width = 600.000000000000000000
-        Size.Height = 596.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 1
-        Look = lkModern
-      end
+      TabOrder = 1
+      Look = lkModern
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
     end
-  end
-  object BloxEditor: TTMSFNCBloxEditor
-    BloxControl = Blox
-    Left = 1000
-    Top = 640
   end
   object DiagramAI: TTMSFNCBloxAI
     Enabled = True
     Target = Blox
     ApplyMode = acamPropose
-    Editor = BloxEditor
     OnStatusChanged = DiagramAIStatusChanged
-    Left = 1040
+    Left = 120
     Top = 640
   end
 end

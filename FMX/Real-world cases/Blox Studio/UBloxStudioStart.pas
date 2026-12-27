@@ -1,8 +1,8 @@
 unit UBloxStudioStart;
 
 { The start page of Blox Studio: a new diagram from a template (each with a small picture of it), from records, or a
-  recent one, each in a window of its own. The page is built from the editor parts of TMS FNC Core, so it looks like the diagram windows it opens. The recent
-  diagrams are kept in "TMS Blox Studio\recent.txt" in the application data folder of the user.
+  recent one, each in a window of its own. The page is built from the editor parts of TMS FNC Core, so it looks like the diagram
+  windows it opens. The recent diagrams are kept in "TMS Blox Studio\recent.txt" in the application data folder of the user.
   The theme manager gives the application its theme, light or dark as the system. The editor parts of the page
   take their colours when they are built, so the page is built again when the theme changes; a diagram window
   (the Blox editor window) follows a theme change by itself. }
@@ -64,7 +64,7 @@ const
   TileHeight = 40;
   PictureHeight = 110;
   PictureMargin = 12;
-  ListHeight = 200;
+  ListHeight = 140;
   { the recent diagrams, in a folder of the application data of the user }
   StudioFolder = 'TMS Blox Studio';
   RecentFileName = 'recent.txt';
@@ -145,6 +145,7 @@ begin
   FRecentList.Parent := FBody.Sections[1];
   FRecentList.MultiSelect := False;
   FRecentList.ItemsReadOnly := True;
+  FRecentList.DrawNoteText := True;
   FRecentList.OnDoubleClickItem := DoRecentOpen;
   { the list in the colours of the theme, framed so an empty list shows where the recent diagrams come }
   TTMSFNCEditorTools.SetEditorItemListAppearance(FRecentList);
@@ -163,6 +164,8 @@ begin
   Result.Parent := FBody.Sections[0];
   Result.Look := lkModern;
   Result.SnapGrid.Visible := False;
+  Result.TopRuler.Visible := False;
+  Result.LeftRuler.Visible := False;
   TTMSFNCBloxDiagramTemplates.Build(Result.Blox, ATemplate);
   cover := TLayout.Create(FPage);
   cover.Parent := Result;

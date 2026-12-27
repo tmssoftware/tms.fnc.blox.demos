@@ -8,7 +8,7 @@ inherited Form1: TForm1
     Width = 1200
     inherited DemoTexts: TPanel
       inherited DemoCrumb: TLabel
-        Caption = 'Blox / Applications'
+        Caption = 'Blox / Real-world cases'
       end
       inherited DemoTitle: TLabel
         Caption = 'Floor Planner'
@@ -198,6 +198,9 @@ inherited Form1: TForm1
   inherited DemoContent: TPanel
     Width = 904
     Height = 636
+    inherited CodeCard: TPanel
+      Visible = False
+    end
     object AddBar: TPanel
       Left = 0
       Top = 0

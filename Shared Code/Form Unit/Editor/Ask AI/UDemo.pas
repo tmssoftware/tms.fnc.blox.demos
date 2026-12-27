@@ -8,8 +8,8 @@ unit UDemo;
   BeginPreview shows it in the diagram, AcceptProposal makes it as one undo step and SkipProposal drops it.
 
   For requests in the user's own words, put a TTMSFNCAIService on the form, link it to the Service property of
-  DiagramAI and give the key in its OnGetAPIKey event, for example from your own server. Never store a key in the form
-  or in the source: anyone who has the application can read it. }
+  DiagramAI, give the key in its OnGetAPIKey event, for example from your own server, and call DiagramAI.Execute with
+  the request. Never store a key in the form or in the source: anyone who has the application can read it. }
 
 interface
 
@@ -17,80 +17,48 @@ uses
   {$IFDEF VCL}
   System.SysUtils, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCLooks,
-  VCL.TMSFNCAICompanion, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxEditor, VCL.TMSFNCBloxAI, VCL.TMSFNCBloxCoreElement,
-  VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxShapesFlowChart, VCL.TMSFNCBloxShapesDFD,
+  VCL.TMSFNCAICompanion, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxAI, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock,
+  VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxShapesFlowChart, VCL.TMSFNCBloxShapesDFD,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
-  FMX.Layouts, FMX.Edit, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCAICompanion, FMX.TMSFNCBloxControl,
-  FMX.TMSFNCBloxEditor, FMX.TMSFNCBloxAI, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
-  FMX.TMSFNCBloxShapesFlowChart, FMX.TMSFNCBloxShapesDFD,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects, FMX.Layouts,
+  FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme,
+  FMX.TMSFNCLooks, FMX.TMSFNCAICompanion, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxAI, FMX.TMSFNCBloxCoreElement,
+  FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine, FMX.TMSFNCBloxShapesFlowChart, FMX.TMSFNCBloxShapesDFD,
   {$ENDIF}
   UDemoFrame;
 
 type
-  {$IFDEF FMX}
-  TDemoScroll = TVertScrollBox;
-  {$ELSE}
-  TDemoScroll = TScrollBox;
-  {$ENDIF}
-
   TForm1 = class(TDemoFrameForm)
-    SettingsScroll: TDemoScroll;
-    ReadTitle: TDemoLabel;
-    ReadNote: TDemoLabel;
-    ReadButtons: TDemoBox;
     ExplainButton: TDemoButton;
     TidyButton: TDemoButton;
-    ChangeTitle: TDemoLabel;
-    ChangeNote: TDemoLabel;
+    ChangeCaption: TDemoLabel;
     ConnectButton: TDemoButton;
-    TestButton: TDemoButton;
-    QuestionButton: TDemoButton;
-    AskTitle: TDemoLabel;
-    AskNote: TDemoLabel;
-    AskEdit: TEdit;
-    AskButton: TDemoButton;
+    CheckButton: TDemoButton;
+    UndoButton: TDemoButton;
+    KeyNote: TDemoLabel;
     AnswerCard: TDemoCard;
-    AnswerTitle: TDemoLabel;
+    AnswerCaption: TDemoLabel;
     DecideButtons: TDemoBox;
     AcceptButton: TDemoButton;
     SkipButton: TDemoButton;
-    CompareButton: TDemoButton;
     AnswerText: TDemoLabel;
-    DiagramBox: TDemoBox;
-    DiagramHeader: TDemoBox;
-    EditButton: TDemoButton;
-    ResetButton: TDemoButton;
-    UndoButton: TDemoButton;
-    DiagramTitle: TDemoLabel;
     Blox: TTMSFNCBloxControl;
-    BloxEditor: TTMSFNCBloxEditor;
     DiagramAI: TTMSFNCBloxAI;
     procedure FormCreate(Sender: TObject);
     procedure FormResize(Sender: TObject);
     procedure ExplainButtonClick(Sender: TObject);
     procedure TidyButtonClick(Sender: TObject);
     procedure ConnectButtonClick(Sender: TObject);
-    procedure TestButtonClick(Sender: TObject);
-    procedure QuestionButtonClick(Sender: TObject);
-    procedure AskButtonClick(Sender: TObject);
+    procedure CheckButtonClick(Sender: TObject);
     procedure AcceptButtonClick(Sender: TObject);
     procedure SkipButtonClick(Sender: TObject);
-    procedure CompareButtonClick(Sender: TObject);
     procedure UndoButtonClick(Sender: TObject);
-    procedure ResetButtonClick(Sender: TObject);
-    procedure EditButtonClick(Sender: TObject);
     procedure DiagramAIStatusChanged(Sender: TObject);
   private
-    { the diagram shows the proposed change }
-    FPreviewing: Boolean;
-    procedure BuildTicketFlow;
+    procedure BuildOrderFlow;
     procedure Propose(const AJSON: string);
-    procedure ShowPreview(AShow: Boolean);
-    procedure ShowAnswer;
   protected
     procedure ThemeChanged(Sender: TObject); override;
   end;
@@ -109,48 +77,41 @@ implementation
 
 const
   { the Id of an element is its key in the steps of a change }
-  KeyClear = 'clear';
-  KeyFix = 'fix';
-  KeyAnswer = 'answer';
+  KeyParts = 'parts';
+  KeyShip = 'ship';
 
   { the prepared changes }
-  ConnectChange = '{"answer":"The fix now leads to the answer.","steps":[' +
-    '{"op":"connect","from":"' + KeyFix + '","to":"' + KeyAnswer + '"}]}';
-  TestChange = '{"answer":"The fix is tested before the customer gets an answer.","steps":[' +
-    '{"op":"add","id":"n1","shape":"Flowchart/Action","text":"Test the fix"},' +
-    '{"op":"connect","from":"' + KeyFix + '","to":"n1"},' +
-    '{"op":"connect","from":"n1","to":"' + KeyAnswer + '"}]}';
-  QuestionChange = '{"answer":"The question says what it checks and stands out.","steps":[' +
-    '{"op":"text","target":"' + KeyClear + '","text":"Complete?"},' +
-    '{"op":"set","target":"' + KeyClear + '","path":"Fill.Color","value":"#F2A900"}]}';
+  ConnectChange = '{"answer":"The parts now lead to the shipment.","steps":[' +
+    '{"op":"connect","from":"' + KeyParts + '","to":"' + KeyShip + '"}]}';
+  CheckChange = '{"answer":"The parts are checked before the order is shipped.","steps":[' +
+    '{"op":"add","id":"n1","shape":"Flowchart/Action","text":"Check the parts"},' +
+    '{"op":"connect","from":"' + KeyParts + '","to":"n1"},' +
+    '{"op":"connect","from":"n1","to":"' + KeyShip + '"}]}';
 
   { the link points of a flowchart block }
   lpTop = 0;
   lpBottom = 1;
   lpLeft = 2;
   lpRight = 3;
-  { a document links at its top, left, right and bottom }
-  lpDocumentBottom = 3;
   FitMargin = 24;
 
 resourcestring
-  sBefore = 'Show before';
-  sAfter = 'Show after';
   sYes = 'Yes';
   sNo = 'No';
-
-procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
-begin
-  {$IFDEF FMX}
-  ALabel.Text := AText;
-  {$ELSE}
-  ALabel.Caption := AText;
-  {$ENDIF}
-end;
+  sExplained = 'Explained';
+  sTidied = 'Laid out';
+  sProposed = 'Change proposed';
+  sAccepted = 'Change accepted';
+  sSkipped = 'Change skipped';
+  sUndone = 'Undone';
+  sExplainCode = 'if DiagramAI.ExplainDiagram then' + sLineBreak + '  Memo.Text := DiagramAI.Explanation;';
+  sTidyCode = 'DiagramAI.TidyDiagram;';
+  sChangeCode = 'if Change.Parse(JSON, Error) and DiagramAI.ProposeChange(Change) then' + sLineBreak +
+    '  DiagramAI.BeginPreview;' + sLineBreak + 'DiagramAI.AcceptProposal;';
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  BuildTicketFlow;
+  BuildOrderFlow;
 end;
 
 procedure TForm1.FormResize(Sender: TObject);
@@ -161,22 +122,19 @@ end;
 procedure TForm1.ThemeChanged(Sender: TObject);
 begin
   inherited;
-  ColorTexts([ReadTitle, ChangeTitle, AskTitle, DiagramTitle, AnswerTitle, AnswerText]);
-  ColorTexts([ReadNote, ChangeNote, AskNote], True);
+  ColorTexts([ChangeCaption, AnswerCaption, AnswerText]);
+  ColorTexts([KeyNote], True);
   ColorCards([AnswerCard]);
-  {$IFNDEF FMX}
-  SettingsScroll.Color := SettingsPanel.Color;
-  {$ENDIF}
 end;
 
-{ a flow with a loop, a dead end (the fix leads nowhere) and an answer that nothing leads to }
-procedure TForm1.BuildTicketFlow;
+{ an order flow with a dead end: the ordered parts lead nowhere }
+procedure TForm1.BuildOrderFlow;
 
   function AddStep(AClass: TTMSFNCBloxElementClass; const AKey, AText: string; ALeft, ATop: Double): TTMSFNCBloxBlock;
   begin
     Result := AClass.Create as TTMSFNCBloxBlock;
     Result.Id := AKey;
-    Result.SetBounds(ALeft, ATop, 150, 50);
+    Result.SetBounds(ALeft, ATop, 130, 54);
     Result.Text := AText;
     Blox.Blox.Add(Result);
   end;
@@ -193,26 +151,21 @@ procedure TForm1.BuildTicketFlow;
   end;
 
 var
-  arrives, read, clear, details, developer, fix, answer, done: TTMSFNCBloxBlock;
+  order, check, stock, parts, ship, done: TTMSFNCBloxBlock;
 begin
   Blox.BeginUpdate;
   try
-    Blox.Blox.Clear;
-    arrives := AddStep(TTMSFNCBloxFlowTerminalBlock, 'arrives', 'Ticket arrives', 0, 0);
-    read := AddStep(TTMSFNCBloxFlowActionBlock, 'read', 'Read the ticket', 0, 90);
-    clear := AddStep(TTMSFNCBloxFlowDecisionBlock, KeyClear, 'Clear?', 0, 180);
-    details := AddStep(TTMSFNCBloxFlowActionBlock, 'details', 'Ask for details', 230, 180);
-    developer := AddStep(TTMSFNCBloxFlowActionBlock, 'developer', 'Find the cause', 0, 280);
-    fix := AddStep(TTMSFNCBloxFlowActionBlock, KeyFix, 'Fix the problem', 0, 370);
-    answer := AddStep(TTMSFNCBloxFlowDocumentBlock, KeyAnswer, 'Send the answer', 230, 280);
-    done := AddStep(TTMSFNCBloxFlowTerminalBlock, 'done', 'Ticket closed', 230, 370);
-    AddFlow(arrives, read, lpBottom, lpTop);
-    AddFlow(read, clear, lpBottom, lpTop);
-    AddFlow(clear, details, lpRight, lpLeft, sNo);
-    AddFlow(details, read, lpTop, lpRight);
-    AddFlow(clear, developer, lpBottom, lpTop, sYes);
-    AddFlow(developer, fix, lpBottom, lpTop);
-    AddFlow(answer, done, lpDocumentBottom, lpTop);
+    order := AddStep(TTMSFNCBloxFlowTerminalBlock, 'order', 'Order in', 0, 0);
+    check := AddStep(TTMSFNCBloxFlowActionBlock, 'check', 'Check stock', 0, 110);
+    stock := AddStep(TTMSFNCBloxFlowDecisionBlock, 'stock', 'In stock?', 0, 220);
+    parts := AddStep(TTMSFNCBloxFlowActionBlock, KeyParts, 'Order parts', 220, 220);
+    ship := AddStep(TTMSFNCBloxFlowActionBlock, KeyShip, 'Ship order', 0, 330);
+    done := AddStep(TTMSFNCBloxFlowTerminalBlock, 'done', 'Done', 0, 440);
+    AddFlow(order, check, lpBottom, lpTop);
+    AddFlow(check, stock, lpBottom, lpTop);
+    AddFlow(stock, ship, lpBottom, lpTop, sYes);
+    AddFlow(stock, parts, lpRight, lpLeft, sNo);
+    AddFlow(ship, done, lpBottom, lpTop);
   finally
     Blox.EndUpdate;
   end;
@@ -224,13 +177,17 @@ end;
 
 procedure TForm1.ExplainButtonClick(Sender: TObject);
 begin
+  ShowCode(sExplainCode);
   DiagramAI.ExplainDiagram;
+  ShowLastAction(sExplained);
 end;
 
 procedure TForm1.TidyButtonClick(Sender: TObject);
 begin
+  ShowCode(sTidyCode);
   DiagramAI.TidyDiagram;
   Blox.Presenter.ZoomMoveToFit(FitMargin);
+  ShowLastAction(sTidied);
 end;
 
 { ---- a change as a proposal ---- }
@@ -240,14 +197,9 @@ begin
   Propose(ConnectChange);
 end;
 
-procedure TForm1.TestButtonClick(Sender: TObject);
+procedure TForm1.CheckButtonClick(Sender: TObject);
 begin
-  Propose(TestChange);
-end;
-
-procedure TForm1.QuestionButtonClick(Sender: TObject);
-begin
-  Propose(QuestionChange);
+  Propose(CheckChange);
 end;
 
 procedure TForm1.Propose(const AJSON: string);
@@ -255,46 +207,48 @@ var
   change: TTMSFNCBloxDiagramChange;
   err: string;
 begin
+  ShowCode(sChangeCode);
   change := TTMSFNCBloxDiagramChange.Create;
   if not change.Parse(AJSON, err) then
   begin
     change.Free;
-    SetLabelText(AnswerText, err);
     Exit;
   end;
   { DiagramAI checks the steps against the diagram and frees the change }
-  DiagramAI.ProposeChange(change);
+  if DiagramAI.ProposeChange(change) then
+  begin
+    DiagramAI.BeginPreview;
+    Blox.Presenter.ZoomMoveToFit(FitMargin);
+    ShowLastAction(sProposed);
+  end;
 end;
 
-{ the same proposal for a request in words; without a service the status says that there is none }
-procedure TForm1.AskButtonClick(Sender: TObject);
+procedure TForm1.AcceptButtonClick(Sender: TObject);
 begin
-  DiagramAI.Execute(AskEdit.Text);
-end;
-
-{ every answer, proposal and failure comes here; a new proposal is shown in the diagram at once }
-procedure TForm1.DiagramAIStatusChanged(Sender: TObject);
-begin
-  FPreviewing := False;
-  if DiagramAI.ChangeProposed then
-    ShowPreview(True);
-  ShowAnswer;
-end;
-
-procedure TForm1.ShowPreview(AShow: Boolean);
-begin
-  FPreviewing := AShow;
-  if AShow then
-    DiagramAI.BeginPreview
-  else
-    DiagramAI.EndPreview;
+  DiagramAI.AcceptProposal;
   Blox.Presenter.ZoomMoveToFit(FitMargin);
+  ShowLastAction(sAccepted);
 end;
 
-procedure TForm1.ShowAnswer;
+procedure TForm1.SkipButtonClick(Sender: TObject);
+begin
+  DiagramAI.SkipProposal;
+  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  ShowLastAction(sSkipped);
+end;
+
+procedure TForm1.UndoButtonClick(Sender: TObject);
+begin
+  DiagramAI.Undo;
+  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  ShowLastAction(sUndone);
+end;
+
+{ every answer, proposal and failure comes here }
+procedure TForm1.DiagramAIStatusChanged(Sender: TObject);
 var
   proposed: Boolean;
-  text, compare: string;
+  text: string;
 begin
   proposed := DiagramAI.ChangeProposed;
   text := DiagramAI.StatusText;
@@ -302,61 +256,10 @@ begin
     text := text + sLineBreak + sLineBreak + DiagramAI.Change.PlanText
   else if DiagramAI.StatusDetail <> '' then
     text := text + sLineBreak + sLineBreak + DiagramAI.StatusDetail;
-  SetLabelText(AnswerText, text);
+  AnswerText.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := text;
   AcceptButton.Enabled := proposed;
   SkipButton.Enabled := proposed;
-  CompareButton.Enabled := proposed;
-  { the diagram holds a preview: the user decides on it first }
-  EditButton.Enabled := not proposed;
-  ResetButton.Enabled := not proposed;
   UndoButton.Enabled := not proposed and DiagramAI.CanUndoChange;
-  compare := sBefore;
-  if proposed and not FPreviewing then
-    compare := sAfter;
-  {$IFDEF FMX}
-  CompareButton.Text := compare;
-  {$ELSE}
-  CompareButton.Caption := compare;
-  {$ENDIF}
-end;
-
-procedure TForm1.AcceptButtonClick(Sender: TObject);
-begin
-  DiagramAI.AcceptProposal;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-end;
-
-procedure TForm1.SkipButtonClick(Sender: TObject);
-begin
-  DiagramAI.SkipProposal;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-end;
-
-procedure TForm1.CompareButtonClick(Sender: TObject);
-begin
-  ShowPreview(not FPreviewing);
-  ShowAnswer;
-end;
-
-{ ---- the diagram ---- }
-
-procedure TForm1.UndoButtonClick(Sender: TObject);
-begin
-  DiagramAI.Undo;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-end;
-
-procedure TForm1.ResetButtonClick(Sender: TObject);
-begin
-  BuildTicketFlow;
-  ShowAnswer;
-end;
-
-{ the editor window has its own Ask AI pane: the Editor property of DiagramAI }
-procedure TForm1.EditButtonClick(Sender: TObject);
-begin
-  BloxEditor.Execute;
-  ShowAnswer;
 end;
 
 end.

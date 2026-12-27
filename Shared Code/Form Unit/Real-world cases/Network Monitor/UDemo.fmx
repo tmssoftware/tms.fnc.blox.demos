@@ -9,7 +9,7 @@ inherited Form1: TForm1
     Size.PlatformDefault = False
     inherited DemoTexts: TLayout
       inherited DemoCrumb: TLabel
-        Text = 'Blox / Applications'
+        Text = 'Blox / Real-world cases'
       end
       inherited DemoTitle: TLabel
         Text = 'Network Monitor'
@@ -191,6 +191,9 @@ inherited Form1: TForm1
     Size.Width = 904.000000000000000000
     Size.Height = 636.000000000000000000
     Size.PlatformDefault = False
+    inherited CodeCard: TRectangle
+      Visible = False
+    end
     object AlarmCard: TRectangle
       Align = Right
       Fill.Color = claWhite
