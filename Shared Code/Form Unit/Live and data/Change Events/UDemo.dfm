@@ -140,16 +140,16 @@ inherited Form1: TForm1
       object KeepCheck: TCheckBox
         Left = 0
         Top = 0
-        Width = 22
+        Width = 26
         Height = 24
         Align = alLeft
         TabOrder = 0
         OnClick = KeepStart
       end
       object KeepLabel: TLabel
-        Left = 22
+        Left = 26
         Top = 0
-        Width = 210
+        Width = 206
         Height = 24
         Align = alClient
         AutoSize = False
