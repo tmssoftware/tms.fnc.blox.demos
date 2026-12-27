@@ -53,13 +53,13 @@ inherited Form1: TForm1
       Left = 14
       Top = 42
       Width = 272
-      Height = 32
+      Height = 23
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 6
       Margins.Right = 14
-      Margins.Bottom = 0
+      Margins.Bottom = 9
       TabOrder = 1
       OnChange = ClassEditChange
     end
@@ -133,8 +133,13 @@ inherited Form1: TForm1
         Left = 120
         Top = 0
         Width = 152
-        Height = 32
+        Height = 23
         Align = alClient
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 9
         TabOrder = 1
       end
     end
@@ -172,8 +177,13 @@ inherited Form1: TForm1
         Left = 120
         Top = 0
         Width = 152
-        Height = 32
+        Height = 23
         Align = alClient
+        AlignWithMargins = True
+        Margins.Left = 0
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 9
         Hint = 'The type of an attribute, the result type of an operation'
         ParentShowHint = False
         ShowHint = True

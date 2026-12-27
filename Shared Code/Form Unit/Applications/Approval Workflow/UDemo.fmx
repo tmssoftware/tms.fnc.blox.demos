@@ -3,6 +3,7 @@ inherited Form1: TForm1
   ClientHeight = 720
   ClientWidth = 1200
   OnCreate = FormCreate
+  OnResize = FormResize
   DesignerMasterStyle = 0
   inherited DemoHeader: TLayout
     Size.Width = 1200.000000000000000000
@@ -46,7 +47,7 @@ inherited Form1: TForm1
       TextSettings.VertAlign = Center
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
-      Text = 'The request (answers the grey decisions)'
+      Text = 'The request (data)'
     end
     object AmountCombo: TComboBox
       Align = Top
@@ -96,7 +97,7 @@ inherited Form1: TForm1
       TextSettings.VertAlign = Center
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
-      Text = 'A person decides (coloured steps)'
+      Text = 'A person decides'
     end
     object WaitText: TLabel
       Align = Top
@@ -112,7 +113,7 @@ inherited Form1: TForm1
       TextSettings.Font.Size = 12.000000000000000000
       TextSettings.VertAlign = Leading
       TextSettings.WordWrap = True
-      Text = 'Run the flow: it stops at a coloured step and waits for one of these buttons.'
+      Text = 'Run the flow: at the blue and the green step it waits for one of these buttons.'
     end
     object ApproveButton: TButton
       Align = Top

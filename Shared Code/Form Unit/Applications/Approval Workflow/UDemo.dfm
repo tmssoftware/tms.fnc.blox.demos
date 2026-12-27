@@ -3,6 +3,7 @@ inherited Form1: TForm1
   ClientHeight = 720
   ClientWidth = 1200
   OnCreate = FormCreate
+  OnResize = FormResize
   TextHeight = 15
   inherited DemoHeader: TPanel
     Width = 1200
@@ -41,7 +42,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'The request (answers the grey decisions)'
+      Caption = 'The request (data)'
       Font.Height = -13
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
@@ -97,7 +98,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'A person decides (coloured steps)'
+      Caption = 'A person decides'
       Font.Height = -13
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
@@ -117,7 +118,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'Run the flow: it stops at a coloured step and waits for one of these buttons.'
+      Caption = 'Run the flow: at the blue and the green step it waits for one of these buttons.'
       Font.Height = -12
       Font.Name = 'Segoe UI'
       ParentFont = False

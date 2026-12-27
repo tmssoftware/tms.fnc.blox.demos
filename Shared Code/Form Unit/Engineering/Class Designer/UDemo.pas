@@ -156,9 +156,19 @@ begin
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
+{$IFDEF VCL}
+var
+  t: TTMSFNCResolvedTheme;
+{$ENDIF}
 begin
   inherited;
   ColorTexts([ClassCaption, MemberCaption, LineCaption]);
+  { FMX themes its own list box; a VCL list box gets the colours of the theme }
+  {$IFDEF VCL}
+  t := ThemeOf(MemberList);
+  MemberList.Color := t[ttSurface];
+  MemberList.Font.Color := t[ttText];
+  {$ENDIF}
 end;
 
 { the classes, then their lines, laid out in layers: a line goes down from its source to its target }

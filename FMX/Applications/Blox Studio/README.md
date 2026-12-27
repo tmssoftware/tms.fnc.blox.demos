@@ -10,6 +10,6 @@ A small diagram application built on the Blox editor window: a start page with t
 
 ## Same family: Applications
 
-- (the only demo of this family)
+- [Approval Workflow](../Approval%20Workflow/README.md)
 
 Frameworks: FMX

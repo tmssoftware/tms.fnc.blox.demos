@@ -27,4 +27,17 @@ Shapes of your own in the shape library: drawn outlines and SVG pictures.
 
 Complete applications built on Blox.
 
+- [Approval Workflow](FMX/Applications/Approval%20Workflow/README.md) - FMX, VCL, WEB
 - [Blox Studio](FMX/Applications/Blox%20Studio/README.md) - FMX
+
+## Data
+
+Diagrams that follow the records of a dataset.
+
+- [Org Explorer](FMX/Data/Org%20Explorer/README.md) - FMX, VCL, WEB
+
+## Engineering
+
+Technical diagrams with shapes and lines of their field.
+
+- [Class Designer](FMX/Engineering/Class%20Designer/README.md) - FMX, VCL

@@ -17,7 +17,7 @@ uses
   System.SysUtils, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls, VCL.TMSFNCTypes,
   VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme,
   VCL.TMSFNCBloxControl, VCL.TMSFNCBloxEditor, VCL.TMSFNCBloxFlowRunner, VCL.TMSFNCBloxCoreElement,
-  VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine,
+  VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxCoreTextCell,
   {$ENDIF}
 
   {$IFDEF FMX}
@@ -25,6 +25,7 @@ uses
   FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes,
   FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxEditor,
   FMX.TMSFNCBloxFlowRunner, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
+  FMX.TMSFNCBloxCoreTextCell,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -32,7 +33,7 @@ uses
   WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCLooks,
   WEBLib.TMSFNCTheme,
   WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxEditor, WEBLib.TMSFNCBloxFlowRunner, WEBLib.TMSFNCBloxCoreElement,
-  WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine,
+  WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine, WEBLib.TMSFNCBloxCoreTextCell,
   {$ENDIF}
   UDemoFrame;
 
@@ -58,6 +59,7 @@ type
     BloxEditor: TTMSFNCBloxEditor;
     FlowRunner: TTMSFNCBloxFlowRunner;
     procedure FormCreate(Sender: TObject);
+    procedure FormResize(Sender: TObject);
     procedure RunButtonClick(Sender: TObject);
     procedure StepButtonClick(Sender: TObject);
     procedure ResetButtonClick(Sender: TObject);
@@ -123,7 +125,7 @@ const
   { the lanes, one below the other }
   LaneNames: array[0..3] of string = ('Requester', 'Manager', 'Finance', 'Purchasing');
   LaneColors: array[0..3] of string = ('#5B6B7F', '#0F6CBD', '#107C41', '#8A4FB3');
-  LaneHeight = 116;
+  LaneHeight = 142;
   LaneWidth = 940;
   LaneTitleWidth = 100;
   LaneManager = 1;
@@ -142,7 +144,8 @@ resourcestring
   sPause = 'Pause';
   sStep = 'Step: %s';
   sWaiting = 'Waiting at "%s": choose an answer.';
-  sNotWaiting = 'Run the flow: it stops at a coloured step and waits for one of these buttons.';
+  sNotWaiting = 'Run the flow: at the blue and the green step it waits for one of these buttons.';
+  sReset = 'Back to the start.';
   sFinished = 'Finished: %s';
   sRunError = 'The flow stopped: no line to follow.';
 
@@ -184,6 +187,13 @@ procedure TForm1.DoShow;
 begin
   inherited;
   Blox.Presenter.ZoomMoveToFit(FitMargin);
+end;
+
+{ the whole diagram stays in view }
+procedure TForm1.FormResize(Sender: TObject);
+begin
+  if Visible then
+    Blox.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
@@ -247,6 +257,7 @@ procedure TForm1.BuildFlow;
       b := AddBlock(TTMSFNCBloxTextBlock, '', 0, I * LaneHeight, LaneWidth, LaneHeight);
       b.LayerName := LanesLayer;
       b := AddBlock(TTMSFNCBloxTextBlock, LaneNames[I], 0, I * LaneHeight, LaneTitleWidth, LaneHeight);
+      b.TextCells[0].VertAlign := TTMSFNCBloxVertAlign.vaCenter;
       b.FillColor := TTMSFNCGraphics.HTMLToColor(LaneColors[I]);
       b.TextColor := gcWhite;
       b.LayerName := LanesLayer;
@@ -281,6 +292,8 @@ begin
     AddFlow(finance, order, lpBottom, lpTop, sApproved);
     AddFlow(finance, rejected, lpTop, lpBottom, sRejected);
     AddFlow(finance, change, lpRight, lpRight, sReturned);
+    { the side of a document is above its middle: the last step is in line with it }
+    done.Top := order.LinkPoints[lpDocumentRight].BloxPoint.Y - done.Height / 2;
     AddFlow(order, done, lpDocumentRight, lpLeft);
   finally
     Blox.EndUpdate;
@@ -387,6 +400,7 @@ end;
 procedure TForm1.ResetButtonClick(Sender: TObject);
 begin
   FlowRunner.Reset;
+  ShowLastAction(sReset);
   ShowRunState;
 end;
 

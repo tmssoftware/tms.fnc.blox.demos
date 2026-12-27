@@ -12,15 +12,16 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls, Data.DB,
-  Datasnap.DBClient, MidasLib, VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
+  System.SysUtils, System.Classes, System.UITypes, System.Variants, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls,
+  Vcl.ExtCtrls, Data.DB, Datasnap.DBClient, MidasLib, VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxEditor,
   VCL.TMSFNCBloxDatabaseAdapter, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine,
   VCL.TMSFNCBloxCoreLinkPoint, VCL.TMSFNCBloxLayout,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Edit,
+  System.SysUtils, System.Classes, System.UITypes, System.Variants, FMX.Types, FMX.Controls, FMX.Forms,
+  FMX.StdCtrls, FMX.Edit,
   FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, Data.DB, Datasnap.DBClient,
   {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} // iOS and Android link midas statically; macOS deploys libmidas.dylib
   FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme,
@@ -29,9 +30,10 @@ uses
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls, DB, WEBLib.CDS,
+  SysUtils, Classes, Variants, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls, DB, WEBLib.CDS,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent,
-  WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxEditor, WEBLib.TMSFNCBloxDatabaseAdapter,
+  WEBLib.TMSFNCLooks, WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxEditor,
+  WEBLib.TMSFNCBloxDatabaseAdapter,
   WEBLib.TMSFNCBloxCoreElement, WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine,
   WEBLib.TMSFNCBloxCoreLinkPoint, WEBLib.TMSFNCBloxUIUserPresenter, WEBLib.TMSFNCBloxLayout,
   {$ENDIF}
@@ -64,6 +66,7 @@ type
     People: TClientDataSet;
     PeopleSource: TDataSource;
     procedure FormCreate(Sender: TObject);
+    procedure FormResize(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure PeopleAdapterFieldsToElement(Sender: TObject; ADataSet: TDataSet; AElement: TTMSFNCBloxElement);
     procedure PeopleAdapterAfterUpdateDiagram(Sender: TObject);
@@ -82,6 +85,7 @@ type
     procedure AddPerson(AId, AManager: Integer; const AName, ATitle, ADepartment: string);
     procedure SetManager(AManager: Integer);
     procedure ShowPerson;
+    function ManagerOf(APerson: Integer): Integer;
     function ReportsTo(APerson, AManager: Integer): Boolean;
   protected
     procedure DoShow; override;
@@ -147,6 +151,13 @@ begin
   Blox.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
+{ the whole diagram stays in view }
+procedure TForm1.FormResize(Sender: TObject);
+begin
+  if Visible then
+    Blox.Presenter.ZoomMoveToFit(FitMargin);
+end;
+
 procedure TForm1.ThemeChanged(Sender: TObject);
 begin
   inherited;
@@ -208,7 +219,7 @@ begin
 end;
 
 { the adapter set the text (the name) and the fill; the block also shows the title in a second text cell and keeps the
-  id of its record. A block is placed by the layout, so the user cannot move, resize or delete it }
+  id of its record. The text and the size come from the record, so the user cannot change them in the chart }
 procedure TForm1.PeopleAdapterFieldsToElement(Sender: TObject; ADataSet: TDataSet; AElement: TTMSFNCBloxElement);
 begin
   if AElement.TextCells.Count = 1 then
@@ -216,10 +227,12 @@ begin
     AElement.TextCells[0].SetBounds(4, 10, 92, 42);
     AElement.TextCells[0].Font.Bold := True;
     AElement.TextCells[0].FontColor := gcWhite;
+    AElement.TextCells[0].WordWrap := False;
     AElement.TextCells.AddTextCell;
     AElement.TextCells[1].SetBounds(4, 52, 92, 38);
     AElement.TextCells[1].FontColor := gcWhite;
-    AElement.Restrictions := [crNoMove, crNoResize, crNoRotation, crNoEdit, crNoDelete, crNoClipboard];
+    AElement.TextCells[1].WordWrap := False;
+    AElement.Restrictions := [crNoResize, crNoRotation, crNoEdit, crNoDelete, crNoClipboard];
   end;
   AElement.TextCells[1].Text := ADataSet.FieldByName('Title').AsString;
   AElement.StringData := ADataSet.FieldByName('Id').AsString;
@@ -237,7 +250,7 @@ begin
   for I := 0 to Blox.Blox.BlockCount - 1 do
   begin
     FManagerIds.Add(Blox.Blox.Blocks[I].StringData);
-    ManagerCombo.Items.Add(Blox.Blox.Blocks[I].Text);
+    ManagerCombo.Items.Add(Blox.Blox.Blocks[I].TextCells[0].Text);
   end;
   ShowPerson;
 end;
@@ -277,9 +290,9 @@ procedure TForm1.BloxAfterResize(Sender: TObject);
 
   function RecordId(ALinkPoint: TTMSFNCBloxLinkPoint): Integer;
   begin
-    Result := 0;
+    Result := NoManager;
     if Assigned(ALinkPoint.AnchorLink) then
-      Result := StrToIntDef((ALinkPoint.AnchorLink.Element as TTMSFNCBloxElement).StringData, 0);
+      Result := StrToIntDef((ALinkPoint.AnchorLink.Element as TTMSFNCBloxElement).StringData, NoManager);
   end;
 
 var
@@ -293,13 +306,14 @@ begin
     l := Blox.Blox.Elements[I] as TTMSFNCBloxLine;
     manager := RecordId(l.SourceLinkPoint);
     person := RecordId(l.TargetLinkPoint);
-    if (manager > 0) and People.Locate('Id', person, [])
-      and (People.FieldByName('ManagerId').AsInteger <> manager) then
+    { Lookup leaves the cursor where it is: a move would update the diagram first and undo the drag }
+    if (manager <> NoManager) and (ManagerOf(person) <> manager) then
     begin
       if ReportsTo(person, manager) then
         ShowLastAction(sNotBelow)
       else
       begin
+        People.Locate('Id', person, []);
         People.Edit;
         SetManager(manager);
         People.Post;
@@ -311,23 +325,19 @@ begin
   PeopleAdapter.UpdateDiagram;
 end;
 
+function TForm1.ManagerOf(APerson: Integer): Integer;
+begin
+  Result := StrToIntDef(VarToStr(People.Lookup('Id', APerson, 'ManagerId')), NoManager);
+end;
+
 { True when AManager is APerson or somebody below: APerson is found on the way from AManager to the top }
 function TForm1.ReportsTo(APerson, AManager: Integer): Boolean;
-var
-  current: Integer;
 begin
   Result := False;
-  current := People.FieldByName('Id').AsInteger;
-  People.DisableControls;
-  try
-    while not Result and People.Locate('Id', AManager, []) do
-    begin
-      Result := AManager = APerson;
-      AManager := People.FieldByName('ManagerId').AsInteger;
-    end;
-    People.Locate('Id', current, []);
-  finally
-    People.EnableControls;
+  while not Result and (AManager <> NoManager) do
+  begin
+    Result := AManager = APerson;
+    AManager := ManagerOf(AManager);
   end;
 end;
 

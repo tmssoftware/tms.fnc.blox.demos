@@ -4,6 +4,7 @@ inherited Form1: TForm1
   ClientWidth = 1200
   OnCreate = FormCreate
   OnDestroy = FormDestroy
+  OnResize = FormResize
   TextHeight = 15
   inherited DemoHeader: TPanel
     Width = 1200
@@ -61,13 +62,13 @@ inherited Form1: TForm1
         Left = 0
         Top = 28
         Width = 150
-        Height = 32
+        Height = 23
         Align = alTop
         AlignWithMargins = True
         Margins.Left = 0
         Margins.Top = 6
         Margins.Right = 0
-        Margins.Bottom = 0
+        Margins.Bottom = 9
         TabOrder = 1
       end
     end
@@ -102,13 +103,13 @@ inherited Form1: TForm1
         Left = 0
         Top = 28
         Width = 150
-        Height = 32
+        Height = 23
         Align = alTop
         AlignWithMargins = True
         Margins.Left = 0
         Margins.Top = 6
         Margins.Right = 0
-        Margins.Bottom = 0
+        Margins.Bottom = 9
         TabOrder = 1
       end
     end
