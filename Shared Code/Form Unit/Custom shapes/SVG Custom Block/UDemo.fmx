@@ -1,12 +1,9 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - SVG Custom Block'
-  ClientHeight = 720
-  ClientWidth = 1200
   OnCreate = FormCreate
+  OnResize = FormResize
   DesignerMasterStyle = 0
   inherited DemoHeader: TLayout
-    Size.Width = 1200.000000000000000000
-    Size.PlatformDefault = False
     inherited DemoTexts: TLayout
       inherited DemoCrumb: TLabel
         Text = 'Blox / Custom shapes'
@@ -15,15 +12,15 @@ inherited Form1: TForm1
         Text = 'SVG Custom Block'
       end
       inherited DemoDescription: TLabel
-        Text = 'A solar field of blocks that show an SVG picture: panels cabled to a converter that adds up their power'
+        Text = 'An SVG picture as a shape, with its own proportions and link points.'
       end
     end
   end
   inherited SettingsPanel: TRectangle
     Size.Width = 260.000000000000000000
-    Size.Height = 636.000000000000000000
+    Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
-    object FieldCaption: TLabel
+    object PanelsCaption: TLabel
       Align = Top
       StyledSettings = [Family]
       Margins.Left = 14.000000000000000000
@@ -39,19 +36,19 @@ inherited Form1: TForm1
       TextSettings.VertAlign = Center
       TextSettings.WordWrap = False
       TextSettings.Trimming = Character
-      Text = 'Solar field'
+      Text = 'Panels'
     end
-    object FieldRow: TLayout
+    object PanelsRow: TLayout
       Align = Top
       Margins.Left = 14.000000000000000000
-      Margins.Top = 6.000000000000000000
+      Margins.Top = 4.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 42.000000000000000000
+      Position.Y = 40.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      object AddPanelButton: TButton
+      object RemoveButton: TButton
         Align = Left
         Margins.Right = 8.000000000000000000
         Position.X = 0.000000000000000000
@@ -60,10 +57,10 @@ inherited Form1: TForm1
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
-        Text = 'Add a panel'
-        OnClick = AddPanelButtonClick
+        Text = 'Remove'
+        OnClick = RemoveButtonClick
       end
-      object RemovePanelButton: TButton
+      object AddButton: TButton
         Align = Client
         Position.X = 120.000000000000000000
         Position.Y = 0.000000000000000000
@@ -71,87 +68,92 @@ inherited Form1: TForm1
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
-        Text = 'Remove one'
-        OnClick = RemovePanelButtonClick
+        Text = 'Add'
+        OnClick = AddButtonClick
       end
     end
-    object FieldNote: TLabel
+    object RatioRow: TLayout
       Align = Top
-      StyledSettings = [Family]
       Margins.Left = 14.000000000000000000
-      Margins.Top = 6.000000000000000000
+      Margins.Top = 12.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 80.000000000000000000
+      Position.Y = 84.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 70.000000000000000000
+      Size.Height = 24.000000000000000000
       Size.PlatformDefault = False
-      TextSettings.Font.Size = 12.000000000000000000
-      TextSettings.VertAlign = Leading
-      TextSettings.WordWrap = True
-      Text = 'The panel and the converter are in the shape library under "Solar energy": each shows its SVG picture and keeps its proportions.'
-    end
-  end
-  inherited DemoContent: TLayout
-    Size.Width = 904.000000000000000000
-    Size.Height = 636.000000000000000000
-    Size.PlatformDefault = False
-    object LibraryCard: TRectangle
-      Align = Left
-      Fill.Color = claWhite
-      Stroke.Color = xFFE0E0E0
-      Margins.Right = 12.000000000000000000
-      Position.X = 0.000000000000000000
-      Position.Y = 0.000000000000000000
-      Size.Width = 232.000000000000000000
-      Size.Height = 636.000000000000000000
-      Size.PlatformDefault = False
-      XRadius = 8.000000000000000000
-      YRadius = 8.000000000000000000
-      object LibraryTitle: TLabel
-        Align = Top
-        StyledSettings = [Family]
-        Margins.Left = 12.000000000000000000
-        Margins.Top = 8.000000000000000000
-        Margins.Right = 12.000000000000000000
-        Position.X = 12.000000000000000000
-        Position.Y = 8.000000000000000000
-        Size.Width = 208.000000000000000000
-        Size.Height = 22.000000000000000000
+      object RatioCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 24.000000000000000000
         Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = SetProportions
+      end
+      object RatioLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
         TextSettings.Font.Size = 13.000000000000000000
-        TextSettings.Font.StyleExt = {00060000000000000004000000}
         TextSettings.VertAlign = Center
         TextSettings.WordWrap = False
         TextSettings.Trimming = Character
-        Text = 'Shapes'
-      end
-      object Selector: TTMSFNCBloxSelector
-        Align = Client
-        Margins.Left = 8.000000000000000000
-        Margins.Top = 6.000000000000000000
-        Margins.Right = 8.000000000000000000
-        Margins.Bottom = 8.000000000000000000
-        Position.X = 8.000000000000000000
-        Position.Y = 36.000000000000000000
-        Size.Width = 216.000000000000000000
-        Size.Height = 592.000000000000000000
-        Size.PlatformDefault = False
-        TabOrder = 1
-        Look = lkModern
-        BloxControl = Blox
+        Text = 'Keep the proportions'
+        OnClick = RatioLabelClick
       end
     end
+    object PowerNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 120.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'The converter shows the power of all panels.'
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
     object Blox: TTMSFNCBloxControl
       Align = Client
-      Position.X = 244.000000000000000000
+      Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 660.000000000000000000
-      Size.Height = 636.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 1
+      TabOrder = 0
       Look = lkModern
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
       OnRegisterElements = BloxRegisterElements
+      OnElementInsert = BloxElementsChange
+      OnElementRemove = BloxElementsChange
+      OnModified = BloxModified
+      OnAfterUndo = SetProportions
+      OnAfterRedo = SetProportions
+    end
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = '// TSolarPanelBlock.Create'#13#10'Restrictions := [crKeepRatio];'#13#10'Picture.LoadFromFile(DemoFile(''solar-panel.svg''));'#13#10'LinkPoints.AddLink(w / 2, h * PanelBottom, aoDown);'
+      end
     end
   end
 end
