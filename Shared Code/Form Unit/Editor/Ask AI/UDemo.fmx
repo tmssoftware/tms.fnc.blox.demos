@@ -263,7 +263,7 @@ inherited Form1: TForm1
       Margins.Right = 12.000000000000000000
       Position.X = 0.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 280.000000000000000000
+      Size.Width = 252.000000000000000000
       Size.Height = 636.000000000000000000
       Size.PlatformDefault = False
       XRadius = 8.000000000000000000
@@ -276,7 +276,7 @@ inherited Form1: TForm1
         Margins.Right = 14.000000000000000000
         Position.X = 14.000000000000000000
         Position.Y = 14.000000000000000000
-        Size.Width = 252.000000000000000000
+        Size.Width = 224.000000000000000000
         Size.Height = 22.000000000000000000
         Size.PlatformDefault = False
         TextSettings.Font.Size = 13.000000000000000000
@@ -293,7 +293,7 @@ inherited Form1: TForm1
         Margins.Right = 14.000000000000000000
         Position.X = 14.000000000000000000
         Position.Y = 46.000000000000000000
-        Size.Width = 252.000000000000000000
+        Size.Width = 224.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         object AcceptButton: TButton
@@ -301,7 +301,7 @@ inherited Form1: TForm1
           Margins.Right = 8.000000000000000000
           Position.X = 0.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 122.000000000000000000
+          Size.Width = 108.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
@@ -311,9 +311,9 @@ inherited Form1: TForm1
         end
         object SkipButton: TButton
           Align = Client
-          Position.X = 130.000000000000000000
+          Position.X = 116.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 122.000000000000000000
+          Size.Width = 108.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
@@ -329,7 +329,7 @@ inherited Form1: TForm1
         Margins.Right = 14.000000000000000000
         Position.X = 14.000000000000000000
         Position.Y = 86.000000000000000000
-        Size.Width = 252.000000000000000000
+        Size.Width = 224.000000000000000000
         Size.Height = 32.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 2
@@ -346,7 +346,7 @@ inherited Form1: TForm1
         Margins.Bottom = 14.000000000000000000
         Position.X = 14.000000000000000000
         Position.Y = 132.000000000000000000
-        Size.Width = 252.000000000000000000
+        Size.Width = 224.000000000000000000
         Size.Height = 490.000000000000000000
         Size.PlatformDefault = False
         TextSettings.Font.Size = 13.000000000000000000
@@ -357,16 +357,16 @@ inherited Form1: TForm1
     end
     object DiagramBox: TLayout
       Align = Client
-      Position.X = 292.000000000000000000
+      Position.X = 264.000000000000000000
       Position.Y = 0.000000000000000000
-      Size.Width = 572.000000000000000000
+      Size.Width = 600.000000000000000000
       Size.Height = 636.000000000000000000
       Size.PlatformDefault = False
       object DiagramHeader: TLayout
         Align = Top
         Position.X = 0.000000000000000000
         Position.Y = 0.000000000000000000
-        Size.Width = 572.000000000000000000
+        Size.Width = 600.000000000000000000
         Size.Height = 40.000000000000000000
         Size.PlatformDefault = False
         object EditButton: TButton
@@ -375,9 +375,9 @@ inherited Form1: TForm1
           Margins.Left = 8.000000000000000000
           Margins.Top = 4.000000000000000000
           Margins.Bottom = 4.000000000000000000
-          Position.X = 484.000000000000000000
+          Position.X = 520.000000000000000000
           Position.Y = 4.000000000000000000
-          Size.Width = 88.000000000000000000
+          Size.Width = 80.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
@@ -389,9 +389,9 @@ inherited Form1: TForm1
           Margins.Left = 8.000000000000000000
           Margins.Top = 4.000000000000000000
           Margins.Bottom = 4.000000000000000000
-          Position.X = 388.000000000000000000
+          Position.X = 432.000000000000000000
           Position.Y = 4.000000000000000000
-          Size.Width = 88.000000000000000000
+          Size.Width = 80.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
@@ -404,9 +404,9 @@ inherited Form1: TForm1
           Margins.Left = 8.000000000000000000
           Margins.Top = 4.000000000000000000
           Margins.Bottom = 4.000000000000000000
-          Position.X = 292.000000000000000000
+          Position.X = 344.000000000000000000
           Position.Y = 4.000000000000000000
-          Size.Width = 88.000000000000000000
+          Size.Width = 80.000000000000000000
           Size.Height = 32.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 2
@@ -419,7 +419,7 @@ inherited Form1: TForm1
           StyledSettings = [Family]
           Position.X = 0.000000000000000000
           Position.Y = 0.000000000000000000
-          Size.Width = 284.000000000000000000
+          Size.Width = 336.000000000000000000
           Size.Height = 40.000000000000000000
           Size.PlatformDefault = False
           TextSettings.Font.Size = 16.000000000000000000
@@ -427,14 +427,14 @@ inherited Form1: TForm1
           TextSettings.VertAlign = Center
           TextSettings.WordWrap = False
           TextSettings.Trimming = Character
-          Text = 'A support ticket'
+          Text = 'Support ticket'
         end
       end
       object Blox: TTMSFNCBloxControl
         Align = Client
         Position.X = 0.000000000000000000
         Position.Y = 40.000000000000000000
-        Size.Width = 572.000000000000000000
+        Size.Width = 600.000000000000000000
         Size.Height = 596.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
@@ -448,6 +448,7 @@ inherited Form1: TForm1
     Top = 640
   end
   object DiagramAI: TTMSFNCBloxAI
+    Enabled = True
     Target = Blox
     ApplyMode = acamPropose
     Editor = BloxEditor

@@ -122,7 +122,7 @@ const
     '{"op":"connect","from":"n1","to":"' + KeyAnswer + '"}]}';
   QuestionChange = '{"answer":"The question says what it checks and stands out.","steps":[' +
     '{"op":"text","target":"' + KeyClear + '","text":"Complete?"},' +
-    '{"op":"set","target":"' + KeyClear + '","path":"FillColor","value":"#F2A900"}]}';
+    '{"op":"set","target":"' + KeyClear + '","path":"Fill.Color","value":"#F2A900"}]}';
 
   { the link points of a flowchart block }
   lpTop = 0;

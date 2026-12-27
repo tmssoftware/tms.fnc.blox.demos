@@ -23,6 +23,7 @@ Diagrams built in code, their colours, zoom and the overview of a large diagram.
 Working on a diagram: the diagram editor and the AI functions.
 
 - [Ask AI](FMX/Editor/Ask%20AI/README.md) - FMX, VCL
+- [Editor in Your App](FMX/Editor/Editor%20in%20Your%20App/README.md) - FMX, VCL, WEB
 
 ## Custom shapes
 

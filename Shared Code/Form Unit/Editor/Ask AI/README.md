@@ -8,4 +8,8 @@ Shows the AI functions of a diagram, `TTMSFNCBloxAI`. Explain reads the steps, b
 
 `TTMSFNCBloxAI`, `TTMSFNCBloxControl`, `TTMSFNCBloxEditor`
 
+## Same family: Editor
+
+- [Editor in Your App](../Editor%20in%20Your%20App/README.md)
+
 Frameworks: FMX, VCL

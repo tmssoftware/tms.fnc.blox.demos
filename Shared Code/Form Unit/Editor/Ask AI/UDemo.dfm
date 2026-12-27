@@ -282,7 +282,7 @@ inherited Form1: TForm1
     object AnswerCard: TPanel
       Left = 0
       Top = 0
-      Width = 280
+      Width = 252
       Height = 636
       Align = alLeft
       AlignWithMargins = True
@@ -294,7 +294,7 @@ inherited Form1: TForm1
       object AnswerTitle: TLabel
         Left = 14
         Top = 14
-        Width = 252
+        Width = 224
         Height = 22
         Align = alTop
         AlignWithMargins = True
@@ -314,7 +314,7 @@ inherited Form1: TForm1
       object DecideButtons: TPanel
         Left = 14
         Top = 46
-        Width = 252
+        Width = 224
         Height = 32
         Align = alTop
         AlignWithMargins = True
@@ -326,7 +326,7 @@ inherited Form1: TForm1
         object AcceptButton: TButton
           Left = 0
           Top = 0
-          Width = 122
+          Width = 108
           Height = 32
           Align = alLeft
           AlignWithMargins = True
@@ -340,9 +340,9 @@ inherited Form1: TForm1
           OnClick = AcceptButtonClick
         end
         object SkipButton: TButton
-          Left = 130
+          Left = 116
           Top = 0
-          Width = 122
+          Width = 108
           Height = 32
           Align = alClient
           Caption = 'Skip'
@@ -354,7 +354,7 @@ inherited Form1: TForm1
       object CompareButton: TButton
         Left = 14
         Top = 86
-        Width = 252
+        Width = 224
         Height = 32
         Align = alTop
         AlignWithMargins = True
@@ -370,7 +370,7 @@ inherited Form1: TForm1
       object AnswerText: TLabel
         Left = 14
         Top = 132
-        Width = 252
+        Width = 224
         Height = 490
         Align = alClient
         AlignWithMargins = True
@@ -389,23 +389,23 @@ inherited Form1: TForm1
       end
     end
     object DiagramBox: TPanel
-      Left = 292
+      Left = 264
       Top = 0
-      Width = 572
+      Width = 600
       Height = 636
       Align = alClient
       ShowCaption = False
       object DiagramHeader: TPanel
         Left = 0
         Top = 0
-        Width = 572
+        Width = 600
         Height = 40
         Align = alTop
         ShowCaption = False
         object EditButton: TButton
-          Left = 484
+          Left = 520
           Top = 4
-          Width = 88
+          Width = 80
           Height = 32
           Align = alRight
           AlignWithMargins = True
@@ -421,9 +421,9 @@ inherited Form1: TForm1
           OnClick = EditButtonClick
         end
         object ResetButton: TButton
-          Left = 388
+          Left = 432
           Top = 4
-          Width = 88
+          Width = 80
           Height = 32
           Align = alRight
           AlignWithMargins = True
@@ -436,9 +436,9 @@ inherited Form1: TForm1
           OnClick = ResetButtonClick
         end
         object UndoButton: TButton
-          Left = 292
+          Left = 344
           Top = 4
-          Width = 88
+          Width = 80
           Height = 32
           Align = alRight
           AlignWithMargins = True
@@ -457,11 +457,11 @@ inherited Form1: TForm1
         object DiagramTitle: TLabel
           Left = 0
           Top = 0
-          Width = 284
+          Width = 336
           Height = 40
           Align = alClient
           AutoSize = False
-          Caption = 'A support ticket'
+          Caption = 'Support ticket'
           Font.Height = -16
           Font.Name = 'Segoe UI Semibold'
           ParentFont = False
@@ -473,7 +473,7 @@ inherited Form1: TForm1
       object Blox: TTMSFNCBloxControl
         Left = 0
         Top = 40
-        Width = 572
+        Width = 600
         Height = 596
         Align = alClient
         TabOrder = 1
@@ -487,6 +487,7 @@ inherited Form1: TForm1
     Top = 640
   end
   object DiagramAI: TTMSFNCBloxAI
+    Enabled = True
     Target = Blox
     ApplyMode = acamPropose
     Editor = BloxEditor
