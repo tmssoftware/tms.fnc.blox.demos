@@ -504,7 +504,7 @@ var
   kind: Integer;
   b: TPlanBlock;
 begin
-  kind := TComponent(Sender).Tag;
+  kind := TDemoButton(Sender).Tag;
   b := FurnitureClasses[kind].Create as TPlanBlock;
   b.PlaceAt(NewLeft, NewTop);
   Blox.Blox.Add(b);

@@ -33,6 +33,19 @@ In progress: builds are green; the click pass and the pictures follow.
 3. `Presenter.ZoomToFit` in `DoShow` (before the first paint): the zoom is right, the scroll position stays 0, so a
    diagram that does not start at the top left is cut off at the right and the bottom. The plan starts at the top left.
 4. `OnModified` does not fire on undo and redo (a move undone); the demos also use `OnAfterUndo` and `OnAfterRedo`.
+5. **WEB, blocking: a form with Blox does not start.** Blox calls `TStringStream.Create('')` without `TEncoding.UTF8` in
+   `WEBLib.TMSFNCBloxUIUserPresenter.pas` (1991, 4180, 6559, 7162), `WEBLib.TMSFNCBloxControl.pas` (2774, 2807, 2998) and
+   `WEBLib.TMSFNCBloxDatabaseAdapter.pas` (636); `TMSFNCPersistence` in Core does pass it. `ClearUndoStack` and undo then raise
+   "RangeError: byte length of Uint16Array should be a multiple of 2". Reproduction: add a block, call
+   `Blox.Presenter.ClearUndoStack` in a WEB form. Both WEB demos start only with a scratch copy of these units that passes
+   the encoding. The WEB Showcase of the base fails at start too (its first cause was not traced).
+6. WEB: the `Text` of a block ends with a line break (`DefaultTextCell.Text := FStrings.Text` in `TMSFNCBloxCoreBlock`), seen as
+   "Router : down" in the alarm list. Not worked around.
+7. **Writing `LayerName` of an element does nothing, in every framework**: `TTMSFNCBloxElement.SetLayerName` only clears
+   `FLayerNameFix`, while its XMLDoc says "Gets or sets the layer". Reproduction: `Blox.Blox.Layers.Add('A');
+   b.LayerName := 'A';` and `b.LayerObj` is still nil. The Network Monitor sets `LayerObj`.
+8. `Angle` set in code does not repaint (`TTMSFNCBloxElement.Redraw` is empty; seen on WEB): the part turns at the next paint.
+   The Circuit Editor calls `Presenter.Redraw` after it.
 
 ## Lessons (candidates)
 

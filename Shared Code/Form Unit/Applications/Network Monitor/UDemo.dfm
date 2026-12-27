@@ -14,7 +14,7 @@ inherited Form1: TForm1
         Caption = 'Network Monitor'
       end
       inherited DemoDescription: TLabel
-        Caption = 'Layers, own painting and live status: hide a site, watch the changes, jump from an alarm to its device'
+        Caption = 'Layers, own painting and live status; an alarm leads to its device'
       end
     end
   end

@@ -202,7 +202,7 @@ begin
   Result.DefaultTextCell.WordWrap := False;
   { a lamp has its text on it; under it reads better, as with the other parts }
   if AClass = TTMSFNCBloxLampBlock then
-    Result.DefaultTextCell.Top := LampSize;
+    Result.DefaultTextCell.SetBounds(-LampSize, LampSize, 3 * LampSize, LampSize);
   Result.Text := AText;
   Blox.Blox.Add(Result);
 end;
@@ -235,7 +235,7 @@ begin
   battery := AddSource('V1 9 V');
   resistor := AddPart(TTMSFNCBloxResistorBlock, 'R1 470 Ohm', 200, 50);
   diode := AddPart(TTMSFNCBloxDiodeBlock, 'D1 red LED', 380, 50);
-  ground := AddPart(TTMSFNCBloxGroundBlock, '', 510, 200);
+  ground := AddPart(TTMSFNCBloxGroundBlock, '', 480, 200);
   AddWire(battery, resistor);
   AddWire(resistor, diode);
   AddWire(diode, battery);
@@ -286,7 +286,7 @@ var
   kind: Integer;
   part: TTMSFNCBloxBlock;
 begin
-  kind := TComponent(Sender).Tag;
+  kind := TDemoButton(Sender).Tag;
   part := AddPart(PartClasses[kind], Format(PartTexts[kind], [FirstNewNumber + FAdded]),
     NewLeft + (FAdded mod NewPerRow) * NewStep, NewTop + (FAdded div NewPerRow) * NewStep);
   Inc(FAdded);
@@ -311,6 +311,7 @@ begin
     if Blox.Presenter.Selecteds[I] is TTMSFNCBloxBlock then
       Blox.Presenter.Selecteds[I].Angle := Blox.Presenter.Selecteds[I].Angle + RotateStep;
   Blox.Presenter.PushUndoStack(sRotate);
+  Blox.Presenter.Redraw;
   ShowLastAction(sRotated);
 end;
 

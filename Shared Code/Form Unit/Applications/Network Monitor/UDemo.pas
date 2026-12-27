@@ -193,9 +193,11 @@ procedure TDeviceBlock.DrawBlock(AInfo: TTMSFNCBloxPaintInfo);
 var
   path: TTMSFNCBloxPath;
 
+  { each part ends its figure, or a line would join it to the next one }
   procedure AddBox(ALeft, ATop, ARight, ABottom: Double);
   begin
     path.AddRectangle(TMSFNCBloxRect(ALeft, ATop, ARight, ABottom));
+    path.CloseFigure;
   end;
 
   procedure AddStroke(AX1, AY1, AX2, AY2: Double);
@@ -280,12 +282,11 @@ end;
 
 procedure TForm1.BuildNetwork;
 
-  { the frame of a site: a locked block behind its devices }
+  { the layer of a site and its frame: a locked block behind the devices }
   procedure AddFrame(ASite: Integer; ALeft, ATop, AWidth, AHeight: Double);
   var
     b: TTMSFNCBloxTextBlock;
   begin
-    Blox.Blox.Layers.Add(Sites[ASite]);
     b := TTMSFNCBloxTextBlock.Create;
     b.SetBounds(ALeft, ATop, AWidth, AHeight);
     b.Shape := RoundRect;
@@ -293,7 +294,7 @@ procedure TForm1.BuildNetwork;
     b.VertAlign := vaTop;
     b.FontStyle := [xsBold];
     b.Restrictions := [crNoMove, crNoResize, crNoRotation, crNoEdit, crNoDelete, crNoSelect, crNoLink];
-    b.LayerName := Sites[ASite];
+    b.LayerObj := Blox.Blox.Layers.Add(Sites[ASite]);
     Blox.Blox.Add(b);
   end;
 
@@ -305,7 +306,7 @@ procedure TForm1.BuildNetwork;
     Result.Top := ATop;
     Result.Text := AName;
     Result.Id := StringReplace(AName, ' ', '', [rfReplaceAll]);
-    Result.LayerName := Sites[ASite];
+    Result.LayerObj := Blox.Blox.Layers.FindByName(Sites[ASite]);
     Blox.Blox.Add(Result);
   end;
 
@@ -317,7 +318,7 @@ procedure TForm1.BuildNetwork;
     l := TTMSFNCBloxSideLine.Create;
     l.SourceLinkPoint.AnchorLink := ASource.LinkPoints[ASourcePoint];
     l.TargetLinkPoint.AnchorLink := ATarget.LinkPoints[ATargetPoint];
-    l.LayerName := ATarget.LayerName;
+    l.LayerObj := ATarget.LayerObj;
     Blox.Blox.Add(l);
   end;
 
@@ -387,7 +388,7 @@ var
   layer: TTMSFNCBloxLayer;
   show: Boolean;
 begin
-  site := TComponent(Sender).Tag;
+  site := TDemoButton(Sender).Tag;
   layer := Blox.Blox.Layers.FindByName(Sites[site]);
   show := Assigned(layer) and not layer.Visible;
   ShowLayer(site, show);
