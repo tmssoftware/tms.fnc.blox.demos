@@ -2,53 +2,50 @@ unit UDemo;
 
 { TMS FNC Blox - Flowchart
 
-  A video upload flowchart built in code: flowchart blocks (terminal, action, decision) added to Blox, linked with data
-  flow lines between their link points (top, bottom, left, right), with a text on the lines out of the decision. The
-  diagram is drawn in its own colours (fill, outline and text set on every shape) or in the colours of the theme,
-  which every shape without colours of its own takes (demo-colors: the shapes and lines of "Own colours"). }
+  An order flow built in code: a shape is created, placed and added to the diagram; a line is anchored to a link point
+  of each of its two shapes, so it follows when a shape moves. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Types, System.Classes, System.IOUtils, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls,
-  Vcl.ExtCtrls, VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCTheme, VCL.TMSFNCLooks, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCoreTypes,
-  VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine,
+  System.SysUtils, System.Types, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
+  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCLooks,
+  VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock,
+  VCL.TMSFNCBloxCoreLine,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.IOUtils, FMX.Types, FMX.Controls, FMX.Forms,
-  FMX.StdCtrls, FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCUtils,
-  FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCLooks,
-  FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxCoreTypes, FMX.TMSFNCBloxCoreElement,
-  FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
+  System.SysUtils, System.Types, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
+  FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes,
+  FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector,
+  FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
   {$ENDIF}
   UDemoFrame;
 
 type
   TForm1 = class(TDemoFrameForm)
-    ColorsCaption: TDemoLabel;
-    ColorsCombo: TDemoComboBox;
-    ViewCaption: TDemoLabel;
-    ViewRow: TDemoBox;
-    FitButton: TDemoButton;
-    ActualSizeButton: TDemoButton;
-    LibraryCombo: TDemoComboBox;
-    ExportCaption: TDemoLabel;
-    SaveImageButton: TDemoButton;
-    LibraryCard: TDemoCard;
-    LibraryTitle: TDemoLabel;
-    Selector: TTMSFNCBloxSelector;
+    DiagramCaption: TDemoLabel;
+    LibraryRow: TDemoBox;
+    LibraryCheck: TCheckBox;
+    LibraryLabel: TDemoLabel;
+    ThemeColorsRow: TDemoBox;
+    ThemeColorsCheck: TCheckBox;
+    ThemeColorsLabel: TDemoLabel;
+    ZoomCaption: TDemoLabel;
+    ZoomCombo: TDemoComboBox;
+    BuildButton: TDemoButton;
+    ShapeLibrary: TTMSFNCBloxSelector;
     Blox: TTMSFNCBloxControl;
     procedure FormCreate(Sender: TObject);
-    procedure ColorsComboChange(Sender: TObject);
-    procedure FitButtonClick(Sender: TObject);
-    procedure ActualSizeButtonClick(Sender: TObject);
-    procedure LibraryComboChange(Sender: TObject);
-    procedure SaveImageButtonClick(Sender: TObject);
+    procedure LibraryCheckChange(Sender: TObject);
+    procedure ThemeColorsCheckChange(Sender: TObject);
+    procedure CheckLabelClick(Sender: TObject);
+    procedure ZoomComboChange(Sender: TObject);
+    procedure BuildButtonClick(Sender: TObject);
   private
-    procedure BuildFlowchart(AOwnColors: Boolean);
+    procedure BuildFlowchart;
+    procedure ColorShapes;
   protected
     procedure ThemeChanged(Sender: TObject); override;
   end;
@@ -70,140 +67,149 @@ uses
   {$IFDEF VCL}VCL.TMSFNCBloxShapesFlowChart, VCL.TMSFNCBloxShapesDFD{$ENDIF};
 
 const
-  { the items of ColorsCombo }
-  OwnColors = 0;
-  { the flowchart blocks link at the middle of their top, bottom, left and right side }
+  { the shapes of the library }
+  LibraryFilter = 'Flowchart';
+  { the link points of a flowchart shape }
   lpTop = 0;
   lpBottom = 1;
   lpLeft = 2;
   lpRight = 3;
-  FitMargin = 24;
-  ImageName = 'Blox Flowchart.png';
+  { the items of ZoomCombo; the first one fits the diagram in the window }
+  Zooms: array[0..3] of Double = (0, 0.75, 1, 1.5);
 
 resourcestring
+  sBuilt = 'Built %d shapes and %d lines';
   sYes = 'Yes';
   sNo = 'No';
-  sOwnColors = 'Every shape and line has colours of its own';
-  sThemeColors = 'The shapes take the colours of the theme';
-  sSaved = 'Saved %s in your documents folder';
+  sZoom = 'Zoom %d %%';
+  sThemeColors = 'The shapes have the colors of the theme';
+  sOwnColors = 'The shapes have colors of their own';
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  BuildFlowchart(True);
-  ShowLastAction(sOwnColors);
+  ShapeLibrary.Filter := LibraryFilter;
+  BuildFlowchart;
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
 begin
   inherited;
-  ColorTexts([ColorsCaption, ViewCaption, ExportCaption, LibraryTitle]);
-  ColorCards([LibraryCard]);
+  ColorTexts([DiagramCaption, LibraryLabel, ThemeColorsLabel, ZoomCaption]);
 end;
 
-{ start, edit, a decision on the size (too large: compress and edit again), choose the file, add a title, upload }
-procedure TForm1.BuildFlowchart(AOwnColors: Boolean);
-var
-  terminalColor, actionColor, decisionColor: TTMSFNCGraphicsColor;
+procedure TForm1.BuildFlowchart;
 
-  function AddStep(AClass: TTMSFNCBloxElementClass; const AText: string; ALeft, ATop: Double;
-    AColor: TTMSFNCGraphicsColor): TTMSFNCBloxBlock;
+  function AddShape(AClass: TTMSFNCBloxElementClass; const AText: string;
+    ALeft, ATop, AWidth, AHeight: Double): TTMSFNCBloxBlock;
   begin
     Result := AClass.Create as TTMSFNCBloxBlock;
-    Result.Left := ALeft;
-    Result.Top := ATop;
-    Result.Width := 170;
-    Result.Height := 56;
+    Result.SetBounds(ALeft, ATop, AWidth, AHeight);
     Result.Text := AText;
-    if AOwnColors then
-    begin
-      Result.FillColor := AColor;
-      Result.StrokeColor := AColor;
-      Result.TextColor := gcWhite;
-      Result.FontStyle := [xsBold];
-    end;
     Blox.Blox.Add(Result);
   end;
 
-  procedure AddFlow(ASource, ATarget: TTMSFNCBloxBlock; ASourcePoint, ATargetPoint: Integer; const AText: string = '');
+  procedure AddLine(ASource, ATarget: TTMSFNCBloxBlock; ASourcePoint, ATargetPoint: Integer; const AText: string = '');
   var
     l: TTMSFNCBloxLine;
   begin
     l := TTMSFNCBloxDFDDataFlowLine.Create;
     l.SourceLinkPoint.AnchorLink := ASource.LinkPoints[ASourcePoint];
     l.TargetLinkPoint.AnchorLink := ATarget.LinkPoints[ATargetPoint];
+    l.Routing := lrOrthogonal;
     l.Text := AText;
-    if AOwnColors then
-    begin
-      l.StrokeColor := actionColor;
-      l.StrokeWidth := 3;
-      l.FontStyle := [xsBold];
-    end;
     Blox.Blox.Add(l);
   end;
 
 var
-  start, edit, size, compress, choose, title, upload: TTMSFNCBloxBlock;
+  order, check, stock, parts, ship, done: TTMSFNCBloxBlock;
 begin
-  terminalColor := MakeGraphicsColor(246, 62, 74);
-  actionColor := MakeGraphicsColor(23, 110, 168);
-  decisionColor := MakeGraphicsColor(33, 183, 131);
   Blox.BeginUpdate;
   try
     Blox.Blox.Clear;
-    start := AddStep(TTMSFNCBloxFlowTerminalBlock, 'Start', 60, 20, terminalColor);
-    edit := AddStep(TTMSFNCBloxFlowActionBlock, 'Edit the video', 60, 110, actionColor);
-    size := AddStep(TTMSFNCBloxFlowDecisionBlock, 'Smaller than 2 GB?', 60, 190, decisionColor);
-    compress := AddStep(TTMSFNCBloxFlowActionBlock, 'Compress the video', 310, 200, actionColor);
-    choose := AddStep(TTMSFNCBloxFlowActionBlock, 'Choose the file', 60, 310, actionColor);
-    title := AddStep(TTMSFNCBloxFlowActionBlock, 'Add a title and tags', 60, 400, actionColor);
-    upload := AddStep(TTMSFNCBloxFlowTerminalBlock, 'Upload', 60, 490, terminalColor);
-    size.Height := 76;
-    AddFlow(start, edit, lpBottom, lpTop);
-    AddFlow(edit, size, lpBottom, lpTop);
-    AddFlow(size, compress, lpRight, lpLeft, sNo);
-    AddFlow(compress, edit, lpTop, lpRight);
-    AddFlow(size, choose, lpBottom, lpTop, sYes);
-    AddFlow(choose, title, lpBottom, lpTop);
-    AddFlow(title, upload, lpBottom, lpTop);
+    order := AddShape(TTMSFNCBloxFlowTerminalBlock, 'Order in', 20, 50, 120, 50);
+    check := AddShape(TTMSFNCBloxFlowActionBlock, 'Check stock', 200, 50, 140, 50);
+    stock := AddShape(TTMSFNCBloxFlowDecisionBlock, 'In stock?', 400, 30, 140, 90);
+    parts := AddShape(TTMSFNCBloxFlowActionBlock, 'Order parts', 200, 230, 140, 50);
+    ship := AddShape(TTMSFNCBloxFlowActionBlock, 'Ship order', 400, 230, 140, 50);
+    done := AddShape(TTMSFNCBloxFlowTerminalBlock, 'Done', 410, 370, 120, 50);
+    AddLine(order, check, lpRight, lpLeft);
+    AddLine(check, stock, lpRight, lpLeft);
+    AddLine(stock, ship, lpBottom, lpTop, sYes);
+    AddLine(stock, parts, lpRight, lpTop, sNo);
+    AddLine(parts, ship, lpRight, lpLeft);
+    AddLine(ship, done, lpBottom, lpTop);
+    ColorShapes;
   finally
     Blox.EndUpdate;
   end;
   Blox.Presenter.ClearUndoStack;
+  ShowLastAction(Format(sBuilt, [Blox.Blox.BlockCount, Blox.Blox.LinkCount]));
 end;
 
-procedure TForm1.ColorsComboChange(Sender: TObject);
-begin
-  BuildFlowchart(ColorsCombo.ItemIndex = OwnColors);
-  if ColorsCombo.ItemIndex = OwnColors then
-    ShowLastAction(sOwnColors)
-  else
-    ShowLastAction(sThemeColors);
-end;
-
-procedure TForm1.FitButtonClick(Sender: TObject);
-begin
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-end;
-
-procedure TForm1.ActualSizeButtonClick(Sender: TObject);
-begin
-  Blox.Zoom := 1;
-end;
-
-{ the shape library comes and goes; the diagram takes the room }
-procedure TForm1.LibraryComboChange(Sender: TObject);
-begin
-  LibraryCard.Visible := LibraryCombo.ItemIndex = 0;
-end;
-
-procedure TForm1.SaveImageButtonClick(Sender: TObject);
+{ colors of their own stay under every theme; white and black, the defaults of a shape, take the colors of the theme }
+procedure TForm1.ColorShapes;
 var
-  fn: string;
+  I: Integer;
+  color, text: TTMSFNCGraphicsColor;
 begin
-  fn := System.IOUtils.TPath.Combine(TTMSFNCUtils.GetDocumentsPath, ImageName);
-  Blox.SaveToImage(fn);
-  ShowLastAction(Format(sSaved, [ImageName]));
-  TTMSFNCUtils.OpenFile(fn);
+  text := gcMidnightblue;
+  if IsOn(ThemeColorsCheck) then
+    text := gcBlack;
+  Blox.BeginUpdate;
+  try
+    for I := 0 to Blox.Blox.BlockCount - 1 do
+    begin
+      if IsOn(ThemeColorsCheck) then
+        color := gcWhite
+      else if Blox.Blox.Blocks[I] is TTMSFNCBloxFlowTerminalBlock then
+        color := gcLightgreen
+      else if Blox.Blox.Blocks[I] is TTMSFNCBloxFlowDecisionBlock then
+        color := gcMoccasin
+      else
+        color := gcLightskyblue;
+      Blox.Blox.Blocks[I].FillColor := color;
+      Blox.Blox.Blocks[I].TextColor := text;
+    end;
+  finally
+    Blox.EndUpdate;
+  end;
+end;
+
+procedure TForm1.LibraryCheckChange(Sender: TObject);
+begin
+  ShapeLibrary.Visible := IsOn(LibraryCheck);
+end;
+
+procedure TForm1.ThemeColorsCheckChange(Sender: TObject);
+begin
+  ColorShapes;
+  if IsOn(ThemeColorsCheck) then
+    ShowLastAction(sThemeColors)
+  else
+    ShowLastAction(sOwnColors);
+end;
+
+{ the text beside a check box switches it too }
+procedure TForm1.CheckLabelClick(Sender: TObject);
+begin
+  if Sender = LibraryLabel then
+    SetOn(LibraryCheck, not IsOn(LibraryCheck))
+  else
+    SetOn(ThemeColorsCheck, not IsOn(ThemeColorsCheck));
+end;
+
+procedure TForm1.ZoomComboChange(Sender: TObject);
+begin
+  if ZoomCombo.ItemIndex = 0 then
+    Blox.Presenter.ZoomToFit
+  else
+    Blox.Zoom := Zooms[ZoomCombo.ItemIndex];
+  ShowLastAction(Format(sZoom, [Round(Blox.Zoom * 100)]));
+end;
+
+procedure TForm1.BuildButtonClick(Sender: TObject);
+begin
+  BuildFlowchart;
 end;
 
 end.

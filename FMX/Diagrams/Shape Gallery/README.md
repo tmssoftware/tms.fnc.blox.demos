@@ -2,11 +2,11 @@
 
 [Blox demos](../../../README.md) / [Diagrams](../../../README.md#diagrams) / Shape Gallery
 
-Shows the registered shapes and lines and their look settings. Search the gallery on a name, a category or a use, choose one of the 115 shapes and lines, and change its fill, gradient, shadow, outline, line ends and text. The Delphi code of the shape is next to it, ready to copy, and follows every setting, also what you change with the mouse or in the diagram editor.
+All shapes and lines that Blox brings. Search on a name or a use, or choose a category, and click a shape to see it large. Then change its look: one color, a gradient or no fill, the width of its line and a shadow. The code card shows the lines that do it.
 
 ## Controls
 
-`TTMSFNCBloxControl`, `TTMSFNCBloxSelector`, `TTMSFNCBloxEditor`
+`TTMSFNCBloxControl`, `TTMSFNCBloxSelector`
 
 ## Same family: Diagrams
 

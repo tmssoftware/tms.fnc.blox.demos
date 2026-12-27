@@ -2,11 +2,11 @@
 
 [Blox demos](../../../../README.md) / [Diagrams](../../../../README.md#diagrams) / Navigator
 
-A release pipeline of six stages, larger than the window, with an overview that shows the whole diagram and a frame around the part in view. Drag the frame or click in the overview to move the diagram; zoom with the buttons or with Ctrl and the wheel, and the frame follows. Build the diagram again, or clear it and drag shapes from the shape library.
+A release plan that is wider than the window, with a small picture of the whole diagram on top of it. Drag the frame in the picture, or click beside it, to move the diagram; zoom with the buttons or with Ctrl and the mouse wheel, and the frame follows. Put the overview in another corner, or hide it.
 
 ## Controls
 
-`TTMSFNCBloxControl`, `TTMSFNCBloxNavigator`, `TTMSFNCBloxSelector`
+`TTMSFNCBloxControl`, `TTMSFNCBloxNavigator`
 
 ## Same family: Diagrams
 

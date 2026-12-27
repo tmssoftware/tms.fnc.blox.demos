@@ -2,11 +2,11 @@
 
 [Blox demos](../../../../README.md) / [Diagrams](../../../../README.md#diagrams) / Layers
 
-TODO
+A small network on three layers: the office, the shop and the cables of the office. Hide or lock a whole layer with one check box, and move the selected shape to another layer. Every change is one undo step: Ctrl+Z in the diagram takes it back, and the settings follow. The cables start locked, so they cannot be selected by accident.
 
 ## Controls
 
-TODO
+`TTMSFNCBloxControl`
 
 ## Same family: Diagrams
 

@@ -2,7 +2,7 @@
 
 [Blox demos](../../../../README.md) / [Diagrams](../../../../README.md#diagrams) / Flowchart
 
-A video upload flowchart built in code: terminal, action and decision blocks linked by data flow lines between their link points, with "Yes" and "No" on the lines out of the decision. Draw it in its own colours or in the colours of the theme, fit it in the window or show it at 100 %, hide the shape library and save the diagram as a PNG image. The LCL version has the same layout, without the theme (its second choice is the default colours).
+An order flow built in code: terminal, action and decision shapes, and lines between their link points. Drag a shape and its lines follow. Click a shape in the library and then in the diagram to add one, draw the diagram in colors of its own or in those of the theme, zoom, and build it again.
 
 ## Controls
 
