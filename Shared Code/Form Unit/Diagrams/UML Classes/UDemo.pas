@@ -2,81 +2,58 @@ unit UDemo;
 
 { TMS FNC Blox - UML Classes
 
-  UML classes. "Fill from RTTI" reads the types of UShopTypes.pas and draws them: a TTMSFNCBloxUMLClassBlock per class
-  with its Attributes (fields and properties) and Operations (methods), a generalization line from the ancestor, an
-  association for a property that holds an object of another class and a composition for one that holds a list.
-  Select a class to see and change its members in the panel: the block sizes itself to them. Lines are also drawn by
-  hand, from a link point of a class to another class. }
+  A TTMSFNCBloxUMLClassBlock holds its members in the collections Attributes and Operations and sizes itself to them.
+  MemberText reads a member from one line of UML text: the visibility (+ public, # protected, - private), the name
+  and the type. An association and a composition join the classes. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, System.UITypes, System.Rtti, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl,
-  VCL.TMSFNCBloxEditor, VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxShapesUML,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls, VCL.TMSFNCTypes,
+  VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCLooks, VCL.TMSFNCBloxControl,
+  VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxCoreLineArrow, VCL.TMSFNCBloxShapesUML,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, System.UITypes, System.Rtti, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
-  FMX.Edit, FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes,
-  FMX.TMSFNCCustomControl, FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxEditor,
-  FMX.TMSFNCBloxCoreLine, FMX.TMSFNCBloxShapesUML,
+  System.SysUtils, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
+  FMX.Layouts, FMX.ListBox, FMX.Edit, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl,
+  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxCoreLine,
+  FMX.TMSFNCBloxCoreLineArrow, FMX.TMSFNCBloxShapesUML,
   {$ENDIF}
   UDemoFrame;
 
 type
   TForm1 = class(TDemoFrameForm)
     ClassCaption: TDemoLabel;
-    ClassEdit: TEdit;
-    MemberCaption: TDemoLabel;
-    MemberList: TListBox;
-    MemberRow: TDemoBox;
-    VisibilityCombo: TDemoComboBox;
-    MemberEdit: TEdit;
-    TypeRow: TDemoBox;
-    KindCombo: TDemoComboBox;
-    TypeEdit: TEdit;
-    MemberButtons: TDemoBox;
+    NameLabel: TDemoLabel;
+    NameEdit: TEdit;
+    AttributesRow: TDemoBox;
+    AttributesCheck: TCheckBox;
+    AttributesLabel: TDemoLabel;
+    OperationsRow: TDemoBox;
+    OperationsCheck: TCheckBox;
+    OperationsLabel: TDemoLabel;
+    AddLabel: TDemoLabel;
+    AttributeEdit: TEdit;
     AddButton: TDemoButton;
-    ChangeButton: TDemoButton;
-    RemoveButton: TDemoButton;
-    LineCaption: TDemoLabel;
-    LineCombo: TDemoComboBox;
-    ToolBar: TDemoBox;
-    FillButton: TDemoButton;
-    NewClassButton: TDemoButton;
-    LayoutButton: TDemoButton;
-    EditorButton: TDemoButton;
     Blox: TTMSFNCBloxControl;
-    BloxEditor: TTMSFNCBloxEditor;
     procedure FormCreate(Sender: TObject);
     procedure BloxSelectionChange(Sender: TObject);
-    procedure ClassEditChange(Sender: TObject);
-    procedure MemberListChange(Sender: TObject);
+    procedure NameEditChange(Sender: TObject);
+    procedure SectionChange(Sender: TObject);
     procedure AddButtonClick(Sender: TObject);
-    procedure ChangeButtonClick(Sender: TObject);
-    procedure RemoveButtonClick(Sender: TObject);
-    procedure LineComboChange(Sender: TObject);
-    procedure FillButtonClick(Sender: TObject);
-    procedure NewClassButtonClick(Sender: TObject);
-    procedure LayoutButtonClick(Sender: TObject);
-    procedure EditorButtonClick(Sender: TObject);
+    procedure CheckLabelClick(Sender: TObject);
   private
-    { the panel is being filled: its edits change nothing }
+    { the settings are being filled: their events change nothing }
     FShowing: Boolean;
+    function AddClass(const AName: string; ACenter, ATop: Double; const AAttributes: array of string;
+      const AOperation: string): TTMSFNCBloxUMLClassBlock;
+    procedure AddLine(ALine: TTMSFNCBloxUMLBaseAssociation; ASource, ATarget: TTMSFNCBloxUMLClassBlock;
+      ASourcePoint, ATargetPoint: Integer; const ASourceCount, ATargetCount: string);
+    procedure BuildDiagram;
     function SelectedClass: TTMSFNCBloxUMLClassBlock;
-    function FindClassBlock(const AName: string): TTMSFNCBloxUMLClassBlock;
-    procedure AddLine(ALine: TTMSFNCBloxLine; ASource, ATarget: TTMSFNCBloxUMLClassBlock);
-    procedure AddMembers(ABlock: TTMSFNCBloxUMLClassBlock; AType: TRttiType);
-    procedure AddLines(ABlock: TTMSFNCBloxUMLClassBlock; AType: TRttiType);
-    procedure FillFromRtti;
-    procedure ShowClass(AMember: Integer);
-    procedure WriteAttribute(AAttribute: TTMSFNCBloxUMLAttribute);
-    procedure WriteOperation(AOperation: TTMSFNCBloxUMLOperation);
-    procedure MemberDone(ABlock: TTMSFNCBloxUMLClassBlock; const AMessage: string; AMember: Integer);
   protected
-    procedure DoShow; override;
     procedure ThemeChanged(Sender: TObject); override;
   end;
 
@@ -92,211 +69,104 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
-uses
-  System.TypInfo, System.Generics.Collections, UShopTypes;
-
 const
-  Classes: array[0..5] of TClass = (TEntity, TCustomer, TProduct, TOrder, TOrderLine, TWebOrder);
-  { the registered lines of the items of LineCombo }
-  LineIds: array[0..2] of string = ('TTMSFNCBloxUMLAssociation', 'TTMSFNCBloxUMLComposition',
-    'TTMSFNCBloxUMLGenericLine_generalize');
-  { an item of KindCombo }
-  KindAttribute = 0;
-  { the link points in the middle of the top and the bottom of a class }
-  lpClassTop = 1;
-  lpClassBottom = 4;
-  { where a new class appears }
-  NewClassPos = 24;
-  UndoMember = 'class member';
-  FitMargin = 24;
+  { the link points in the middle of the four sides of a class }
+  lpTop = 1;
+  lpBottom = 4;
+  lpLeft = 7;
+  lpRight = 10;
+
+  ClassFontSize = 14;
 
 resourcestring
-  sFilled = '%d classes read from UShopTypes.pas';
-  sNewClass = 'TNewClass';
-  sClassAdded = 'Added a class: name it and add its members in the panel.';
-  sMemberAdded = 'Added to %s: %s';
-  sMemberChanged = 'Changed in %s: %s';
-  sMemberRemoved = 'Removed from %s: %s';
-  sLaidOut = 'Laid out: ancestors above their descendants';
-  sNoName = 'Give the member a name first.';
+  sSelectClass = 'Select a class';
+  sSelected = '%s selected';
+  sRenamed = 'The class is now %s';
+  sAdded = 'Added to %s: %s';
+  sNoAttribute = 'Type an attribute first';
+  sAttributes = 'Attributes of %s: %s';
+  sOperations = 'Operations of %s: %s';
+  sShown = 'shown';
+  sHidden = 'hidden';
+  sUndoName = 'class';
 
-{ the visibility of UML has no published: it is public }
-function UMLVisibility(AVisibility: TMemberVisibility): TTMSFNCBloxUMLVisibility;
+function IsOn(ACheck: TCheckBox): Boolean;
 begin
-  case AVisibility of
-    mvPrivate: Result := uvPrivate;
-    mvProtected: Result := uvProtected;
+  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
+end;
+
+procedure SetOn(ACheck: TCheckBox; AOn: Boolean);
+begin
+  ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := AOn;
+end;
+
+procedure SetLabelText(ALabel: TDemoLabel; const AText: string);
+begin
+  ALabel.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := AText;
+end;
+
+function ShownText(AShown: Boolean): string;
+begin
+  if AShown then
+    Result := sShown
   else
-    Result := uvPublic;
-  end;
+    Result := sHidden;
 end;
 
-{ the type of the objects in a TObjectList<T>; nil for another type }
-function ListItemType(AType: TRttiType): TRttiType;
-var
-  toArray: TRttiMethod;
-begin
-  Result := nil;
-  if not AType.Name.StartsWith('TObjectList<') then
-    Exit;
-  toArray := AType.GetMethod('ToArray');
-  if Assigned(toArray) and (toArray.ReturnType is TRttiDynamicArrayType) then
-    Result := TRttiDynamicArrayType(toArray.ReturnType).ElementType;
-end;
+{ TForm1 }
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  LineComboChange(Sender);
-  FillFromRtti;
+  BuildDiagram;
 end;
 
-procedure TForm1.DoShow;
-begin
-  inherited;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-end;
-
-procedure TForm1.ThemeChanged(Sender: TObject);
-{$IFDEF VCL}
+procedure TForm1.BuildDiagram;
 var
-  t: TTMSFNCResolvedTheme;
-{$ENDIF}
+  customer, order, line: TTMSFNCBloxUMLClassBlock;
+  places: TTMSFNCBloxUMLAssociation;
 begin
-  inherited;
-  ColorTexts([ClassCaption, MemberCaption, LineCaption]);
-  { FMX themes its own list box; a VCL list box gets the colours of the theme }
-  {$IFDEF VCL}
-  t := ThemeOf(MemberList);
-  MemberList.Color := t[ttSurface];
-  MemberList.Font.Color := t[ttText];
-  {$ENDIF}
-end;
+  customer := AddClass('TCustomer', 170, 80, ['+ Name: string', '- FLevel: Integer'], '+ PlaceOrder(ANo: Integer)');
+  customer.Stereotype := 'entity';
+  order := AddClass('TOrder', 620, 80, ['+ Number: Integer', '+ Date: TDate'], '+ Total(): Currency');
+  line := AddClass('TOrderLine', 620, 290, ['+ Product: string', '+ Count: Integer'], '+ Amount(): Currency');
 
-{ the classes, then their lines, laid out in layers: a line goes down from its source to its target }
-procedure TForm1.FillFromRtti;
-var
-  ctx: TRttiContext;
-  c: TClass;
-  b: TTMSFNCBloxUMLClassBlock;
-begin
-  ctx := TRttiContext.Create;
-  try
-    Blox.BeginUpdate;
-    try
-      Blox.Blox.Clear;
-      for c in Classes do
-      begin
-        b := TTMSFNCBloxUMLClassBlock.Create;
-        b.UMLClassName := c.ClassName;
-        AddMembers(b, ctx.GetType(c));
-        Blox.Blox.Add(b);
-      end;
-      for c in Classes do
-        AddLines(FindClassBlock(c.ClassName), ctx.GetType(c));
-    finally
-      Blox.EndUpdate;
-    end;
-  finally
-    ctx.Free;
-  end;
-  Blox.ApplyLayout;
+  places := TTMSFNCBloxUMLAssociation.Create;
+  places.TargetArrow.Shape := asSolidArrow;
+  places.Text := 'places';
+  AddLine(places, customer, order, lpRight, lpLeft, '1', '0..n');
+  AddLine(TTMSFNCBloxUMLComposition.Create, order, line, lpBottom, lpTop, '', '1..n');
+
+  Blox.Presenter.AddSelected(customer);
   Blox.Presenter.ClearUndoStack;
-  { the panel starts with a class }
-  Blox.Presenter.AddSelected(FindClassBlock(TEntity.ClassName));
-  ShowClass(0);
-  ShowLastAction(Format(sFilled, [Length(Classes)]));
 end;
 
-{ the members the class itself declares: a property with a value as an attribute (one with an object becomes a line),
-  a method as an operation with its parameters }
-procedure TForm1.AddMembers(ABlock: TTMSFNCBloxUMLClassBlock; AType: TRttiType);
+function TForm1.AddClass(const AName: string; ACenter, ATop: Double; const AAttributes: array of string;
+  const AOperation: string): TTMSFNCBloxUMLClassBlock;
 var
-  p: TRttiProperty;
-  m: TRttiMethod;
-  prm: TRttiParameter;
-  attribute: TTMSFNCBloxUMLAttribute;
-  operation: TTMSFNCBloxUMLOperation;
-  parameter: TTMSFNCBloxUMLParameter;
+  member: string;
 begin
-  for p in AType.GetDeclaredProperties do
-  begin
-    if p.PropertyType.IsInstance then
-      Continue;
-    attribute := ABlock.Attributes.Add;
-    attribute.Name := p.Name;
-    attribute.TypeName := p.PropertyType.Name;
-    attribute.Visibility := UMLVisibility(p.Visibility);
-  end;
-  for m in AType.GetDeclaredMethods do
-  begin
-    operation := ABlock.Operations.Add;
-    operation.Name := m.Name;
-    if Assigned(m.ReturnType) then
-      operation.ReturnType := m.ReturnType.Name;
-    operation.Visibility := UMLVisibility(m.Visibility);
-    for prm in m.GetParameters do
-    begin
-      parameter := operation.Parameters.Add;
-      parameter.Name := prm.Name;
-      parameter.ParamType := prm.ParamType.Name;
-    end;
-  end;
+  Result := TTMSFNCBloxUMLClassBlock.Create;
+  Result.UMLClassName := AName;
+  for member in AAttributes do
+    Result.Attributes.Add.MemberText := member;
+  Result.Operations.Add.MemberText := AOperation;
+  Result.FontSize := ClassFontSize;
+  Blox.Blox.Add(Result);
+  Result.Left := ACenter - Result.Width / 2;
+  Result.Top := ATop;
 end;
 
-procedure TForm1.AddLines(ABlock: TTMSFNCBloxUMLClassBlock; AType: TRttiType);
-var
-  p: TRttiProperty;
-  item: TRttiType;
-  ancestor: TTMSFNCBloxUMLClassBlock;
-  g: TTMSFNCBloxUMLGenericLine;
-  a: TTMSFNCBloxUMLBaseAssociation;
+procedure TForm1.AddLine(ALine: TTMSFNCBloxUMLBaseAssociation; ASource, ATarget: TTMSFNCBloxUMLClassBlock;
+  ASourcePoint, ATargetPoint: Integer; const ASourceCount, ATargetCount: string);
 begin
-  ancestor := FindClassBlock(AType.BaseType.Name);
-  if Assigned(ancestor) then
-  begin
-    g := TTMSFNCBloxUMLGenericLine.Create;
-    g.LineType := ultGeneralize;
-    AddLine(g, ancestor, ABlock);
-  end;
-  for p in AType.GetDeclaredProperties do
-  begin
-    item := ListItemType(p.PropertyType);
-    if Assigned(item) then
-    begin
-      a := TTMSFNCBloxUMLComposition.Create;
-      a.TargetMultiplicity := '*';
-    end
-    else if p.PropertyType.IsInstance then
-    begin
-      item := p.PropertyType;
-      a := TTMSFNCBloxUMLAssociation.Create;
-      a.SourceMultiplicity := '*';
-      a.TargetMultiplicity := '1';
-    end
-    else
-      Continue;
-    a.SourceEndName := '';
-    a.TargetEndName := p.Name;
-    AddLine(a, ABlock, FindClassBlock(item.Name));
-  end;
-end;
-
-procedure TForm1.AddLine(ALine: TTMSFNCBloxLine; ASource, ATarget: TTMSFNCBloxUMLClassBlock);
-begin
-  ALine.LineStyle := lsSideLine;
-  ALine.SourceLinkPoint.AnchorLink := ASource.LinkPoints[lpClassBottom];
-  ALine.TargetLinkPoint.AnchorLink := ATarget.LinkPoints[lpClassTop];
+  ALine.Routing := lrOrthogonal;
+  ALine.SourceLinkPoint.AnchorLink := ASource.LinkPoints[ASourcePoint];
+  ALine.TargetLinkPoint.AnchorLink := ATarget.LinkPoints[ATargetPoint];
   Blox.Blox.Add(ALine);
-end;
-
-function TForm1.FindClassBlock(const AName: string): TTMSFNCBloxUMLClassBlock;
-var
-  I: Integer;
-begin
-  Result := nil;
-  for I := 0 to Blox.Blox.BlockCount - 1 do
-    if (Blox.Blox.Blocks[I] as TTMSFNCBloxUMLClassBlock).UMLClassName = AName then
-      Exit(TTMSFNCBloxUMLClassBlock(Blox.Blox.Blocks[I]));
+  ALine.SourceEndName := '';
+  ALine.TargetEndName := '';
+  ALine.SourceMultiplicity := ASourceCount;
+  ALine.TargetMultiplicity := ATargetCount;
 end;
 
 function TForm1.SelectedClass: TTMSFNCBloxUMLClassBlock;
@@ -306,191 +176,92 @@ begin
     Result := TTMSFNCBloxUMLClassBlock(Blox.Presenter.Selecteds[0]);
 end;
 
+{ the selected class in the settings }
 procedure TForm1.BloxSelectionChange(Sender: TObject);
-begin
-  ShowClass(0);
-end;
-
-{ the selected class in the panel: the list holds the attributes first, then the operations }
-procedure TForm1.ShowClass(AMember: Integer);
 var
-  b: TTMSFNCBloxUMLClassBlock;
-  I: Integer;
+  c: TTMSFNCBloxUMLClassBlock;
 begin
-  b := SelectedClass;
+  c := SelectedClass;
+  NameEdit.Enabled := Assigned(c);
+  AttributesCheck.Enabled := Assigned(c);
+  OperationsCheck.Enabled := Assigned(c);
+  AddButton.Enabled := Assigned(c);
+  if not Assigned(c) then
+  begin
+    SetLabelText(ClassCaption, sSelectClass);
+    Exit;
+  end;
+  SetLabelText(ClassCaption, c.UMLClassName);
   FShowing := True;
   try
-    ClassEdit.Text := '';
-    MemberList.Items.Clear;
-    if Assigned(b) then
-    begin
-      ClassEdit.Text := b.UMLClassName;
-      for I := 0 to b.Attributes.Count - 1 do
-        MemberList.Items.Add(b.Attributes[I].Name + ': ' + b.Attributes[I].TypeName);
-      for I := 0 to b.Operations.Count - 1 do
-        MemberList.Items.Add(b.Operations[I].Name + '()');
-    end;
-    if AMember < MemberList.Items.Count then
-      MemberList.ItemIndex := AMember;
+    NameEdit.Text := c.UMLClassName;
+    SetOn(AttributesCheck, c.ShowAttributes);
+    SetOn(OperationsCheck, c.ShowOperations);
   finally
     FShowing := False;
   end;
-  ClassEdit.Enabled := Assigned(b);
-  AddButton.Enabled := Assigned(b);
-  MemberListChange(MemberList);
+  ShowLastAction(Format(sSelected, [c.UMLClassName]));
 end;
 
-procedure TForm1.MemberListChange(Sender: TObject);
+procedure TForm1.NameEditChange(Sender: TObject);
 var
-  b: TTMSFNCBloxUMLClassBlock;
-  I: Integer;
+  c: TTMSFNCBloxUMLClassBlock;
 begin
-  if FShowing then
+  c := SelectedClass;
+  if FShowing or not Assigned(c) then
     Exit;
-  b := SelectedClass;
-  I := MemberList.ItemIndex;
-  ChangeButton.Enabled := Assigned(b) and (I >= 0);
-  RemoveButton.Enabled := ChangeButton.Enabled;
-  { a member is changed as what it is; its kind is chosen when it is added }
-  if not ChangeButton.Enabled then
+  c.UMLClassName := NameEdit.Text;
+  Blox.Presenter.PushUndoStack(sUndoName);
+  SetLabelText(ClassCaption, NameEdit.Text);
+  ShowLastAction(Format(sRenamed, [NameEdit.Text]));
+end;
+
+procedure TForm1.SectionChange(Sender: TObject);
+var
+  c: TTMSFNCBloxUMLClassBlock;
+begin
+  c := SelectedClass;
+  if FShowing or not Assigned(c) then
     Exit;
-  if I < b.Attributes.Count then
-  begin
-    KindCombo.ItemIndex := KindAttribute;
-    VisibilityCombo.ItemIndex := Ord(b.Attributes[I].Visibility);
-    MemberEdit.Text := b.Attributes[I].Name;
-    TypeEdit.Text := b.Attributes[I].TypeName;
-  end
+  c.ShowAttributes := IsOn(AttributesCheck);
+  c.ShowOperations := IsOn(OperationsCheck);
+  Blox.Presenter.PushUndoStack(sUndoName);
+  if Sender = AttributesCheck then
+    ShowLastAction(Format(sAttributes, [c.UMLClassName, ShownText(c.ShowAttributes)]))
   else
-  begin
-    Dec(I, b.Attributes.Count);
-    KindCombo.ItemIndex := KindAttribute + 1;
-    VisibilityCombo.ItemIndex := Ord(b.Operations[I].Visibility);
-    MemberEdit.Text := b.Operations[I].Name;
-    TypeEdit.Text := b.Operations[I].ReturnType;
-  end;
-end;
-
-procedure TForm1.ClassEditChange(Sender: TObject);
-var
-  b: TTMSFNCBloxUMLClassBlock;
-begin
-  b := SelectedClass;
-  if not FShowing and Assigned(b) then
-    b.UMLClassName := ClassEdit.Text;
+    ShowLastAction(Format(sOperations, [c.UMLClassName, ShownText(c.ShowOperations)]));
 end;
 
 procedure TForm1.AddButtonClick(Sender: TObject);
 var
-  b: TTMSFNCBloxUMLClassBlock;
+  c: TTMSFNCBloxUMLClassBlock;
 begin
-  if MemberEdit.Text = '' then
+  if Trim(AttributeEdit.Text) = '' then
   begin
-    ShowLastAction(sNoName);
+    ShowLastAction(sNoAttribute);
     Exit;
   end;
-  b := SelectedClass;
-  if KindCombo.ItemIndex = KindAttribute then
-  begin
-    WriteAttribute(b.Attributes.Add);
-    MemberDone(b, sMemberAdded, b.Attributes.Count - 1);
-  end
-  else
-  begin
-    WriteOperation(b.Operations.Add);
-    MemberDone(b, sMemberAdded, b.Attributes.Count + b.Operations.Count - 1);
-  end;
+  c := SelectedClass;
+  c.Attributes.Add.MemberText := AttributeEdit.Text;
+  Blox.Presenter.PushUndoStack(sUndoName);
+  ShowLastAction(Format(sAdded, [c.UMLClassName, AttributeEdit.Text]));
 end;
 
-procedure TForm1.ChangeButtonClick(Sender: TObject);
+{ the text of a check box is a label, which follows the colours of the theme }
+procedure TForm1.CheckLabelClick(Sender: TObject);
 var
-  b: TTMSFNCBloxUMLClassBlock;
-  I: Integer;
+  check: TCheckBox;
 begin
-  b := SelectedClass;
-  I := MemberList.ItemIndex;
-  if I < b.Attributes.Count then
-    WriteAttribute(b.Attributes[I])
-  else
-    WriteOperation(b.Operations[I - b.Attributes.Count]);
-  MemberDone(b, sMemberChanged, I);
+  check := FindComponent(StringReplace(TComponent(Sender).Name, 'Label', 'Check', [])) as TCheckBox;
+  if check.Enabled then
+    SetOn(check, not IsOn(check));
 end;
 
-procedure TForm1.RemoveButtonClick(Sender: TObject);
-var
-  b: TTMSFNCBloxUMLClassBlock;
-  I: Integer;
+procedure TForm1.ThemeChanged(Sender: TObject);
 begin
-  b := SelectedClass;
-  I := MemberList.ItemIndex;
-  if I < b.Attributes.Count then
-    b.Attributes.Delete(I)
-  else
-    b.Operations.Delete(I - b.Attributes.Count);
-  MemberDone(b, sMemberRemoved, 0);
-end;
-
-{ the controls of the panel written to an attribute or an operation }
-procedure TForm1.WriteAttribute(AAttribute: TTMSFNCBloxUMLAttribute);
-begin
-  AAttribute.Name := MemberEdit.Text;
-  AAttribute.TypeName := TypeEdit.Text;
-  AAttribute.Visibility := TTMSFNCBloxUMLVisibility(VisibilityCombo.ItemIndex);
-end;
-
-procedure TForm1.WriteOperation(AOperation: TTMSFNCBloxUMLOperation);
-begin
-  AOperation.Name := MemberEdit.Text;
-  AOperation.ReturnType := TypeEdit.Text;
-  AOperation.Visibility := TTMSFNCBloxUMLVisibility(VisibilityCombo.ItemIndex);
-end;
-
-{ a change in code is an undo step once it is pushed }
-procedure TForm1.MemberDone(ABlock: TTMSFNCBloxUMLClassBlock; const AMessage: string; AMember: Integer);
-begin
-  Blox.Presenter.PushUndoStack(UndoMember);
-  ShowLastAction(Format(AMessage, [ABlock.UMLClassName, MemberEdit.Text]));
-  ShowClass(AMember);
-end;
-
-{ the line the user draws from a link point of a class }
-procedure TForm1.LineComboChange(Sender: TObject);
-begin
-  Blox.Presenter.ConnectionLineId := LineIds[LineCombo.ItemIndex];
-end;
-
-procedure TForm1.FillButtonClick(Sender: TObject);
-begin
-  FillFromRtti;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-end;
-
-procedure TForm1.NewClassButtonClick(Sender: TObject);
-var
-  b: TTMSFNCBloxUMLClassBlock;
-begin
-  b := TTMSFNCBloxUMLClassBlock.Create;
-  b.UMLClassName := sNewClass;
-  b.Left := NewClassPos;
-  b.Top := NewClassPos;
-  Blox.Blox.Add(b);
-  Blox.Presenter.PushUndoStack(sNewClass);
-  Blox.Presenter.UnselectAll;
-  Blox.Presenter.AddSelected(b);
-  ShowLastAction(sClassAdded);
-end;
-
-procedure TForm1.LayoutButtonClick(Sender: TObject);
-begin
-  Blox.ApplyLayout;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-  ShowLastAction(sLaidOut);
-end;
-
-procedure TForm1.EditorButtonClick(Sender: TObject);
-begin
-  if BloxEditor.Execute = mrOk then
-    ShowClass(0);
+  inherited;
+  ColorTexts([ClassCaption, AttributesLabel, OperationsLabel]);
+  ColorTexts([NameLabel, AddLabel], True);
 end;
 
 end.
