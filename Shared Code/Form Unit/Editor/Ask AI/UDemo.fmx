@@ -224,6 +224,9 @@ inherited Form1: TForm1
       Look = lkModern
       TopRuler.Visible = False
       LeftRuler.Visible = False
+      OnModified = BloxModified
+      OnAfterUndo = BloxModified
+      OnAfterRedo = BloxModified
     end
   end
   object DiagramAI: TTMSFNCBloxAI

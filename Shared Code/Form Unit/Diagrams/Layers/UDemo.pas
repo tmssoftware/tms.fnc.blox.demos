@@ -215,12 +215,8 @@ end;
 
 { the text beside a check box switches it too }
 procedure TForm1.CheckLabelClick(Sender: TObject);
-var
-  check: TCheckBox;
 begin
-  check := FindComponent(StringReplace(TComponent(Sender).Name, 'Label', 'Check', [])) as TCheckBox;
-  SetOn(check, not IsOn(check));
-  LayerCheckChange(check);
+  LayerCheckChange(ToggleCheck(Sender));
 end;
 
 procedure TForm1.ShapeLayerComboChange(Sender: TObject);

@@ -11,19 +11,20 @@ uses
   {$IFDEF VCL}
   System.SysUtils, System.Types, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCTheme, VCL.TMSFNCLooks,
-  VCL.TMSFNCBloxControl, VCL.TMSFNCBloxCoreBlock,
+  VCL.TMSFNCBloxControl, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxShapesFlowChart,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
   FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes,
   FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxCoreBlock,
+  FMX.TMSFNCBloxShapesFlowChart,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Types, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCLooks,
-  WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxCoreBlock,
+  WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxShapesFlowChart,
   {$ENDIF}
   UDemoFrame;
 
@@ -46,7 +47,9 @@ type
     procedure LookComboChange(Sender: TObject);
     procedure OwnColorChange(Sender: TObject);
     procedure CheckLabelClick(Sender: TObject);
+    procedure BloxUndoRedo(Sender: TObject);
   private
+    procedure ColorDecision(ABlox: TTMSFNCBloxControl);
     procedure ShowSettings;
   protected
     procedure ThemeChanged(Sender: TObject); override;
@@ -76,7 +79,6 @@ const
   LookModern = 2;
   LookNames: array[LookBoth..LookModern] of string = ('lkModern', 'lkClassic', 'lkModern');
   { the shapes of the flowchart template: the decision, and the one selected at the start }
-  OwnColorShape = 2;
   SelectedShape = 4;
   ColumnGap = 12;
   CodeLines = 'ThemeManager.Theme := ''%s'';' + sLineBreak + 'Blox.Look := %s;' + sLineBreak + 'Shape.FillColor := %s';
@@ -89,10 +91,34 @@ resourcestring
   sOwnColor = 'The decision has a color of its own';
   sThemeColor = 'The decision has the theme colors';
 
-procedure ColorShape(AShape: TTMSFNCBloxBlock; AFill, AText: TTMSFNCGraphicsColor);
+{ a color that is the default of the shape follows the theme, any other color stays }
+procedure TForm1.ColorDecision(ABlox: TTMSFNCBloxControl);
+var
+  I: Integer;
+  b: TTMSFNCBloxBlock;
 begin
-  AShape.FillColor := AFill;
-  AShape.TextColor := AText;
+  for I := 0 to ABlox.Blox.BlockCount - 1 do
+  begin
+    b := ABlox.Blox.Blocks[I];
+    if not (b is TTMSFNCBloxFlowDecisionBlock) then
+      Continue;
+    if IsOn(OwnColorCheck) then
+    begin
+      b.FillColor := gcGold;
+      b.TextColor := gcMidnightblue;
+    end
+    else
+    begin
+      b.FillColor := gcWhite;
+      b.TextColor := gcBlack;
+    end;
+  end;
+end;
+
+{ an undo brings a shape back with the colors it had then }
+procedure TForm1.BloxUndoRedo(Sender: TObject);
+begin
+  ColorDecision(Sender as TTMSFNCBloxControl);
 end;
 
 procedure TForm1.FormCreate(Sender: TObject);
@@ -104,6 +130,8 @@ begin
   ClassicBlox.Presenter.AddSelected(ClassicBlox.Blox.Blocks[SelectedShape]);
   ModernBlox.Presenter.AddSelected(ModernBlox.Blox.Blocks[SelectedShape]);
   OwnColorChange(OwnColorCheck);
+  ClassicBlox.Presenter.ClearUndoStack;
+  ModernBlox.Presenter.ClearUndoStack;
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
@@ -131,25 +159,14 @@ begin
   ShowLastAction(Format(sLook, [LookCombo.Items[LookCombo.ItemIndex]]));
 end;
 
-{ a color that is the default of the shape follows the theme, any other color stays }
 procedure TForm1.OwnColorChange(Sender: TObject);
-var
-  fill, text: TTMSFNCGraphicsColor;
 begin
+  ColorDecision(ClassicBlox);
+  ColorDecision(ModernBlox);
   if IsOn(OwnColorCheck) then
-  begin
-    fill := gcGold;
-    text := gcMidnightblue;
-    ShowLastAction(sOwnColor);
-  end
+    ShowLastAction(sOwnColor)
   else
-  begin
-    fill := gcWhite;
-    text := gcBlack;
     ShowLastAction(sThemeColor);
-  end;
-  ColorShape(ClassicBlox.Blox.Blocks[OwnColorShape], fill, text);
-  ColorShape(ModernBlox.Blox.Blocks[OwnColorShape], fill, text);
   ShowSettings;
 end;
 

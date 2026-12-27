@@ -473,6 +473,8 @@ inherited Form1: TForm1
         LeftRuler.Visible = False
         SnapGrid.Visible = False
         TopRuler.Visible = False
+        OnAfterUndo = BloxUndoRedo
+        OnAfterRedo = BloxUndoRedo
       end
       object Navigator: TTMSFNCBloxNavigator
         Left = 620

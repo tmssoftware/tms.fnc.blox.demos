@@ -39,6 +39,7 @@ type
     Blox: TTMSFNCBloxControl;
     procedure FormCreate(Sender: TObject);
     procedure LibraryCheckChange(Sender: TObject);
+    procedure BloxUndoRedo(Sender: TObject);
     procedure ThemeColorsCheckChange(Sender: TObject);
     procedure CheckLabelClick(Sender: TObject);
     procedure ZoomComboChange(Sender: TObject);
@@ -175,6 +176,12 @@ begin
   end;
 end;
 
+{ an undo brings a shape back with the colors it had then }
+procedure TForm1.BloxUndoRedo(Sender: TObject);
+begin
+  ColorShapes;
+end;
+
 procedure TForm1.LibraryCheckChange(Sender: TObject);
 begin
   ShapeLibrary.Visible := IsOn(LibraryCheck);
@@ -192,10 +199,7 @@ end;
 { the text beside a check box switches it too }
 procedure TForm1.CheckLabelClick(Sender: TObject);
 begin
-  if Sender = LibraryLabel then
-    SetOn(LibraryCheck, not IsOn(LibraryCheck))
-  else
-    SetOn(ThemeColorsCheck, not IsOn(ThemeColorsCheck));
+  ToggleCheck(Sender);
 end;
 
 procedure TForm1.ZoomComboChange(Sender: TObject);

@@ -250,7 +250,7 @@ begin
   start := Blox.Blox.FindElement(FStartId);
   if not Assigned(start) then
     Exit;
-  if KeepCheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} then
+  if IsOn(KeepCheck) then
     start.Restrictions := [crNoDelete]
   else
     start.Restrictions := [];
@@ -258,7 +258,7 @@ end;
 
 procedure TForm1.KeepLabelClick(Sender: TObject);
 begin
-  KeepCheck.{$IFDEF FMX}IsChecked := not KeepCheck.IsChecked{$ELSE}Checked := not KeepCheck.Checked{$ENDIF};
+  SetOn(KeepCheck, not IsOn(KeepCheck));
   KeepStart(Sender);
 end;
 

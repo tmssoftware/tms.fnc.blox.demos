@@ -69,6 +69,7 @@ type
     procedure BloxRegisterElements(Sender: TObject);
     procedure BloxElementsChange(Sender: TObject; Element: TTMSFNCBloxElement);
     procedure BloxModified(Sender: TObject);
+    procedure BloxUndoRedo(Sender: TObject);
     procedure RemoveButtonClick(Sender: TObject);
     procedure AddButtonClick(Sender: TObject);
     procedure SetProportions(Sender: TObject);
@@ -224,8 +225,7 @@ begin
   SetProportions(nil);
   Blox.Presenter.ClearUndoStack;
   Blox.Presenter.ZoomToFit;
-  RemoveButton.Enabled := APanels > 1;
-  AddButton.Enabled := APanels < MaxPanels;
+  ShowPower;
   ShowLastAction(Format(sPanels, [APanels]));
 end;
 
@@ -239,7 +239,7 @@ begin
       Inc(Result);
 end;
 
-{ the text of the converter: the power of the panels in the diagram, also after a copy or a delete by the user }
+{ the text of the converter and the buttons: the panels in the diagram, also after a copy or a delete by the user }
 procedure TForm1.ShowPower;
 var
   I: Integer;
@@ -248,6 +248,8 @@ var
 begin
   if csDestroying in ComponentState then
     Exit;
+  RemoveButton.Enabled := PanelCount > 1;
+  AddButton.Enabled := PanelCount < MaxPanels;
   power := Format(sConverter, [PanelCount * PanelPower]);
   for I := 0 to Blox.Blox.BlockCount - 1 do
   begin
@@ -278,13 +280,20 @@ begin
   BuildField(Max(Min(PanelCount - 1, MaxPanels), 1));
 end;
 
-{ off: a picture can be stretched. An undo and a redo can bring back a shape with the other setting }
+{ an undo and a redo can bring back a shape with the other setting, and the converter with the power it had then }
+procedure TForm1.BloxUndoRedo(Sender: TObject);
+begin
+  SetProportions(Sender);
+  ShowPower;
+end;
+
+{ off: a picture can be stretched }
 procedure TForm1.SetProportions(Sender: TObject);
 var
   I: Integer;
 begin
   for I := 0 to Blox.Blox.BlockCount - 1 do
-    if RatioCheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} then
+    if IsOn(RatioCheck) then
       Blox.Blox.Blocks[I].Restrictions := [crKeepRatio]
     else
       Blox.Blox.Blocks[I].Restrictions := [];
@@ -292,7 +301,7 @@ end;
 
 procedure TForm1.RatioLabelClick(Sender: TObject);
 begin
-  RatioCheck.{$IFDEF FMX}IsChecked := not RatioCheck.IsChecked{$ELSE}Checked := not RatioCheck.Checked{$ENDIF};
+  SetOn(RatioCheck, not IsOn(RatioCheck));
   SetProportions(Sender);
 end;
 

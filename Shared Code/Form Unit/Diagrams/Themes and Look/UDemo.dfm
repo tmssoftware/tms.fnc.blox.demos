@@ -178,6 +178,8 @@ inherited Form1: TForm1
         LeftRuler.Visible = False
         SnapGrid.Visible = False
         TopRuler.Visible = False
+        OnAfterUndo = BloxUndoRedo
+        OnAfterRedo = BloxUndoRedo
       end
     end
     object ModernBox: TPanel
@@ -218,6 +220,8 @@ inherited Form1: TForm1
         LeftRuler.Visible = False
         SnapGrid.Visible = False
         TopRuler.Visible = False
+        OnAfterUndo = BloxUndoRedo
+        OnAfterRedo = BloxUndoRedo
       end
     end
   end

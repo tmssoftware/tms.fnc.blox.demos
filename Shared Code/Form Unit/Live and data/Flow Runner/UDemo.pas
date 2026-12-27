@@ -279,12 +279,12 @@ end;
 
 procedure TForm1.VisitedCheckChange(Sender: TObject);
 begin
-  FlowRunner.ShowVisited := VisitedCheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
+  FlowRunner.ShowVisited := IsOn(VisitedCheck);
 end;
 
 procedure TForm1.VisitedLabelClick(Sender: TObject);
 begin
-  VisitedCheck.{$IFDEF FMX}IsChecked := not VisitedCheck.IsChecked{$ELSE}Checked := not VisitedCheck.Checked{$ENDIF};
+  SetOn(VisitedCheck, not IsOn(VisitedCheck));
   VisitedCheckChange(Sender);
 end;
 

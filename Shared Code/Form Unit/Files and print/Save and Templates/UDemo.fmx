@@ -467,6 +467,8 @@ inherited Form1: TForm1
       TopRuler.Visible = False
       LeftRuler.Visible = False
       OnModified = BloxModified
+      OnAfterUndo = BloxModified
+      OnAfterRedo = BloxModified
     end
   end
 end

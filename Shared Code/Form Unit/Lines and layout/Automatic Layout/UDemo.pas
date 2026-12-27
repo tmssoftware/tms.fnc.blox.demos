@@ -83,9 +83,10 @@ const
   KindNames: array[0..2] of string = ('blkTree', 'blkLayered', 'blkOrgChart');
   Directions: array[0..3] of TTMSFNCBloxLayoutDirection = (ldDown, ldRight, ldUp, ldLeft);
   DirectionNames: array[0..3] of string = ('ldDown', 'ldRight', 'ldUp', 'ldLeft');
+  { the layout starts where the shapes are: some room before the diagram }
+  Origin = 30;
   ShapeWidth = 110;
   ShapeHeight = 44;
-  FitMargin = 24;
   CodeLines = 'Blox.Layout.Kind := %s;' + sLineBreak + 'Blox.Layout.Direction := %s;' + sLineBreak +
     'Blox.Layout.RouteAfterLayout := %s;' + sLineBreak + 'Blox.ApplyLayout;';
 
@@ -105,7 +106,7 @@ end;
 
 procedure TForm1.FormResize(Sender: TObject);
 begin
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
 end;
 
 { a shape and the line from its parent; the layout gives both their place }
@@ -115,7 +116,7 @@ var
   line: TTMSFNCBloxLine;
 begin
   Result := AClass.Create as TTMSFNCBloxBlock;
-  Result.SetBounds(0, 0, ShapeWidth, ShapeHeight);
+  Result.SetBounds(Origin, Origin, ShapeWidth, ShapeHeight);
   Result.Text := AText;
   Blox.Blox.Add(Result);
   if not Assigned(AParent) then
@@ -180,7 +181,7 @@ end;
 procedure TForm1.LayOutDiagram;
 begin
   Blox.ApplyLayout;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
   ShowLastAction(Format(sLaidOut, [Blox.Blox.BlockCount]));
 end;
 
@@ -213,14 +214,14 @@ begin
     Blox.EndUpdate;
   end;
   Blox.Presenter.PushUndoStack(sMix);
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
   ShowLastAction(sMixed);
 end;
 
 { the text of a check box is a label, which follows the colours of the theme }
 procedure TForm1.CheckLabelClick(Sender: TObject);
 begin
-  RouteCheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := not IsOn(RouteCheck);
+  SetOn(RouteCheck, not IsOn(RouteCheck));
   {$IFDEF WEBLIB}
   { on WEB a change in code gives no event }
   SettingChange(RouteCheck);

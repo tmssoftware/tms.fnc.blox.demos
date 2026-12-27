@@ -89,6 +89,7 @@ type
     procedure ActualSizeButtonClick(Sender: TObject);
     procedure EditorButtonClick(Sender: TObject);
     procedure LayoutComboChange(Sender: TObject);
+    procedure BloxUndoRedo(Sender: TObject);
   private
     procedure ShowTab(ATab: Integer);
     procedure ShowRunState;
@@ -230,10 +231,11 @@ end;
 { the text beside a check box switches it too }
 procedure TForm1.CheckLabelClick(Sender: TObject);
 begin
+  { on WEB a change in code gives no event }
   if Sender = OverviewLabel then
-    SetOn(OverviewCheck, not IsOn(OverviewCheck))
+    OverviewCheckChange(ToggleCheck(Sender))
   else
-    SetOn(ThemeColorsCheck, not IsOn(ThemeColorsCheck));
+    ThemeColorsCheckChange(ToggleCheck(Sender));
 end;
 
 { colors of their own stay under every theme; white and black, the defaults, take the colors of the theme }
@@ -266,6 +268,13 @@ end;
 procedure TForm1.ThemeColorsCheckChange(Sender: TObject);
 begin
   ColorOrderFlow;
+end;
+
+{ an undo brings a shape back with the colors it had then }
+procedure TForm1.BloxUndoRedo(Sender: TObject);
+begin
+  if LiveBox.Visible then
+    ColorOrderFlow;
 end;
 
 procedure TForm1.ShowRunState;

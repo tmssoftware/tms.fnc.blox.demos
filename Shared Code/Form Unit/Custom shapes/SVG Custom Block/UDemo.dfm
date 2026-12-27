@@ -156,8 +156,8 @@ inherited Form1: TForm1
       OnElementInsert = BloxElementsChange
       OnElementRemove = BloxElementsChange
       OnModified = BloxModified
-      OnAfterUndo = SetProportions
-      OnAfterRedo = SetProportions
+      OnAfterUndo = BloxUndoRedo
+      OnAfterRedo = BloxUndoRedo
     end
     inherited CodeCard: TPanel
       inherited CodeText: TLabel

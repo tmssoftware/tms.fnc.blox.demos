@@ -285,7 +285,7 @@ end;
 procedure TBloxStudioStartForm.SaveRecent;
 begin
   ForceDirectories(ExtractFilePath(RecentFile));
-  FRecent.SaveToFile(RecentFile);
+  FRecent.SaveToFile(RecentFile, TEncoding.UTF8);
   ShowRecent;
 end;
 

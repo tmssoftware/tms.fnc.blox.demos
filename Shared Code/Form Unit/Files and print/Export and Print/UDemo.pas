@@ -144,7 +144,7 @@ begin
     s := Format(sOnePage, [paper, direction])
   else
     s := Format(sPages, [pages, paper, direction]);
-  PagesLabel.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := s;
+  SetLabelText(PagesLabel, s);
   ShowCode(Format(sCode, [PaperSizeNames[PaperCombo.ItemIndex], DirectionNames[DirectionCombo.ItemIndex],
     ScalingNames[SizeCombo.ItemIndex]]));
   Preview.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};

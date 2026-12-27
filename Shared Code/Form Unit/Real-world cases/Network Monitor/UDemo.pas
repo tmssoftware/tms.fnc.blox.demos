@@ -90,12 +90,15 @@ type
     { the ids of the devices in AlarmList: a device can be deleted or replaced by the editor at any time }
     FAlarmIds: TStringList;
     FFilling: Boolean;
+    { the live values ran when the editor opened }
+    FLive: Boolean;
     procedure BuildNetwork;
     function LayerButton(ASite: Integer): TDemoButton;
     procedure ShowLayer(ASite: Integer; AShow: Boolean);
     procedure MeasureLoad;
     procedure ChangeStatus;
     procedure FillAlarms;
+    procedure EditorClosed(AValue: TModalResult);
   protected
     procedure ThemeChanged(Sender: TObject); override;
   public
@@ -150,9 +153,7 @@ resourcestring
   sDown = 'down';
   sOnline = 'online again';
   sSelected = '%s is selected and in view';
-  {$IFNDEF WEBLIB}
   sEdited = 'The diagram editor wrote its changes back.';
-  {$ENDIF}
 
 procedure SetButtonText(AButton: TDemoButton; const AText: string);
 begin
@@ -568,34 +569,33 @@ begin
   end;
 end;
 
-{ OK in the editor writes a new diagram back: the live values start again and the layer buttons read its layers }
 procedure TForm1.EditButtonClick(Sender: TObject);
-{$IFNDEF WEBLIB}
+begin
+  FLive := LiveTimer.Enabled;
+  LiveTimer.Enabled := False;
+  {$IFDEF WEBLIB}
+  BloxEditor.Execute(@EditorClosed);
+  {$ELSE}
+  EditorClosed(BloxEditor.Execute);
+  {$ENDIF}
+end;
+
+{ OK in the editor writes a new diagram back: the live values start again and the layer buttons read its layers }
+procedure TForm1.EditorClosed(AValue: TModalResult);
 var
-  live: Boolean;
   I: Integer;
   layer: TTMSFNCBloxLayer;
-{$ENDIF}
 begin
-  {$IFDEF WEBLIB}
-  BloxEditor.Execute;
-  {$ELSE}
-  live := LiveTimer.Enabled;
-  LiveTimer.Enabled := False;
-  try
-    if BloxEditor.Execute <> mrOk then
-      Exit;
-    for I := Low(Sites) to High(Sites) do
-    begin
-      layer := Blox.Blox.Layers.FindByName(Sites[I]);
-      ShowLayer(I, Assigned(layer) and layer.Visible);
-    end;
-    FillAlarms;
-    ShowLastAction(sEdited);
-  finally
-    LiveTimer.Enabled := live;
+  LiveTimer.Enabled := FLive;
+  if AValue <> mrOk then
+    Exit;
+  for I := Low(Sites) to High(Sites) do
+  begin
+    layer := Blox.Blox.Layers.FindByName(Sites[I]);
+    ShowLayer(I, Assigned(layer) and layer.Visible);
   end;
-  {$ENDIF}
+  FillAlarms;
+  ShowLastAction(sEdited);
 end;
 
 end.

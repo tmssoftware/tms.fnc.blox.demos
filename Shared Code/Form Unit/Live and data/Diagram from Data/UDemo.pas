@@ -61,6 +61,9 @@ type
     procedure AddButtonClick(Sender: TObject);
     procedure DeleteButtonClick(Sender: TObject);
     procedure RecordsListClick(Sender: TObject);
+    {$IFDEF FMX}
+    procedure RecordsListItemClick(const Sender: TCustomListBox; const Item: TListBoxItem);
+    {$ENDIF}
     procedure BloxElementClick(Sender: TObject; Element: TTMSFNCBloxElement);
     procedure AdapterFieldsToElement(Sender: TObject; ADataSet: TDataSet; AElement: TTMSFNCBloxElement);
     procedure AdapterAfterUpdateDiagram(Sender: TObject);
@@ -119,7 +122,7 @@ end;
 procedure TForm1.FormResize(Sender: TObject);
 begin
   if Visible then
-    Blox.Presenter.ZoomMoveToFit(FitMargin);
+    Blox.Presenter.ZoomToFit;
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
@@ -173,7 +176,7 @@ procedure TForm1.AdapterFieldsToElement(Sender: TObject; ADataSet: TDataSet; AEl
 begin
   AElement.StringData := ADataSet.FieldByName('Id').AsString;
   AElement.Restrictions := [crNoResize, crNoRotation, crNoDelete, crNoClipboard];
-  if Adapter.DataOptions.ColorField = '' then
+  if (Adapter.DataOptions.ColorField = '') or (ADataSet.FieldByName(Adapter.DataOptions.ColorField).AsString = '') then
     AElement.TextCells[0].FontColor := gcBlack
   else
     AElement.TextCells[0].FontColor := gcWhite;
@@ -186,6 +189,7 @@ begin
   for I := 0 to Blox.Blox.ElementCount - 1 do
     if Blox.Blox.Elements[I] is TTMSFNCBloxLine then
       (Blox.Blox.Elements[I] as TTMSFNCBloxLine).Restrictions := [crNoSelect];
+  { the undo history starts again with the new diagram: here the shapes may move to fit }
   if Visible then
     Blox.Presenter.ZoomMoveToFit(FitMargin);
 end;
@@ -226,20 +230,30 @@ begin
   Blox.Presenter.UnselectAll;
   if People.IsEmpty then
     Exit;
-  RecordsList.ItemIndex := People.RecNo - 1;
   b := Adapter.FindBlock(People.FieldByName('Id').AsString);
   if Assigned(b) then
     Blox.Presenter.AddSelected(b);
+  RecordsList.ItemIndex := People.RecNo - 1;
 end;
 
 procedure TForm1.RecordsListClick(Sender: TObject);
 begin
-  if (RecordsList.ItemIndex < 0) or (RecordsList.ItemIndex = People.RecNo - 1) then
+  { the current record again: its shape can have lost the selection }
+  if (RecordsList.ItemIndex < 0)
+    or ((RecordsList.ItemIndex = People.RecNo - 1) and (Blox.Presenter.SelectedCount > 0)) then
     Exit;
   People.RecNo := RecordsList.ItemIndex + 1;
   ShowCurrent;
   ShowLastAction(Format(sSelected, [People.FieldByName('Name').AsString]));
 end;
+
+{$IFDEF FMX}
+{ a click on the row that is current already is no change of the list }
+procedure TForm1.RecordsListItemClick(const Sender: TCustomListBox; const Item: TListBoxItem);
+begin
+  RecordsListClick(Sender);
+end;
+{$ENDIF}
 
 procedure TForm1.BloxElementClick(Sender: TObject; Element: TTMSFNCBloxElement);
 begin

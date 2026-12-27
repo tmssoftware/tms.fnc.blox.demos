@@ -118,6 +118,10 @@ type
     procedure ColorCards(const ACards: array of TDemoCard);
     { the same colours for a list box in a card; the demo calls it again after it filled the list }
     procedure ColorList(AList: TListBox);
+    { a click on the text of a check box switches it: the texts are labels, which follow the colours of the theme. The
+      label of ExtraCheck has the name ExtraLabel. On WEB a change in code gives no event: the demo does what its
+      check box does with the result }
+    function ToggleCheck(ALabel: TObject): TCheckBox;
   public
     destructor Destroy; override;
     { the line at the bottom of the settings: what the user did last }
@@ -436,6 +440,13 @@ begin
   {$ELSE}
   ALabel.Caption := AText;
   {$ENDIF}
+end;
+
+function TDemoFrameForm.ToggleCheck(ALabel: TObject): TCheckBox;
+begin
+  Result := FindComponent(StringReplace(TComponent(ALabel).Name, 'Label', 'Check', [])) as TCheckBox;
+  if Result.Enabled then
+    SetOn(Result, not IsOn(Result));
 end;
 
 procedure TDemoFrameForm.ShowLastAction(const AText: string);

@@ -73,6 +73,7 @@ type
     procedure BloxSelectionChange(Sender: TObject);
     procedure LineChange(Sender: TObject);
     procedure RuleChange(Sender: TObject);
+    procedure BloxUndoRedo(Sender: TObject);
     procedure CheckLabelClick(Sender: TObject);
   private
     { the settings are being filled: their events change nothing }
@@ -82,6 +83,7 @@ type
     procedure BuildDiagram;
     function PointRule(AElement: TTMSFNCBloxElement; APoint: Integer): TTMSFNCBloxLinkConstraint;
     procedure SetRules(AElement: TTMSFNCBloxElement);
+    procedure SetAllRules;
     function SelectedLine: TTMSFNCBloxLine;
     procedure ShowSettings;
   protected
@@ -221,13 +223,25 @@ begin
         AElement.LinkPoints[I].LinkConstraint := lcAll;
 end;
 
-procedure TForm1.RuleChange(Sender: TObject);
+procedure TForm1.SetAllRules;
 var
   I: Integer;
 begin
-  TWire.NeedsBothEnds := IsOn(EndsCheck);
   for I := 0 to Blox.Blox.ElementCount - 1 do
     SetRules(Blox.Blox.Elements[I]);
+end;
+
+{ a shape that an undo moves back is read again, without its rules }
+procedure TForm1.BloxUndoRedo(Sender: TObject);
+begin
+  SetAllRules;
+  BloxSelectionChange(Sender);
+end;
+
+procedure TForm1.RuleChange(Sender: TObject);
+begin
+  TWire.NeedsBothEnds := IsOn(EndsCheck);
+  SetAllRules;
   Blox.Presenter.Redraw;
   RuleNote.Visible := IsOn(OutputCheck);
   ShowSettings;
@@ -341,8 +355,7 @@ procedure TForm1.CheckLabelClick(Sender: TObject);
 var
   check: TCheckBox;
 begin
-  check := FindComponent(StringReplace(TComponent(Sender).Name, 'Label', 'Check', [])) as TCheckBox;
-  check.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := not IsOn(check);
+  check := ToggleCheck(Sender);
   {$IFDEF WEBLIB}
   { on WEB a change in code gives no event }
   RuleChange(check);

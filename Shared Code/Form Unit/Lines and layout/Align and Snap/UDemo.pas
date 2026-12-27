@@ -171,8 +171,7 @@ procedure TForm1.CheckLabelClick(Sender: TObject);
 var
   check: TCheckBox;
 begin
-  check := FindComponent(StringReplace(TComponent(Sender).Name, 'Label', 'Check', [])) as TCheckBox;
-  check.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := not IsOn(check);
+  check := ToggleCheck(Sender);
   {$IFDEF WEBLIB}
   { on WEB a change in code gives no event }
   SnapChange(check);

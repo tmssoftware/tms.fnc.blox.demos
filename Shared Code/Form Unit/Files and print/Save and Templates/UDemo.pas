@@ -108,7 +108,6 @@ const
   FileFilter = 'Blox diagram (*.blox)|*.blox';
   { the file name the save dialog starts with }
   FirstFileName = 'orders.blox';
-  FitMargin = 24;
   ThumbMargin = 8;
 
 resourcestring
@@ -153,11 +152,11 @@ procedure TForm1.FormResize(Sender: TObject);
 var
   I: Integer;
 begin
-  { a small picture shows its template in full, the diagram has more room around it }
+  { a small picture is never edited: its shapes may move to fill it }
   for I := 0 to ComponentCount - 1 do
     if (Components[I] is TTMSFNCBloxControl) and (Components[I] <> Blox) then
       TTMSFNCBloxControl(Components[I]).Presenter.ZoomMoveToFit(ThumbMargin);
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
@@ -203,7 +202,7 @@ procedure TForm1.NewFrom(ATemplate: TTMSFNCBloxDiagramTemplate);
 begin
   TTMSFNCBloxDiagramTemplates.Build(Blox.Blox, ATemplate);
   Blox.Presenter.ClearUndoStack;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
   FTemplate := Ord(ATemplate);
   FFileName := '';
   FChanged := False;
@@ -216,17 +215,13 @@ end;
 { a diagram with changes is only replaced when the user says so }
 function TForm1.MayReplace: Boolean;
 begin
-  Result := not FChanged or not AskCheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} or
+  Result := not FChanged or not IsOn(AskCheck) or
     (TTMSFNCUtils.Message(sReplace, TMsgDlgType.mtConfirmation, [TMsgDlgBtn.mbOK, TMsgDlgBtn.mbCancel], 0) = mrOk);
 end;
 
 procedure TForm1.AskLabelClick(Sender: TObject);
 begin
-  {$IFDEF FMX}
-  AskCheck.IsChecked := not AskCheck.IsChecked;
-  {$ELSE}
-  AskCheck.Checked := not AskCheck.Checked;
-  {$ENDIF}
+  SetOn(AskCheck, not IsOn(AskCheck));
 end;
 
 { ---- the file ---- }
@@ -276,7 +271,7 @@ end;
 
 procedure TForm1.DiagramLoaded(const AFileName: string);
 begin
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
   FTemplate := NoTemplate;
   FFileName := AFileName;
   FChanged := False;
@@ -304,8 +299,8 @@ begin
   shapes := Blox.Blox.BlockCount;
   { DiagramData is the diagram as SaveToFile writes it }
   kilobytes := (Length(Blox.DiagramData) + 1023) div 1024;
-  FileText.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := name + sLineBreak +
-    Format(sContents, [shapes, Blox.Blox.ElementCount - shapes, kilobytes]);
+  SetLabelText(FileText, name + sLineBreak +
+    Format(sContents, [shapes, Blox.Blox.ElementCount - shapes, kilobytes]));
 end;
 
 end.

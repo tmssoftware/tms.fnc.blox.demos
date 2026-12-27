@@ -183,7 +183,6 @@ begin
   ShadowCheck.Enabled := e.IsBlock;
   CenterShape;
   ApplyLook;
-  Blox.Presenter.ClearUndoStack;
   SetLabelText(ShapeCaption, ARegistered.Caption);
   ShowLastAction(Format(sSelected, [ARegistered.Caption]));
 end;
@@ -198,6 +197,8 @@ begin
   r := Blox.Blox.Elements[0].ElementRect;
   Blox.Blox.Elements[0].MovePosition((area.Left + area.Right - r.Left - r.Right) / 2,
     (area.Top + area.Bottom - r.Top - r.Bottom) / 2);
+  { an undo stays with what the user did after this }
+  Blox.Presenter.ClearUndoStack;
 end;
 
 { the settings to the shape, and as lines of code }
@@ -239,6 +240,7 @@ begin
   if IsOn(ShadowCheck) and ShadowCheck.Enabled then
     code := code + sLineBreak + 'Shape.Shadow.Visible := True; Shape.Shadow.Color := gcDarkgray;';
   e.Redraw;
+  Blox.Presenter.ClearUndoStack;
   ShowCode(code);
 end;
 

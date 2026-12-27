@@ -227,6 +227,7 @@ inherited Form1: TForm1
         StyleLookup = 'transparentlistboxstyle'
         TabOrder = 1
         OnChange = RecordsListClick
+        OnItemClick = RecordsListItemClick
       end
     end
     object Blox: TTMSFNCBloxControl

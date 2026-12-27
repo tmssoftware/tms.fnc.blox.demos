@@ -359,8 +359,8 @@ inherited Form1: TForm1
       OnElementInsert = BloxElementInsert
       OnElementPainted = BloxElementPainted
       OnSelectionChange = BloxSelectionChange
-      OnAfterUndo = BloxSelectionChange
-      OnAfterRedo = BloxSelectionChange
+      OnAfterUndo = BloxUndoRedo
+      OnAfterRedo = BloxUndoRedo
     end
   end
 end

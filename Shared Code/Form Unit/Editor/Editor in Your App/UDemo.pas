@@ -97,7 +97,6 @@ const
   AllPagesCode = 'TMSFNCBloxEditorAllPages';
   PageNames: array[TTMSFNCBloxEditorPage] of string = ('bepShape', 'bepText', 'bepLine', 'bepArrange', 'bepLayers',
     'bepPage', 'bepMembers');
-  FitMargin = 24;
 
 resourcestring
   sCode = 'BloxEditor.Pages := %s;' + sLineBreak + 'BloxEditor.Options := %s;' + sLineBreak + 'BloxEditor.Execute;';
@@ -109,13 +108,13 @@ procedure TForm1.FormCreate(Sender: TObject);
 begin
   TTMSFNCBloxDiagramTemplates.Build(Blox.Blox, dtFlowchart);
   Blox.Presenter.ClearUndoStack;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
   ChoiceComboChange(nil);
 end;
 
 procedure TForm1.FormResize(Sender: TObject);
 begin
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
@@ -187,12 +186,8 @@ end;
 
 { the text of a check box is a label, which follows the colours of the theme }
 procedure TForm1.CheckLabelClick(Sender: TObject);
-var
-  check: TCheckBox;
 begin
-  check := FindComponent(StringReplace(TComponent(Sender).Name, 'Label', 'Check', [])) as TCheckBox;
-  SetOn(check, not IsOn(check));
-  CheckChange(check);
+  CheckChange(ToggleCheck(Sender));
 end;
 
 { the code of the Pages and Options of the editor }

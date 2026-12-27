@@ -9,7 +9,8 @@ interface
 
 uses
   System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.DialogService.Sync,
-  Data.DB, Datasnap.DBClient, {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} FMX.TMSFNCEditorsTools, FMX.TMSFNCBloxTemplates, FMX.TMSFNCBloxLayout, FMX.TMSFNCBloxEditor;
+  Data.DB, Datasnap.DBClient, {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} FMX.TMSFNCEditorsTools,
+  FMX.TMSFNCBloxTemplates, FMX.TMSFNCBloxLayout, FMX.TMSFNCBloxEditor;
 
 type
   TBloxStudioDiagramClosed = procedure(const AFileName: string) of object;

@@ -234,12 +234,8 @@ end;
 
 { the text of a check box is a label, which follows the colours of the theme }
 procedure TForm1.CheckLabelClick(Sender: TObject);
-var
-  check: TCheckBox;
 begin
-  check := FindComponent(StringReplace(TComponent(Sender).Name, 'Label', 'Check', [])) as TCheckBox;
-  if check.Enabled then
-    SetOn(check, not IsOn(check));
+  ToggleCheck(Sender);
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);

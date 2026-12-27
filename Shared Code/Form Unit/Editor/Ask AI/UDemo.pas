@@ -55,6 +55,7 @@ type
     procedure AcceptButtonClick(Sender: TObject);
     procedure SkipButtonClick(Sender: TObject);
     procedure UndoButtonClick(Sender: TObject);
+    procedure BloxModified(Sender: TObject);
     procedure DiagramAIStatusChanged(Sender: TObject);
   private
     procedure BuildOrderFlow;
@@ -93,7 +94,6 @@ const
   lpBottom = 1;
   lpLeft = 2;
   lpRight = 3;
-  FitMargin = 24;
 
 resourcestring
   sYes = 'Yes';
@@ -118,7 +118,7 @@ end;
 
 procedure TForm1.FormResize(Sender: TObject);
 begin
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
@@ -157,12 +157,12 @@ var
 begin
   Blox.BeginUpdate;
   try
-    order := AddStep(TTMSFNCBloxFlowTerminalBlock, 'order', 'Order in', 0, 0);
-    check := AddStep(TTMSFNCBloxFlowActionBlock, 'check', 'Check stock', 0, 110);
-    stock := AddStep(TTMSFNCBloxFlowDecisionBlock, 'stock', 'In stock?', 0, 220);
-    parts := AddStep(TTMSFNCBloxFlowActionBlock, KeyParts, 'Order parts', 220, 220);
-    ship := AddStep(TTMSFNCBloxFlowActionBlock, KeyShip, 'Ship order', 0, 330);
-    done := AddStep(TTMSFNCBloxFlowTerminalBlock, 'done', 'Done', 0, 440);
+    order := AddStep(TTMSFNCBloxFlowTerminalBlock, 'order', 'Order in', 30, 30);
+    check := AddStep(TTMSFNCBloxFlowActionBlock, 'check', 'Check stock', 30, 140);
+    stock := AddStep(TTMSFNCBloxFlowDecisionBlock, 'stock', 'In stock?', 30, 250);
+    parts := AddStep(TTMSFNCBloxFlowActionBlock, KeyParts, 'Order parts', 250, 250);
+    ship := AddStep(TTMSFNCBloxFlowActionBlock, KeyShip, 'Ship order', 30, 360);
+    done := AddStep(TTMSFNCBloxFlowTerminalBlock, 'done', 'Done', 30, 470);
     AddFlow(order, check, lpBottom, lpTop);
     AddFlow(check, stock, lpBottom, lpTop);
     AddFlow(stock, ship, lpBottom, lpTop, sYes);
@@ -172,7 +172,7 @@ begin
     Blox.EndUpdate;
   end;
   Blox.Presenter.ClearUndoStack;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
 end;
 
 { ---- without a model ---- }
@@ -188,7 +188,7 @@ procedure TForm1.TidyButtonClick(Sender: TObject);
 begin
   ShowCode(sTidyCode);
   DiagramAI.TidyDiagram;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
   ShowLastAction(sTidied);
 end;
 
@@ -220,7 +220,7 @@ begin
   if DiagramAI.ProposeChange(change) then
   begin
     DiagramAI.BeginPreview;
-    Blox.Presenter.ZoomMoveToFit(FitMargin);
+    Blox.Presenter.ZoomToFit;
     ShowLastAction(sProposed);
   end;
 end;
@@ -228,22 +228,33 @@ end;
 procedure TForm1.AcceptButtonClick(Sender: TObject);
 begin
   DiagramAI.AcceptProposal;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
-  ShowLastAction(sAccepted);
+  Blox.Presenter.ZoomToFit;
+  { a diagram that changed during the preview drops the proposal: the answer says so }
+  if DiagramAI.CanUndoChange then
+    ShowLastAction(sAccepted);
 end;
 
 procedure TForm1.SkipButtonClick(Sender: TObject);
 begin
   DiagramAI.SkipProposal;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  Blox.Presenter.ZoomToFit;
   ShowLastAction(sSkipped);
 end;
 
 procedure TForm1.UndoButtonClick(Sender: TObject);
 begin
-  DiagramAI.Undo;
-  Blox.Presenter.ZoomMoveToFit(FitMargin);
+  if not DiagramAI.Undo then
+    Exit;
+  Blox.Presenter.ZoomToFit;
   ShowLastAction(sUndone);
+end;
+
+{ the undo button takes back the last accepted change, until the diagram changes after it }
+procedure TForm1.BloxModified(Sender: TObject);
+begin
+  if csDestroying in ComponentState then
+    Exit;
+  UndoButton.Enabled := not DiagramAI.ChangeProposed and DiagramAI.CanUndoChange;
 end;
 
 { every answer, proposal and failure comes here }
@@ -258,10 +269,10 @@ begin
     text := text + sLineBreak + sLineBreak + DiagramAI.Change.PlanText
   else if DiagramAI.StatusDetail <> '' then
     text := text + sLineBreak + sLineBreak + DiagramAI.StatusDetail;
-  AnswerText.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := text;
+  SetLabelText(AnswerText, text);
   AcceptButton.Enabled := proposed;
   SkipButton.Enabled := proposed;
-  UndoButton.Enabled := not proposed and DiagramAI.CanUndoChange;
+  BloxModified(Blox);
 end;
 
 end.
