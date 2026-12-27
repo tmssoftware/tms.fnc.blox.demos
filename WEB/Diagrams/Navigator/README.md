@@ -11,5 +11,7 @@ A release pipeline of six stages, larger than the window, with an overview that 
 ## Same family: Diagrams
 
 - [Flowchart](../../../FMX/Diagrams/Flowchart/README.md)
+- [Layout and Export](../Layout%20and%20Export/README.md)
+- [Shape Gallery](../Shape%20Gallery/README.md)
 
 Frameworks: FMX, VCL, WEB
