@@ -1,0 +1,298 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Align and Snap'
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Lines and layout'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Align and Snap'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Line up and spread the selection; guides and a grid help while you drag.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 260.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    object SelectionCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Selection'
+    end
+    object AlignRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object LeftButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Left'
+        OnClick = AlignButtonClick
+      end
+      object CenterButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 80.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Center'
+        Tag = 1
+        OnClick = AlignButtonClick
+      end
+      object RightButton: TButton
+        Align = Client
+        Position.X = 160.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Right'
+        Tag = 2
+        OnClick = AlignButtonClick
+      end
+    end
+    object SpreadButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Spread evenly'
+      OnClick = SpreadButtonClick
+    end
+    object DragCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 128.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'While dragging'
+    end
+    object GuidesRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 158.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object GuidesCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 22.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = SnapChange
+      end
+      object GuidesLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Margins.Left = 6.000000000000000000
+        Position.X = 28.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 204.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Guides'
+        OnClick = CheckLabelClick
+      end
+    end
+    object GridRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 190.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object GridCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 22.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = SnapChange
+      end
+      object GridLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Margins.Left = 6.000000000000000000
+        Position.X = 28.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 204.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Snap to the grid'
+        OnClick = CheckLabelClick
+      end
+    end
+    object RulersRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 222.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object RulersCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 22.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        OnChange = SnapChange
+      end
+      object RulersLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Margins.Left = 6.000000000000000000
+        Position.X = 28.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 204.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Rulers'
+        OnClick = CheckLabelClick
+      end
+    end
+    object SizeLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 254.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Grid size'
+    end
+    object SizeCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        '10'
+        '20'
+        '40')
+      ItemIndex = 1
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 278.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      OnChange = SnapChange
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'Blox.Arrange.AlignSelection(aaLeft);'#13#10'Blox.Arrange.DistributeSelection(adVertical);'#13#10'Blox.Interaction.ShowGuides := True;'#13#10'Blox.SnapGrid.Active := True;'
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      SnapGrid.SizeX = 20.000000000000000000
+      SnapGrid.SizeY = 20.000000000000000000
+      SnapGrid.SnapToRuler = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+      Interaction.ShowGuides = True
+    end
+  end
+end
