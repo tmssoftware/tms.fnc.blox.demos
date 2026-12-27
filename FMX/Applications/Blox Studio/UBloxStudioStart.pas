@@ -1,7 +1,7 @@
 unit UBloxStudioStart;
 
-{ The start page of Blox Studio: a new diagram from a template, or a recent one, each in a window of its own. The
-  page is built from the editor parts of TMS FNC Core, so it looks like the diagram windows it opens. The recent
+{ The start page of Blox Studio: a new diagram from a template (each with a small picture of it), from records, or a
+  recent one, each in a window of its own. The page is built from the editor parts of TMS FNC Core, so it looks like the diagram windows it opens. The recent
   diagrams are kept in "TMS Blox Studio\recent.txt" in the application data folder of the user.
   The theme manager gives the application its theme, light or dark as the system. The editor parts of the page
   take their colours when they are built, so the page is built again when the theme changes; a diagram window
@@ -11,9 +11,9 @@ interface
 
 uses
   System.SysUtils, System.Classes, System.Types, System.UITypes, System.IOUtils, FMX.Types, FMX.Controls, FMX.Forms,
-  FMX.Dialogs, FMX.Layouts, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme,
+  FMX.Dialogs, FMX.Layouts, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCTheme, FMX.TMSFNCLooks,
   FMX.TMSFNCEditorsTools, FMX.TMSFNCEditorButton, FMX.TMSFNCEditorPanel, FMX.TMSFNCEditorListView,
-  FMX.TMSFNCBloxTemplates, UBloxStudioDiagram;
+  FMX.TMSFNCBloxControl, FMX.TMSFNCBloxTemplates, UBloxStudioDiagram;
 
 type
   TBloxStudioStartForm = class(TForm)
@@ -26,6 +26,8 @@ type
     FChrome: TTMSFNCEditorChrome;
     FBody: TTMSFNCEditorScrollBody;
     FTemplates: array[TTMSFNCBloxDiagramTemplate] of TTMSFNCEditorButton;
+    FPictures: array[TTMSFNCBloxDiagramTemplate] of TTMSFNCBloxControl;
+    FFromData: TTMSFNCEditorButton;
     FOpen: TTMSFNCEditorButton;
     FRecentList: TTMSFNCEditorList;
     FRecent: TStringList;
@@ -41,7 +43,9 @@ type
     procedure ThemeChanged(Sender: TObject);
     function NewWindow: TBloxStudioDiagramForm;
     function WindowOf(const AFileName: string): TBloxStudioDiagramForm;
+    function NewPicture(ATemplate: TTMSFNCBloxDiagramTemplate): TTMSFNCBloxControl;
     procedure DoTemplateClick(Sender: TObject);
+    procedure DoFromDataClick(Sender: TObject);
     procedure DoOpenClick(Sender: TObject);
     procedure DoRecentOpen(Sender: TObject; AIndex: Integer; AItem: TTMSFNCEditorListItem; X, Y: Single);
     procedure DoDiagramClosed(const AFileName: string);
@@ -58,6 +62,8 @@ const
   RecentCount = 10;
   TileWidth = 216;
   TileHeight = 40;
+  PictureHeight = 110;
+  PictureMargin = 12;
   ListHeight = 200;
   { the recent diagrams, in a folder of the application data of the user }
   StudioFolder = 'TMS Blox Studio';
@@ -69,6 +75,8 @@ resourcestring
   sNewDiagram = 'New diagram';
   sRecentDiagrams = 'Recent diagrams';
   sEmptyDiagram = 'Empty diagram';
+  sFromData = 'From records';
+  sFromDataHint = 'An org chart of the sample employees: the Data pane shows which field is what';
   sOpenDiagram = 'Open a diagram...';
   sNotOpened = '%s could not be opened: %s';
   sDiagramFilter = 'Diagrams (*.blox)|*.blox';
@@ -116,7 +124,16 @@ begin
     b.OnClick := DoTemplateClick;
     TTMSFNCEditorTools.SetEditorSecondaryButtonAppearance(b);
     FTemplates[t] := b;
+    FPictures[t] := NewPicture(t);
   end;
+
+  FFromData := TTMSFNCEditorButton.Create(FPage);
+  FFromData.Parent := FBody.Sections[0];
+  FFromData.Text := sFromData;
+  FFromData.Hint := sFromDataHint;
+  FFromData.ShowHint := True;
+  FFromData.OnClick := DoFromDataClick;
+  TTMSFNCEditorTools.SetEditorSecondaryButtonAppearance(FFromData);
 
   FOpen := TTMSFNCEditorButton.Create(FPage);
   FOpen.Parent := FBody.Sections[1];
@@ -137,6 +154,25 @@ begin
   LayoutPage;
 end;
 
+{ the template in a diagram of its own, only to look at: a click on it is a click on its button }
+function TBloxStudioStartForm.NewPicture(ATemplate: TTMSFNCBloxDiagramTemplate): TTMSFNCBloxControl;
+var
+  cover: TLayout;
+begin
+  Result := TTMSFNCBloxControl.Create(FPage);
+  Result.Parent := FBody.Sections[0];
+  Result.Look := lkModern;
+  Result.SnapGrid.Visible := False;
+  TTMSFNCBloxDiagramTemplates.Build(Result.Blox, ATemplate);
+  cover := TLayout.Create(FPage);
+  cover.Parent := Result;
+  cover.Align := TAlignLayout.Contents;
+  cover.HitTest := True;
+  cover.Cursor := crHandPoint;
+  cover.Tag := Ord(ATemplate);
+  cover.OnClick := DoTemplateClick;
+end;
+
 procedure TBloxStudioStartForm.FormDestroy(Sender: TObject);
 begin
   TTMSFNCTheme.RemoveChangeListener(ThemeChanged);
@@ -155,10 +191,10 @@ begin
     end);
 end;
 
-{ three template tiles a row; the Open button and the recent diagrams under it }
+{ three template tiles a row, a picture above its button; From records under them; the Open button and the recent diagrams under it }
 procedure TBloxStudioStartForm.LayoutPage;
 var
-  s: Single;
+  s, x, y: Single;
   t: TTMSFNCBloxDiagramTemplate;
   I: Integer;
 begin
@@ -166,10 +202,16 @@ begin
   I := 0;
   for t := Low(TTMSFNCBloxDiagramTemplate) to High(TTMSFNCBloxDiagramTemplate) do
   begin
-    TTMSFNCEditorTools.PlaceEditorControl(FTemplates[t], s, TTMSFNCEditorTools.Padding + (I mod 3) * (TileWidth + TTMSFNCEditorTools.Gap),
-      TTMSFNCEditorTools.Padding + (I div 3) * (TileHeight + TTMSFNCEditorTools.Gap), TileWidth, TileHeight);
+    x := TTMSFNCEditorTools.Padding + (I mod 3) * (TileWidth + TTMSFNCEditorTools.Gap);
+    y := TTMSFNCEditorTools.Padding + (I div 3) * (PictureHeight + TileHeight + TTMSFNCEditorTools.Gap);
+    TTMSFNCEditorTools.PlaceEditorControl(FPictures[t], s, x, y, TileWidth, PictureHeight);
+    TTMSFNCEditorTools.PlaceEditorControl(FTemplates[t], s, x, y + PictureHeight, TileWidth, TileHeight);
+    if t <> dtEmpty then
+      FPictures[t].Presenter.ZoomMoveToFit(PictureMargin);
     Inc(I);
   end;
+  y := TTMSFNCEditorTools.Padding + ((I + 2) div 3) * (PictureHeight + TileHeight + TTMSFNCEditorTools.Gap);
+  TTMSFNCEditorTools.PlaceEditorControl(FFromData, s, TTMSFNCEditorTools.Padding, y, TileWidth, TileHeight);
   TTMSFNCEditorTools.PlaceEditorControl(FOpen, s, TTMSFNCEditorTools.Padding, TTMSFNCEditorTools.Padding, TileWidth, TTMSFNCEditorTools.ControlHeight);
   TTMSFNCEditorTools.PlaceEditorControl(FRecentList, s, TTMSFNCEditorTools.Padding,
     TTMSFNCEditorTools.Padding + TTMSFNCEditorTools.ControlHeight + TTMSFNCEditorTools.Gap, 3 * TileWidth + 2 * TTMSFNCEditorTools.Gap, ListHeight);
@@ -276,6 +318,15 @@ var
 begin
   f := NewWindow;
   f.NewDiagram(TTMSFNCBloxDiagramTemplate(TComponent(Sender).Tag));
+  f.Show;
+end;
+
+procedure TBloxStudioStartForm.DoFromDataClick(Sender: TObject);
+var
+  f: TBloxStudioDiagramForm;
+begin
+  f := NewWindow;
+  f.BuildFromData;
   f.Show;
 end;
 

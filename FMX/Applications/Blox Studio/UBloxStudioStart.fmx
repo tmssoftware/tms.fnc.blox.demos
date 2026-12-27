@@ -2,7 +2,7 @@ object BloxStudioStartForm: TBloxStudioStartForm
   Left = 0
   Top = 0
   Caption = 'TMS FNC Blox Studio'
-  ClientHeight = 560
+  ClientHeight = 760
   ClientWidth = 760
   Position = ScreenCenter
   FormFactor.Width = 320

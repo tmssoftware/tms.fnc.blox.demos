@@ -2,28 +2,34 @@ unit UBloxStudioDiagram;
 
 { One diagram of Blox Studio: the diagram editor window of TMS FNC Blox (TTMSFNCBloxEditorWindow) on a form of its
   own, without a control, so New, Open and Save work on files. A changed diagram is not lost: closing the window, New
-  and Open ask to save it first (Yes saves, No discards, Cancel keeps the window as it is). }
+  and Open ask to save it first (Yes saves, No discards, Cancel keeps the window as it is).
+  The Data pane of the window builds a diagram from records: the form gives it a data source with sample employees. }
 
 interface
 
 uses
   System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.DialogService.Sync,
-  FMX.TMSFNCEditorsTools, FMX.TMSFNCBloxTemplates, FMX.TMSFNCBloxEditor;
+  Data.DB, Datasnap.DBClient, {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} FMX.TMSFNCEditorsTools, FMX.TMSFNCBloxTemplates, FMX.TMSFNCBloxLayout, FMX.TMSFNCBloxEditor;
 
 type
   TBloxStudioDiagramClosed = procedure(const AFileName: string) of object;
 
   TBloxStudioDiagramForm = class(TForm)
+    Employees: TClientDataSet;
+    EmployeesSource: TDataSource;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
   private
     FWindow: TTMSFNCBloxEditorWindow;
     FOnClosed: TBloxStudioDiagramClosed;
+    procedure FillEmployees;
     procedure DoReplaceDiagram(Sender: TObject; var AAllow: Boolean);
   public
     constructor Create(AOwner: TComponent); override;
     procedure NewDiagram(ATemplate: TTMSFNCBloxDiagramTemplate);
     procedure OpenFile(const AFileName: string);
+    { an org chart of the sample employees, with the Data pane open }
+    procedure BuildFromData;
     { asks to save a changed diagram: True when the window may go on (saved or discarded), False on Cancel }
     function SaveChanges: Boolean;
     property Window: TTMSFNCBloxEditorWindow read FWindow;
@@ -50,8 +56,35 @@ begin
   FWindow.Init(nil);
   FWindow.BuildOn(Self);
   FWindow.OnReplaceDiagram := DoReplaceDiagram;
+  FillEmployees;
+  FWindow.Data.AddSource(EmployeesSource);
   TTMSFNCEditorTools.FitEditorFormToWorkArea(Self);
   FWindow.Layout;
+end;
+
+procedure TBloxStudioDiagramForm.FillEmployees;
+begin
+  Employees.FieldDefs.Add('Id', ftInteger);
+  Employees.FieldDefs.Add('ManagerId', ftInteger);
+  Employees.FieldDefs.Add('Name', ftString, 40);
+  Employees.FieldDefs.Add('Color', ftString, 20);
+  Employees.CreateDataSet;
+  Employees.AppendRecord([1, nil, 'Director', '#4F6BED']);
+  Employees.AppendRecord([2, 1, 'Sales', '#13A10E']);
+  Employees.AppendRecord([3, 1, 'Production', '#CA5010']);
+  Employees.AppendRecord([4, 1, 'Finance', '#8764B8']);
+  Employees.AppendRecord([5, 2, 'Domestic', '#13A10E']);
+  Employees.AppendRecord([6, 2, 'Export', '#13A10E']);
+  Employees.AppendRecord([7, 3, 'Workshop', '#CA5010']);
+  Employees.AppendRecord([8, 3, 'Warehouse', '#CA5010']);
+end;
+
+procedure TBloxStudioDiagramForm.BuildFromData;
+begin
+  FWindow.Mode := bemData;
+  FWindow.Diagram.Layout.Kind := blkOrgChart;
+  FWindow.RunFieldAction(bfDataBuild, 0);
+  FWindow.Diagram.Presenter.ZoomMoveToFit(FitMargin);
 end;
 
 procedure TBloxStudioDiagramForm.NewDiagram(ATemplate: TTMSFNCBloxDiagramTemplate);
