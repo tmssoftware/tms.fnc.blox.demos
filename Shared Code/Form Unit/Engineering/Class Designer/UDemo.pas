@@ -66,7 +66,7 @@ type
     { the panel is being filled: its edits change nothing }
     FShowing: Boolean;
     function SelectedClass: TTMSFNCBloxUMLClassBlock;
-    function FindClassBlock(AType: TRttiType): TTMSFNCBloxUMLClassBlock;
+    function FindClassBlock(const AName: string): TTMSFNCBloxUMLClassBlock;
     procedure AddLine(ALine: TTMSFNCBloxLine; ASource, ATarget: TTMSFNCBloxUMLClassBlock);
     procedure AddMembers(ABlock: TTMSFNCBloxUMLClassBlock; AType: TRttiType);
     procedure AddLines(ABlock: TTMSFNCBloxUMLClassBlock; AType: TRttiType);
@@ -192,7 +192,7 @@ begin
         Blox.Blox.Add(b);
       end;
       for c in Classes do
-        AddLines(FindClassBlock(ctx.GetType(c)), ctx.GetType(c));
+        AddLines(FindClassBlock(c.ClassName), ctx.GetType(c));
     finally
       Blox.EndUpdate;
     end;
@@ -201,6 +201,9 @@ begin
   end;
   Blox.ApplyLayout;
   Blox.Presenter.ClearUndoStack;
+  { the panel starts with a class }
+  Blox.Presenter.AddSelected(FindClassBlock(TEntity.ClassName));
+  ShowClass(0);
   ShowLastAction(Format(sFilled, [Length(Classes)]));
 end;
 
@@ -248,7 +251,7 @@ var
   g: TTMSFNCBloxUMLGenericLine;
   a: TTMSFNCBloxUMLBaseAssociation;
 begin
-  ancestor := FindClassBlock(AType.BaseType);
+  ancestor := FindClassBlock(AType.BaseType.Name);
   if Assigned(ancestor) then
   begin
     g := TTMSFNCBloxUMLGenericLine.Create;
@@ -274,7 +277,7 @@ begin
       Continue;
     a.SourceEndName := '';
     a.TargetEndName := p.Name;
-    AddLine(a, ABlock, FindClassBlock(item));
+    AddLine(a, ABlock, FindClassBlock(item.Name));
   end;
 end;
 
@@ -286,15 +289,13 @@ begin
   Blox.Blox.Add(ALine);
 end;
 
-function TForm1.FindClassBlock(AType: TRttiType): TTMSFNCBloxUMLClassBlock;
+function TForm1.FindClassBlock(const AName: string): TTMSFNCBloxUMLClassBlock;
 var
   I: Integer;
 begin
   Result := nil;
-  if not Assigned(AType) then
-    Exit;
   for I := 0 to Blox.Blox.BlockCount - 1 do
-    if (Blox.Blox.Blocks[I] as TTMSFNCBloxUMLClassBlock).UMLClassName = AType.Name then
+    if (Blox.Blox.Blocks[I] as TTMSFNCBloxUMLClassBlock).UMLClassName = AName then
       Exit(TTMSFNCBloxUMLClassBlock(Blox.Blox.Blocks[I]));
 end;
 
