@@ -456,7 +456,8 @@ begin
   try
     area := Blox.Presenter.VisibleArea;
     r := FShape.ElementRect;
-    FShape.MovePosition((area.Left + area.Right - r.Left - r.Right) / 2, (area.Top + area.Bottom - r.Top - r.Bottom) / 2);
+    FShape.MovePosition((area.Left + area.Right - r.Left - r.Right) / 2,
+      (area.Top + area.Bottom - r.Top - r.Bottom) / 2);
   finally
     FUpdating := False;
   end;
