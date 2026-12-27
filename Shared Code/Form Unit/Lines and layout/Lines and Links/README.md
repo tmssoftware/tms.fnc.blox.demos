@@ -2,11 +2,11 @@
 
 [Blox demos](../../../../README.md) / [Lines and layout](../../../../README.md#lines-and-layout) / Lines and Links
 
-The rules of a connection. **Link points**: `LinkConstraint` makes the first link point of a part an input and the second an output, so a wire only starts at an output and only ends at an input; the rules are set in `OnElementInsert`, for new, loaded and pasted parts alike. **Wires**: `TWire` is an own line class with `RequiresConnections` (it cannot end in the open) and orthogonal routing; `ConnectionLineId` makes it the line a drag from a link point draws. **Open ends**: a link point without a wire is marked in the diagram and listed under it; click a line of the list to go to the part. Double-click a part to change its value, rotate it with the button or its handle. "Edit the circuit" opens the diagram editor.
+Shows how a line runs and where it may start and end. Select a line to choose its route, its arrow and the texts at its ends. Drag from a point of a shape to draw a new line: a line starts at a filled point and ends at an open one, and it needs a shape at both ends. Both rules can be turned off.
 
 ## Controls
 
-`TTMSFNCBloxControl`, `TTMSFNCBloxEditor`
+`TTMSFNCBloxControl`
 
 ## Same family: Lines and layout
 
