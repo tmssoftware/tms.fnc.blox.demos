@@ -10,21 +10,21 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxCoreElement,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
+  VCL.TMSFNCTheme, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxCoreElement,
   VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxShapesFlowChart, VCL.TMSFNCBloxPageTabs, VCL.TMSFNCBloxLinkTarget,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
-  FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.Edit, FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
+  FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.Edit,
   FMX.TMSFNCTheme, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock,
   FMX.TMSFNCBloxShapesFlowChart, FMX.TMSFNCBloxPageTabs, FMX.TMSFNCBloxLinkTarget,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls, WEBLib.TMSFNCTypes,
-  WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxCoreElement,
+  SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
+  WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxCoreElement,
   WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxShapesFlowChart, WEBLib.TMSFNCBloxPageTabs,
   WEBLib.TMSFNCBloxLinkTarget, WEBLib.TMSFNCLooks,
   {$ENDIF}

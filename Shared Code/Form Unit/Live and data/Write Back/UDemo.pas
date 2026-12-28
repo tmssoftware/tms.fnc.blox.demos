@@ -11,23 +11,23 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, System.UITypes, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls, Data.DB,
-  Datasnap.DBClient, MidasLib, VCL.TMSFNCTypes, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl,
+  System.SysUtils, System.Classes, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls, Data.DB,
+  Datasnap.DBClient, MidasLib, VCL.TMSFNCTheme, VCL.TMSFNCBloxControl,
   VCL.TMSFNCBloxCoreElement, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLine, VCL.TMSFNCBloxDatabaseAdapter,
   VCL.TMSFNCBloxLayout,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
+  System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
   FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.Edit, Data.DB, Datasnap.DBClient,
-  {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCTheme,
+  {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} FMX.TMSFNCTheme,
   FMX.TMSFNCBloxControl, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLine,
   FMX.TMSFNCBloxDatabaseAdapter, FMX.TMSFNCBloxLayout,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls, DB, WEBLib.CDS,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl,
+  WEBLib.TMSFNCTheme, WEBLib.TMSFNCBloxControl,
   WEBLib.TMSFNCBloxCoreElement, WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLine,
   WEBLib.TMSFNCBloxDatabaseAdapter, WEBLib.TMSFNCBloxLayout, WEBLib.TMSFNCLooks,
   {$ENDIF}
