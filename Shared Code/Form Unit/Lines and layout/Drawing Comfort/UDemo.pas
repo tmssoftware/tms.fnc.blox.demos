@@ -19,8 +19,9 @@ uses
   {$IFDEF FMX}
   System.SysUtils, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
   FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.Edit,
-  FMX.TMSFNCGraphicsTypes, FMX.TMSFNCTheme, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreLine,
-  FMX.TMSFNCBloxShapesFlowChart, FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxCommands, FMX.TMSFNCBloxCoreGroup,
+  FMX.TMSFNCGraphicsTypes, FMX.TMSFNCTheme, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxCoreBlock,
+  FMX.TMSFNCBloxCoreElement, FMX.TMSFNCBloxCoreLine, FMX.TMSFNCBloxShapesFlowChart, FMX.TMSFNCBloxSelector,
+  FMX.TMSFNCBloxCommands, FMX.TMSFNCBloxCoreGroup,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
@@ -177,9 +178,10 @@ begin
   Blox.Interaction.AllowCollapseGroups := IsOn(CollapseCheck);
 end;
 
+{ on WEB a change in code gives no event }
 procedure TForm1.OptionLabelClick(Sender: TObject);
 begin
-  ToggleCheck(Sender);
+  OptionChange(ToggleCheck(Sender));
 end;
 
 procedure TForm1.PainterButtonClick(Sender: TObject);
@@ -197,7 +199,11 @@ begin
     Blox.Presenter.AddSelected(styled);
   end;
   Blox.Presenter.StartFormatPainter;
-  ShowLastAction(sPainting);
+  { an open group has no look to copy }
+  if Blox.FormatPainterActive then
+    ShowLastAction(sPainting)
+  else
+    ShowLastAction(sNoStyled);
 end;
 
 procedure TForm1.GroupButtonClick(Sender: TObject);

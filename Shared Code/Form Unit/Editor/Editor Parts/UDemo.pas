@@ -104,7 +104,8 @@ var
   received, inStock, pack, ship, backorder: TTMSFNCBloxBlock;
   orders: TTMSFNCBloxTableBlock;
 
-  function AddStep(const AText: string; ALeft, ATop, AWidth: Double; AClass: TTMSFNCBloxBlockClass = nil): TTMSFNCBloxBlock;
+  function AddStep(const AText: string; ALeft, ATop, AWidth: Double;
+    AClass: TTMSFNCBloxBlockClass = nil): TTMSFNCBloxBlock;
   begin
     Result := Blox.AddBlock(AText, ALeft, ATop, AWidth, 60, AClass);
     Result.LayerObj := process;

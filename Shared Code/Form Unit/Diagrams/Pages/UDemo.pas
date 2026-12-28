@@ -84,6 +84,8 @@ resourcestring
   sNoLink = 'No link';
   sStart = 'Click a tab; Ctrl+click Delivery to follow its link';
   sShows = 'Page %s shows';
+  { the name of the undo step of a change made here }
+  sUndoName = 'change link';
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
@@ -158,7 +160,6 @@ var
 begin
   e := SelectedShape;
   LinkCombo.Enabled := Assigned(e);
-  FollowButton.Enabled := Assigned(e) and (e.LinkTarget <> '');
   FSyncing := True;
   try
     if Assigned(e) then
@@ -168,6 +169,8 @@ begin
   finally
     FSyncing := False;
   end;
+  { a link leads nowhere once its page has another name or is gone }
+  FollowButton.Enabled := LinkCombo.ItemIndex > 0;
 end;
 
 procedure TForm1.BloxSelectionChange(Sender: TObject);
@@ -192,6 +195,7 @@ begin
     e.LinkTarget := PageLink + LinkCombo.Items[LinkCombo.ItemIndex]
   else
     e.LinkTarget := '';
+  Blox.Presenter.PushUndoStack(sUndoName);
   ShowLink;
 end;
 

@@ -11,7 +11,7 @@ Shows an editor of your own, put together from separate components that are each
 ## Same family: Editor
 
 - [Ask AI](../../../FMX/Editor/Ask%20AI/README.md)
-- [Editor in a Panel](../../../FMX/Editor/Editor%20in%20a%20Panel/README.md)
-- [Editor in Your App](../../../FMX/Editor/Editor%20in%20Your%20App/README.md)
+- [Editor in a Panel](../Editor%20in%20a%20Panel/README.md)
+- [Editor in Your App](../Editor%20in%20Your%20App/README.md)
 
 Frameworks: FMX, VCL, WEB

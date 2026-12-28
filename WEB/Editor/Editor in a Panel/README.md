@@ -11,7 +11,7 @@ Shows the whole diagram editor inside a form of your own, `TTMSFNCBloxEditorPane
 ## Same family: Editor
 
 - [Ask AI](../../../FMX/Editor/Ask%20AI/README.md)
-- [Editor in Your App](../../../FMX/Editor/Editor%20in%20Your%20App/README.md)
-- [Editor Parts](../../../FMX/Editor/Editor%20Parts/README.md)
+- [Editor in Your App](../Editor%20in%20Your%20App/README.md)
+- [Editor Parts](../Editor%20Parts/README.md)
 
 Frameworks: FMX, VCL, WEB

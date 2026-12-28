@@ -53,6 +53,8 @@ type
   private
     { True while the code fills the table combo box }
     FSyncing: Boolean;
+    { the chosen table: its name can change }
+    FTableId: string;
     procedure BuildSchema;
     function TableAt(AIndex: Integer): TTMSFNCBloxTableBlock;
     function Table: TTMSFNCBloxTableBlock;
@@ -86,6 +88,8 @@ resourcestring
   sRemoved = '%s.%s removed';
   sExists = '%s has a column %s already';
   sNoName = 'A column needs a name';
+  { the name of the undo step of a change made here }
+  sUndoName = 'change columns';
   sCode = 'Orders := TTMSFNCBloxTableBlock(Blox.AddBlock(''Orders'', 340, 60, 200, 100, TTMSFNCBloxTableBlock));' +
     sLineBreak + 'Orders.Columns.AddColumn(''%s'', ''%s'', %s);' + sLineBreak +
     'Line := Blox.Connect(Customers, Orders, '''', TTMSFNCBloxOneToManyLine);' + sLineBreak +
@@ -182,23 +186,21 @@ end;
 procedure TForm1.ShowTables;
 var
   I, chosen: Integer;
-  name: string;
 begin
-  name := '';
-  if TableCombo.ItemIndex >= 0 then
-    name := TableCombo.Items[TableCombo.ItemIndex];
   FSyncing := True;
   try
     TableCombo.Items.Clear;
+    chosen := 0;
     I := 0;
     while TableAt(I) <> nil do
     begin
       TableCombo.Items.Add(TableAt(I).Text);
+      if TableAt(I).Id = FTableId then
+        chosen := I;
       Inc(I);
     end;
-    chosen := TableCombo.Items.IndexOf(name);
-    if (chosen < 0) and (TableCombo.Items.Count > 0) then
-      chosen := 0;
+    if I = 0 then
+      chosen := -1;
     TableCombo.ItemIndex := chosen;
   finally
     FSyncing := False;
@@ -217,6 +219,7 @@ begin
   RemoveButton.Enabled := Assigned(chosen) and (chosen.Columns.Count > 0);
   if not Assigned(chosen) then
     Exit;
+  FTableId := chosen.Id;
   for I := 0 to chosen.Columns.Count - 1 do
     ColumnCombo.Items.Add(chosen.Columns[I].Name);
   ColumnCombo.ItemIndex := chosen.Columns.Count - 1;
@@ -277,6 +280,7 @@ begin
   begin
     chosen.Columns.AddColumn(ColumnEdit.Text, TypeCombo.Items[TypeCombo.ItemIndex],
       TTMSFNCBloxColumnKey(KeyCombo.ItemIndex));
+    Blox.Presenter.PushUndoStack(sUndoName);
     ShowColumns;
     ShowColumnCode;
     Blox.Presenter.ZoomToFit;
@@ -294,6 +298,7 @@ begin
     Exit;
   name := chosen.Columns[ColumnCombo.ItemIndex].Name;
   chosen.Columns.Delete(ColumnCombo.ItemIndex);
+  Blox.Presenter.PushUndoStack(sUndoName);
   ShowColumns;
   ShowLastAction(Format(sRemoved, [chosen.Text, name]));
 end;

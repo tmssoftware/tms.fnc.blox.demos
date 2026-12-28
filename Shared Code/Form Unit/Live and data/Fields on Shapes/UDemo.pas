@@ -77,6 +77,8 @@ const
 resourcestring
   sStart = 'Select a person and change a field, or double-click a shape';
   sChanged = 'Fields of %s set';
+  { the name of the undo step of a change made here }
+  sUndoName = 'change fields';
   sCode = 'Shape.TextTemplate := ''%s'';' + sLineBreak + 'Shape.FieldValue[''Name''] := ''%s'';' + sLineBreak +
     'Shape.FieldValue[''Role''] := ''%s'';' + sLineBreak + 'Shape.FieldValue[''Phone''] := ''%s'';';
 
@@ -174,6 +176,7 @@ begin
   e.FieldValue[NameField] := NameEdit.Text;
   e.FieldValue[RoleField] := RoleEdit.Text;
   e.FieldValue[PhoneField] := PhoneEdit.Text;
+  Blox.Presenter.PushUndoStack(sUndoName);
   ShowTemplate;
   ShowLastAction(Format(sChanged, [NameEdit.Text]));
 end;
@@ -187,6 +190,7 @@ begin
   for I := 0 to Blox.Blox.ElementCount - 1 do
     if Blox.Blox.Elements[I].HasField(NameField) then
       Blox.Blox.Elements[I].TextTemplate := Template;
+  Blox.Presenter.PushUndoStack(sUndoName);
   ShowTemplate;
 end;
 

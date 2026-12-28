@@ -154,9 +154,10 @@ begin
   Blox.Interaction.SimplifySmallShapes := IsOn(SimplifyCheck);
 end;
 
+{ on WEB a change in code gives no event }
 procedure TForm1.OptionLabelClick(Sender: TObject);
 begin
-  ToggleCheck(Sender);
+  OptionChange(ToggleCheck(Sender));
 end;
 
 procedure TForm1.SaveButtonClick(Sender: TObject);

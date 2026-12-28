@@ -218,9 +218,10 @@ begin
     Shapes.Filter := '';
 end;
 
+{ on WEB a change in code gives no event }
 procedure TForm1.OnlyLabelClick(Sender: TObject);
 begin
-  ToggleCheck(Sender);
+  OnlyChange(ToggleCheck(Sender));
 end;
 
 end.

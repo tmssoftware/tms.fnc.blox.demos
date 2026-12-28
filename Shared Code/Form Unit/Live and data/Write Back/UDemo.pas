@@ -273,9 +273,10 @@ begin
   Adapter.DataOptions.LinesSetParent := IsOn(LinesCheck);
 end;
 
+{ on WEB a change in code gives no event }
 procedure TForm1.OptionLabelClick(Sender: TObject);
 begin
-  ToggleCheck(Sender);
+  OptionChange(ToggleCheck(Sender));
 end;
 
 { the same change a user makes by typing in the block }
