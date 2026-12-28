@@ -248,13 +248,12 @@ end;
 
 { the text of a check box is a label, which follows the colours of the theme }
 procedure TForm1.CheckLabelClick(Sender: TObject);
-var
-  check: TCheckBox;
 begin
-  check := ToggleCheck(Sender);
   {$IFDEF WEBLIB}
   { on WEB a change in code gives no event }
-  CheckChange(check);
+  CheckChange(ToggleCheck(Sender));
+  {$ELSE}
+  ToggleCheck(Sender);
   {$ENDIF}
 end;
 
