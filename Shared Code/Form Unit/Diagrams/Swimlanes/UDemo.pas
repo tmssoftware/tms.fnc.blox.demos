@@ -31,10 +31,11 @@ uses
   UDemoFrame;
 
 type
-  { a step of the process: the shape it comes from and the one it goes to }
-  TStep = record
-    Source, Target: TTMSFNCBloxBlock;
+  { a line between two shapes, kept while it is drawn anew }
+  TShapeLine = record
+    Source, Target: TTMSFNCBloxElement;
     Text: string;
+    LineClass: TTMSFNCBloxLineClass;
   end;
 
   TForm1 = class(TDemoFrameForm)
@@ -57,16 +58,16 @@ type
     procedure BeforeButtonClick(Sender: TObject);
     procedure AfterButtonClick(Sender: TObject);
     procedure AddButtonClick(Sender: TObject);
+    procedure BloxModified(Sender: TObject);
   private
-    FPool: TTMSFNCBloxSwimlaneBlock;
-    { True while the code fills the lane combo box }
+    { True while the code fills the lane combo box or turns the lanes }
     FSyncing: Boolean;
-    FSteps: array of TStep;
     procedure BuildProcess;
-    procedure ConnectSteps;
+    function Pool: TTMSFNCBloxSwimlaneBlock;
+    procedure Reconnect;
     procedure ShowLanes(ASelected: Integer);
     procedure MoveLane(ADelta: Integer);
-    procedure TurnShapes(AScale: Double);
+    procedure TurnShapes(APool: TTMSFNCBloxSwimlaneBlock; AScale: Double);
   protected
     procedure ThemeChanged(Sender: TObject); override;
   end;
@@ -120,70 +121,111 @@ end;
 { an order: the customer places it, sales checks it, the warehouse ships it }
 procedure TForm1.BuildProcess;
 var
+  lanes: TTMSFNCBloxSwimlaneBlock;
   start, place, check, stock, pack, done: TTMSFNCBloxBlock;
-
-  procedure AddStep(ASource, ATarget: TTMSFNCBloxBlock; const AText: string = '');
-  begin
-    SetLength(FSteps, Length(FSteps) + 1);
-    FSteps[High(FSteps)].Source := ASource;
-    FSteps[High(FSteps)].Target := ATarget;
-    FSteps[High(FSteps)].Text := AText;
-  end;
 
 begin
   Blox.BeginUpdate;
   try
-    FPool := TTMSFNCBloxSwimlaneBlock(Blox.AddBlock('', 20, 20, 760, 3 * LaneSize, TTMSFNCBloxSwimlaneBlock));
-    FPool.Lanes.Clear;
-    FPool.Lanes.AddLane(sCustomer, LaneSize);
-    FPool.Lanes.AddLane(sSales, LaneSize);
-    FPool.Lanes.AddLane(sWarehouse, LaneSize);
+    lanes := TTMSFNCBloxSwimlaneBlock(Blox.AddBlock('', 20, 20, 760, 3 * LaneSize, TTMSFNCBloxSwimlaneBlock));
+    lanes.Lanes.Clear;
+    lanes.Lanes.AddLane(sCustomer, LaneSize);
+    lanes.Lanes.AddLane(sSales, LaneSize);
+    lanes.Lanes.AddLane(sWarehouse, LaneSize);
     start := Blox.AddBlock('', 90, 66, 48, 48, TTMSFNCBloxBPMNStartEvent);
     place := Blox.AddBlock('Place order', 180, 60, 120, 60, TTMSFNCBloxBPMNUserTaskBlock);
     check := Blox.AddBlock('Check order', 280, 200, 120, 60, TTMSFNCBloxBPMNTaskBlock);
     stock := Blox.AddBlock('', 460, 200, 60, 60, TTMSFNCBloxBPMNExclusiveGateway);
     pack := Blox.AddBlock('Pick and pack', 560, 340, 120, 60, TTMSFNCBloxBPMNTaskBlock);
     done := Blox.AddBlock('', 715, 346, 48, 48, TTMSFNCBloxBPMNEndEvent);
-    AddStep(start, place);
-    AddStep(place, check);
-    AddStep(check, stock);
-    AddStep(stock, pack, 'Yes');
-    AddStep(pack, done);
-    ConnectSteps;
+    Blox.Connect(start, place);
+    Blox.Connect(place, check);
+    Blox.Connect(check, stock);
+    Blox.Connect(stock, pack, 'Yes');
+    Blox.Connect(pack, done);
   finally
     Blox.EndUpdate;
   end;
   Blox.Presenter.ClearUndoStack;
 end;
 
-{ lines hold on to the sides they were connected to: after shapes moved, they are drawn anew between the nearest ones }
-procedure TForm1.ConnectSteps;
+{ the pool of the diagram; nil when the user deleted it }
+function TForm1.Pool: TTMSFNCBloxSwimlaneBlock;
 var
   I: Integer;
 begin
-  Blox.Presenter.UnselectAll;
   for I := 0 to Blox.Blox.ElementCount - 1 do
-    if Blox.Blox.Elements[I] is TTMSFNCBloxLine then
-      Blox.Presenter.AddSelected(Blox.Blox.Elements[I]);
-  Blox.Presenter.DeleteSelecteds;
-  for I := 0 to High(FSteps) do
-    Blox.Connect(FSteps[I].Source, FSteps[I].Target, FSteps[I].Text);
+    if Blox.Blox.Elements[I] is TTMSFNCBloxSwimlaneBlock then
+      Exit(TTMSFNCBloxSwimlaneBlock(Blox.Blox.Elements[I]));
+  Result := nil;
 end;
 
+{ lines hold on to the sides they were connected to: after shapes moved, those between two shapes are drawn anew
+  between the nearest sides }
+procedure TForm1.Reconnect;
+var
+  lines: array of TShapeLine;
+  line: TTMSFNCBloxLine;
+  I, n: Integer;
+begin
+  Blox.Presenter.UnselectAll;
+  SetLength(lines, Blox.Blox.ElementCount);
+  n := 0;
+  for I := 0 to Blox.Blox.ElementCount - 1 do
+    if Blox.Blox.Elements[I] is TTMSFNCBloxLine then
+    begin
+      line := TTMSFNCBloxLine(Blox.Blox.Elements[I]);
+      if Assigned(line.SourceLinkPoint.AnchorLink) and Assigned(line.TargetLinkPoint.AnchorLink) then
+      begin
+        lines[n].Source := TTMSFNCBloxElement(line.SourceLinkPoint.AnchorLink.Element);
+        lines[n].Target := TTMSFNCBloxElement(line.TargetLinkPoint.AnchorLink.Element);
+        lines[n].Text := line.Text;
+        lines[n].LineClass := TTMSFNCBloxLineClass(line.ClassType);
+        Inc(n);
+        Blox.Presenter.AddSelected(line);
+      end;
+    end;
+  Blox.Presenter.DeleteSelecteds;
+  for I := 0 to n - 1 do
+    Blox.Connect(lines[I].Source, lines[I].Target, lines[I].Text, lines[I].LineClass);
+end;
+
+{ fills the lane combo box from the pool; without a pool or lanes there is nothing to do with the buttons }
 procedure TForm1.ShowLanes(ASelected: Integer);
 var
+  lanes: TTMSFNCBloxSwimlaneBlock;
   I: Integer;
+  any: Boolean;
 begin
+  lanes := Pool;
+  any := Assigned(lanes) and (lanes.Lanes.Count > 0);
+  RenameButton.Enabled := any;
+  BeforeButton.Enabled := any;
+  AfterButton.Enabled := any;
+  AddButton.Enabled := Assigned(lanes);
+  OrientationCombo.Enabled := Assigned(lanes);
   FSyncing := True;
   try
     LaneCombo.Items.Clear;
-    for I := 0 to FPool.Lanes.Count - 1 do
-      LaneCombo.Items.Add(FPool.Lanes[I].Title);
+    LaneEdit.Text := '';
+    if not any then
+      Exit;
+    for I := 0 to lanes.Lanes.Count - 1 do
+      LaneCombo.Items.Add(lanes.Lanes[I].Title);
+    if (ASelected < 0) or (ASelected >= lanes.Lanes.Count) then
+      ASelected := 0;
     LaneCombo.ItemIndex := ASelected;
-    LaneEdit.Text := FPool.Lanes[ASelected].Title;
+    LaneEdit.Text := lanes.Lanes[ASelected].Title;
   finally
     FSyncing := False;
   end;
+end;
+
+{ lanes or the pool deleted or brought back }
+procedure TForm1.BloxModified(Sender: TObject);
+begin
+  if not FSyncing then
+    ShowLanes(LaneCombo.ItemIndex);
 end;
 
 procedure TForm1.LaneComboChange(Sender: TObject);
@@ -194,7 +236,7 @@ end;
 
 { every shape on the lanes goes to the place that has its row and column swapped; AScale is how much longer or
   shorter the lanes get }
-procedure TForm1.TurnShapes(AScale: Double);
+procedure TForm1.TurnShapes(APool: TTMSFNCBloxSwimlaneBlock; AScale: Double);
 var
   shapes: TList;
   I: Integer;
@@ -203,24 +245,24 @@ var
 begin
   shapes := TList.Create;
   try
-    FPool.GetShapes(shapes);
+    APool.GetShapes(shapes);
     for I := 0 to shapes.Count - 1 do
       if TObject(shapes[I]) is TTMSFNCBloxBlock then
       begin
         b := TTMSFNCBloxBlock(shapes[I]);
-        if FPool.Orientation = loRows then
+        if APool.Orientation = loRows then
         begin
-          along := b.Left + b.Width / 2 - FPool.Left;
-          across := b.Top + b.Height / 2 - FPool.Top;
-          x := FPool.Left + across;
-          y := FPool.Top + along * AScale;
+          along := b.Left + b.Width / 2 - APool.Left;
+          across := b.Top + b.Height / 2 - APool.Top;
+          x := APool.Left + across;
+          y := APool.Top + along * AScale;
         end
         else
         begin
-          along := b.Top + b.Height / 2 - FPool.Top;
-          across := b.Left + b.Width / 2 - FPool.Left;
-          x := FPool.Left + along * AScale;
-          y := FPool.Top + across;
+          along := b.Top + b.Height / 2 - APool.Top;
+          across := b.Left + b.Width / 2 - APool.Left;
+          x := APool.Left + along * AScale;
+          y := APool.Top + across;
         end;
         b.Left := x - b.Width / 2;
         b.Top := y - b.Height / 2;
@@ -232,31 +274,42 @@ end;
 
 procedure TForm1.OrientationComboChange(Sender: TObject);
 var
+  lanes: TTMSFNCBloxSwimlaneBlock;
   scale: Double;
 begin
-  if Ord(FPool.Orientation) = OrientationCombo.ItemIndex then
+  lanes := Pool;
+  if not Assigned(lanes) or (Ord(lanes.Orientation) = OrientationCombo.ItemIndex) then
     Exit;
-  if FPool.Orientation = loRows then
+  if lanes.Orientation = loRows then
     scale := ColumnLength
   else
     scale := 1 / ColumnLength;
-  TurnShapes(scale);
-  FPool.Orientation := TTMSFNCBloxLaneOrientation(OrientationCombo.ItemIndex);
-  if FPool.Orientation = loRows then
-    FPool.Width := FPool.Width * scale
-  else
-    FPool.Height := FPool.Height * scale;
-  ConnectSteps;
+  FSyncing := True;
+  try
+    TurnShapes(lanes, scale);
+    lanes.Orientation := TTMSFNCBloxLaneOrientation(OrientationCombo.ItemIndex);
+    if lanes.Orientation = loRows then
+      lanes.Width := lanes.Width * scale
+    else
+      lanes.Height := lanes.Height * scale;
+    Reconnect;
+  finally
+    FSyncing := False;
+  end;
   Blox.Presenter.ZoomToFit;
   ShowLastAction(Format(sTurned, [LowerCase(OrientationCombo.Items[OrientationCombo.ItemIndex])]));
 end;
 
 procedure TForm1.RenameButtonClick(Sender: TObject);
 var
+  lanes: TTMSFNCBloxSwimlaneBlock;
   i: Integer;
 begin
+  lanes := Pool;
   i := LaneCombo.ItemIndex;
-  FPool.Lanes[i].Title := LaneEdit.Text;
+  if not Assigned(lanes) or (i < 0) or (i >= lanes.Lanes.Count) then
+    Exit;
+  lanes.Lanes[i].Title := LaneEdit.Text;
   ShowLanes(i);
   ShowLastAction(Format(sRenamed, [LaneEdit.Text]));
 end;
@@ -264,15 +317,17 @@ end;
 { the lane takes its shapes along }
 procedure TForm1.MoveLane(ADelta: Integer);
 var
+  lanes: TTMSFNCBloxSwimlaneBlock;
   i: Integer;
 begin
+  lanes := Pool;
   i := LaneCombo.ItemIndex;
-  if (i + ADelta < 0) or (i + ADelta >= FPool.Lanes.Count) then
+  if not Assigned(lanes) or (i < 0) or (i + ADelta < 0) or (i + ADelta >= lanes.Lanes.Count) then
     Exit;
-  FPool.Lanes[i].Index := i + ADelta;
-  ConnectSteps;
+  lanes.Lanes[i].Index := i + ADelta;
+  Reconnect;
   ShowLanes(i + ADelta);
-  ShowLastAction(Format(sMoved, [FPool.Lanes[i + ADelta].Title]));
+  ShowLastAction(Format(sMoved, [lanes.Lanes[i + ADelta].Title]));
 end;
 
 procedure TForm1.BeforeButtonClick(Sender: TObject);
@@ -287,9 +342,13 @@ end;
 
 procedure TForm1.AddButtonClick(Sender: TObject);
 var
+  lanes: TTMSFNCBloxSwimlaneBlock;
   lane: TTMSFNCBloxLane;
 begin
-  lane := FPool.Lanes.AddLane(Format(sNewLane, [FPool.Lanes.Count + 1]), LaneSize);
+  lanes := Pool;
+  if not Assigned(lanes) then
+    Exit;
+  lane := lanes.Lanes.AddLane(Format(sNewLane, [lanes.Lanes.Count + 1]), LaneSize);
   ShowLanes(lane.Index);
   Blox.Presenter.ZoomToFit;
   ShowLastAction(Format(sAdded, [lane.Title]));

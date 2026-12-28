@@ -10,7 +10,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.DialogService.Sync,
   Data.DB, Datasnap.DBClient, {$IFDEF MSWINDOWS}MidasLib,{$ENDIF} FMX.TMSFNCEditorsTools,
-  FMX.TMSFNCBloxTemplates, FMX.TMSFNCBloxLayout, FMX.TMSFNCBloxEditor;
+  FMX.TMSFNCBloxTemplates, FMX.TMSFNCBloxLayout, FMX.TMSFNCBloxCommands, FMX.TMSFNCBloxProperties, FMX.TMSFNCBloxEditor;
 
 type
   TBloxStudioDiagramClosed = procedure(const AFileName: string) of object;
@@ -85,7 +85,7 @@ procedure TBloxStudioDiagramForm.BuildFromData;
 begin
   FWindow.Mode := bemData;
   FWindow.Diagram.Layout.Kind := blkOrgChart;
-  FWindow.RunFieldAction(bfDataBuild, 0);
+  FWindow.Properties.RunFieldAction(bfDataBuild, 0);
   FWindow.Diagram.Presenter.ZoomMoveToFit(FitMargin);
 end;
 

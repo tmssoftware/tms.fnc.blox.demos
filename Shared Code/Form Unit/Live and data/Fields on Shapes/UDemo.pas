@@ -46,7 +46,6 @@ type
     procedure TemplateComboChange(Sender: TObject);
     procedure BloxSelectionChange(Sender: TObject);
   private
-    FPeople: array of TTMSFNCBloxBlock;
     procedure BuildTeam;
     function Template: string;
     function SelectedPerson: TTMSFNCBloxElement;
@@ -84,7 +83,6 @@ resourcestring
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   BuildTeam;
-  Blox.Presenter.AddSelected(FPeople[0]);
   ShowPerson;
   ShowLastAction(sStart);
 end;
@@ -126,10 +124,7 @@ begin
     Blox.EndUpdate;
   end;
   Blox.Presenter.ClearUndoStack;
-  SetLength(FPeople, 3);
-  FPeople[0] := mara;
-  FPeople[1] := joris;
-  FPeople[2] := ana;
+  Blox.Presenter.AddSelected(mara);
 end;
 
 function TForm1.Template: string;
@@ -187,10 +182,11 @@ procedure TForm1.TemplateComboChange(Sender: TObject);
 var
   I: Integer;
 begin
-  if (TemplateCombo.ItemIndex < 0) or (Length(FPeople) = 0) then
+  if (TemplateCombo.ItemIndex < 0) or (Blox.Blox.ElementCount = 0) then
     Exit;
-  for I := 0 to High(FPeople) do
-    FPeople[I].TextTemplate := Template;
+  for I := 0 to Blox.Blox.ElementCount - 1 do
+    if Blox.Blox.Elements[I].HasField(NameField) then
+      Blox.Blox.Elements[I].TextTemplate := Template;
   ShowTemplate;
 end;
 

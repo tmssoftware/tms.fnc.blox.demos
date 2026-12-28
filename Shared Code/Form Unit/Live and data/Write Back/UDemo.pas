@@ -255,7 +255,9 @@ end;
 procedure TForm1.SaveButtonClick(Sender: TObject);
 begin
   Adapter.SaveChanges;
-  ShowLastAction(sSaved);
+  { a change the database refused still waits, with its message as the last action }
+  if Adapter.ChangeCount = 0 then
+    ShowLastAction(sSaved);
 end;
 
 procedure TForm1.DiscardButtonClick(Sender: TObject);

@@ -58,8 +58,6 @@ type
     procedure GroupButtonClick(Sender: TObject);
     procedure BloxSelectionChange(Sender: TObject);
   private
-    { the shape whose look the painter takes when nothing is selected }
-    FStyled: TTMSFNCBloxBlock;
     procedure BuildOrder;
     function PaymentGroup: TTMSFNCBloxGroup;
     procedure ShowGroupButton;
@@ -79,7 +77,12 @@ implementation
 {$R *.dfm}
 {$ENDIF}
 
+const
+  { the shape whose look the painter takes when nothing is selected }
+  StyledId = 'CheckCredit';
+
 resourcestring
+  sNoStyled = 'Select a shape to copy its look';
   sStart = 'Drop "Check credit" on a line';
   sPainting = 'Click a shape to give it the look';
   sCollapsed = 'The group is one shape';
@@ -124,8 +127,8 @@ begin
     Blox.Connect(order, check);
     Blox.Connect(check, ship, 'yes');
     Blox.Connect(invoice, pay);
-    FStyled := credit;
-    FStyled.Fill.Color := gcLightskyblue;
+    credit.Id := StyledId;
+    credit.Fill.Color := gcLightskyblue;
   finally
     Blox.EndUpdate;
   end;
@@ -180,9 +183,19 @@ begin
 end;
 
 procedure TForm1.PainterButtonClick(Sender: TObject);
+var
+  styled: TTMSFNCBloxElement;
 begin
   if Blox.Presenter.SelectedCount = 0 then
-    Blox.Presenter.AddSelected(FStyled);
+  begin
+    styled := Blox.Blox.FindElement(StyledId);
+    if not Assigned(styled) then
+    begin
+      ShowLastAction(sNoStyled);
+      Exit;
+    end;
+    Blox.Presenter.AddSelected(styled);
+  end;
   Blox.Presenter.StartFormatPainter;
   ShowLastAction(sPainting);
 end;

@@ -225,6 +225,7 @@ inherited Form1: TForm1
       LeftRuler.Visible = False
       TopRuler.Visible = False
       OnElementClick = BloxElementClick
+      OnModified = BloxModified
     end
   end
 end

@@ -49,10 +49,14 @@ type
     procedure AddButtonClick(Sender: TObject);
     procedure RemoveButtonClick(Sender: TObject);
     procedure BloxElementClick(Sender: TObject; Element: TTMSFNCBloxElement);
+    procedure BloxModified(Sender: TObject);
   private
-    FTables: array of TTMSFNCBloxTableBlock;
+    { True while the code fills the table combo box }
+    FSyncing: Boolean;
     procedure BuildSchema;
+    function TableAt(AIndex: Integer): TTMSFNCBloxTableBlock;
     function Table: TTMSFNCBloxTableBlock;
+    procedure ShowTables;
     procedure ShowColumns;
     procedure ShowColumnCode;
   protected
@@ -88,16 +92,11 @@ resourcestring
     'Line.TargetLinkPoint.AnchorLink := Orders.Columns.Find(''CustomerId'').LeftLinkPoint;';
 
 procedure TForm1.FormCreate(Sender: TObject);
-var
-  I: Integer;
 begin
   BuildSchema;
-  for I := 0 to High(FTables) do
-    TableCombo.Items.Add(FTables[I].Text);
-  TableCombo.ItemIndex := 0;
   TypeCombo.ItemIndex := 0;
   KeyCombo.ItemIndex := 0;
-  ShowColumns;
+  ShowTables;
   ShowColumnCode;
   ShowLastAction(sStart);
 end;
@@ -156,26 +155,71 @@ begin
     Blox.EndUpdate;
   end;
   Blox.Presenter.ClearUndoStack;
-  SetLength(FTables, 3);
-  FTables[0] := customers;
-  FTables[1] := orders;
-  FTables[2] := lines;
+end;
+
+{ the table of the diagram at that place in the combo box; nil when the user deleted it }
+function TForm1.TableAt(AIndex: Integer): TTMSFNCBloxTableBlock;
+var
+  I, n: Integer;
+begin
+  n := AIndex;
+  for I := 0 to Blox.Blox.ElementCount - 1 do
+    if Blox.Blox.Elements[I] is TTMSFNCBloxTableBlock then
+    begin
+      if n = 0 then
+        Exit(TTMSFNCBloxTableBlock(Blox.Blox.Elements[I]));
+      Dec(n);
+    end;
+  Result := nil;
 end;
 
 function TForm1.Table: TTMSFNCBloxTableBlock;
 begin
-  Result := FTables[TableCombo.ItemIndex];
+  Result := TableAt(TableCombo.ItemIndex);
+end;
+
+{ the tables the diagram has now; the chosen one stays chosen }
+procedure TForm1.ShowTables;
+var
+  I, chosen: Integer;
+  name: string;
+begin
+  name := '';
+  if TableCombo.ItemIndex >= 0 then
+    name := TableCombo.Items[TableCombo.ItemIndex];
+  FSyncing := True;
+  try
+    TableCombo.Items.Clear;
+    I := 0;
+    while TableAt(I) <> nil do
+    begin
+      TableCombo.Items.Add(TableAt(I).Text);
+      Inc(I);
+    end;
+    chosen := TableCombo.Items.IndexOf(name);
+    if (chosen < 0) and (TableCombo.Items.Count > 0) then
+      chosen := 0;
+    TableCombo.ItemIndex := chosen;
+  finally
+    FSyncing := False;
+  end;
+  ShowColumns;
 end;
 
 procedure TForm1.ShowColumns;
 var
   I: Integer;
+  chosen: TTMSFNCBloxTableBlock;
 begin
+  chosen := Table;
   ColumnCombo.Items.Clear;
-  for I := 0 to Table.Columns.Count - 1 do
-    ColumnCombo.Items.Add(Table.Columns[I].Name);
-  ColumnCombo.ItemIndex := Table.Columns.Count - 1;
-  RemoveButton.Enabled := Table.Columns.Count > 0;
+  AddButton.Enabled := Assigned(chosen);
+  RemoveButton.Enabled := Assigned(chosen) and (chosen.Columns.Count > 0);
+  if not Assigned(chosen) then
+    Exit;
+  for I := 0 to chosen.Columns.Count - 1 do
+    ColumnCombo.Items.Add(chosen.Columns[I].Name);
+  ColumnCombo.ItemIndex := chosen.Columns.Count - 1;
 end;
 
 { the call that adds the column the settings describe }
@@ -187,11 +231,17 @@ end;
 
 procedure TForm1.TableComboChange(Sender: TObject);
 begin
-  if TableCombo.ItemIndex < 0 then
+  if FSyncing or (Table = nil) then
     Exit;
   ShowColumns;
   Blox.Presenter.UnselectAll;
   Blox.Presenter.AddSelected(Table);
+end;
+
+{ a table deleted, brought back or renamed }
+procedure TForm1.BloxModified(Sender: TObject);
+begin
+  ShowTables;
 end;
 
 procedure TForm1.OptionComboChange(Sender: TObject);
@@ -204,8 +254,8 @@ procedure TForm1.BloxElementClick(Sender: TObject; Element: TTMSFNCBloxElement);
 var
   I: Integer;
 begin
-  for I := 0 to High(FTables) do
-    if FTables[I] = Element then
+  for I := 0 to TableCombo.Items.Count - 1 do
+    if TableAt(I) = Element then
     begin
       TableCombo.ItemIndex := I;
       ShowColumns;
@@ -213,32 +263,39 @@ begin
 end;
 
 procedure TForm1.AddButtonClick(Sender: TObject);
+var
+  chosen: TTMSFNCBloxTableBlock;
 begin
+  chosen := Table;
+  if not Assigned(chosen) then
+    Exit;
   if Trim(ColumnEdit.Text) = '' then
     ShowLastAction(sNoName)
-  else if Assigned(Table.Columns.Find(ColumnEdit.Text)) then
-    ShowLastAction(Format(sExists, [Table.Text, ColumnEdit.Text]))
+  else if Assigned(chosen.Columns.Find(ColumnEdit.Text)) then
+    ShowLastAction(Format(sExists, [chosen.Text, ColumnEdit.Text]))
   else
   begin
-    Table.Columns.AddColumn(ColumnEdit.Text, TypeCombo.Items[TypeCombo.ItemIndex],
+    chosen.Columns.AddColumn(ColumnEdit.Text, TypeCombo.Items[TypeCombo.ItemIndex],
       TTMSFNCBloxColumnKey(KeyCombo.ItemIndex));
     ShowColumns;
     ShowColumnCode;
     Blox.Presenter.ZoomToFit;
-    ShowLastAction(Format(sAdded, [Table.Text, ColumnEdit.Text]));
+    ShowLastAction(Format(sAdded, [chosen.Text, ColumnEdit.Text]));
   end;
 end;
 
 procedure TForm1.RemoveButtonClick(Sender: TObject);
 var
+  chosen: TTMSFNCBloxTableBlock;
   name: string;
 begin
-  if ColumnCombo.ItemIndex < 0 then
+  chosen := Table;
+  if not Assigned(chosen) or (ColumnCombo.ItemIndex < 0) or (ColumnCombo.ItemIndex >= chosen.Columns.Count) then
     Exit;
-  name := Table.Columns[ColumnCombo.ItemIndex].Name;
-  Table.Columns.Delete(ColumnCombo.ItemIndex);
+  name := chosen.Columns[ColumnCombo.ItemIndex].Name;
+  chosen.Columns.Delete(ColumnCombo.ItemIndex);
   ShowColumns;
-  ShowLastAction(Format(sRemoved, [Table.Text, name]));
+  ShowLastAction(Format(sRemoved, [chosen.Text, name]));
 end;
 
 end.

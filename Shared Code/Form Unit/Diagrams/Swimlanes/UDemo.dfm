@@ -201,6 +201,7 @@ inherited Form1: TForm1
       Look = lkModern
       LeftRuler.Visible = False
       TopRuler.Visible = False
+      OnModified = BloxModified
     end
   end
 end
