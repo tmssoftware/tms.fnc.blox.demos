@@ -56,7 +56,9 @@ Export, print, save and start from a template.
 
 Working on a diagram: the diagram editor and the AI functions.
 
+- [Editor in a Panel](FMX/Editor/Editor%20in%20a%20Panel/README.md) - FMX, VCL, WEB
 - [Editor in Your App](FMX/Editor/Editor%20in%20Your%20App/README.md) - FMX, VCL, WEB
+- [Editor Parts](FMX/Editor/Editor%20Parts/README.md) - FMX, VCL, WEB
 - [Ask AI](FMX/Editor/Ask%20AI/README.md) - FMX, VCL
 
 ## Real-world cases
