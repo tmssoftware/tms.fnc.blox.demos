@@ -11,24 +11,23 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCLooks,
-  VCL.TMSFNCEditorPanel, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxEditor, VCL.TMSFNCBloxCommandBar,
-  VCL.TMSFNCBloxProperties, VCL.TMSFNCBloxTemplates,
+  System.SysUtils, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls, VCL.TMSFNCTypes,
+  VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCLooks, VCL.TMSFNCBloxControl,
+  VCL.TMSFNCBloxEditor, VCL.TMSFNCBloxProperties, VCL.TMSFNCBloxTemplates,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
   FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCEditorPanel, FMX.TMSFNCBloxControl,
-  FMX.TMSFNCBloxEditor, FMX.TMSFNCBloxCommandBar, FMX.TMSFNCBloxProperties, FMX.TMSFNCBloxTemplates,
+  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxEditor,
+  FMX.TMSFNCBloxProperties, FMX.TMSFNCBloxTemplates,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCLooks, WEBLib.TMSFNCEditorPanel, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxEditor,
-  WEBLib.TMSFNCBloxCommandBar, WEBLib.TMSFNCBloxProperties, WEBLib.TMSFNCBloxTemplates,
+  WEBLib.TMSFNCLooks, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxEditor, WEBLib.TMSFNCBloxProperties,
+  WEBLib.TMSFNCBloxTemplates,
   {$ENDIF}
   UDemoFrame;
 

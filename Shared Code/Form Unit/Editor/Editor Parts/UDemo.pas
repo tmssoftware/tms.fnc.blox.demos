@@ -11,29 +11,27 @@ interface
 
 uses
   {$IFDEF VCL}
-  System.SysUtils, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
-  VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCLooks,
-  VCL.TMSFNCEditorPanel, VCL.TMSFNCBloxControl, VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCommandBar,
-  VCL.TMSFNCBloxCommands, VCL.TMSFNCBloxProperties, VCL.TMSFNCBloxLayersPanel, VCL.TMSFNCBloxCoreBlock,
-  VCL.TMSFNCBloxCoreLayer, VCL.TMSFNCBloxShapesFlowChart, VCL.TMSFNCBloxShapesDatabase,
+  System.SysUtils, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls, VCL.TMSFNCTypes,
+  VCL.TMSFNCCustomControl, VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCLooks, VCL.TMSFNCBloxControl,
+  VCL.TMSFNCBloxSelector, VCL.TMSFNCBloxCommandBar, VCL.TMSFNCBloxCommands, VCL.TMSFNCBloxProperties,
+  VCL.TMSFNCBloxLayersPanel, VCL.TMSFNCBloxCoreBlock, VCL.TMSFNCBloxCoreLayer, VCL.TMSFNCBloxShapesFlowChart,
+  VCL.TMSFNCBloxShapesDatabase,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.UITypes, System.Classes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
   FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.TMSFNCTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCEditorPanel, FMX.TMSFNCBloxControl,
-  FMX.TMSFNCBloxSelector, FMX.TMSFNCBloxCommandBar, FMX.TMSFNCBloxCommands, FMX.TMSFNCBloxProperties,
-  FMX.TMSFNCBloxLayersPanel, FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLayer, FMX.TMSFNCBloxShapesFlowChart,
-  FMX.TMSFNCBloxShapesDatabase,
+  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCLooks, FMX.TMSFNCBloxControl, FMX.TMSFNCBloxSelector,
+  FMX.TMSFNCBloxCommandBar, FMX.TMSFNCBloxCommands, FMX.TMSFNCBloxProperties, FMX.TMSFNCBloxLayersPanel,
+  FMX.TMSFNCBloxCoreBlock, FMX.TMSFNCBloxCoreLayer, FMX.TMSFNCBloxShapesFlowChart, FMX.TMSFNCBloxShapesDatabase,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
   SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme,
-  WEBLib.TMSFNCLooks, WEBLib.TMSFNCEditorPanel, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxSelector,
-  WEBLib.TMSFNCBloxCommandBar, WEBLib.TMSFNCBloxCommands, WEBLib.TMSFNCBloxProperties,
-  WEBLib.TMSFNCBloxLayersPanel, WEBLib.TMSFNCBloxCoreBlock, WEBLib.TMSFNCBloxCoreLayer,
-  WEBLib.TMSFNCBloxShapesFlowChart, WEBLib.TMSFNCBloxShapesDatabase,
+  WEBLib.TMSFNCLooks, WEBLib.TMSFNCBloxControl, WEBLib.TMSFNCBloxSelector, WEBLib.TMSFNCBloxCommandBar,
+  WEBLib.TMSFNCBloxCommands, WEBLib.TMSFNCBloxProperties, WEBLib.TMSFNCBloxLayersPanel, WEBLib.TMSFNCBloxCoreBlock,
+  WEBLib.TMSFNCBloxCoreLayer, WEBLib.TMSFNCBloxShapesFlowChart, WEBLib.TMSFNCBloxShapesDatabase,
   {$ENDIF}
   UDemoFrame;
 

@@ -1,6 +1,6 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Blox - Editor Parts'
-  ClientHeight = 760
+  ClientHeight = 820
   ClientWidth = 1200
   OnCreate = FormCreate
   OnResize = FormResize
@@ -98,8 +98,8 @@ inherited Form1: TForm1
       Margins.Bottom = 0
       Left = 0
       Top = 40
-      Width = 116
-      Height = 500
+      Width = 172
+      Height = 560
       TabOrder = 1
       BloxControl = Blox
       Columns = 2
@@ -116,14 +116,14 @@ inherited Form1: TForm1
       Left = 636
       Top = 40
       Width = 280
-      Height = 500
+      Height = 560
       ShowCaption = False
       object LayersPanel: TTMSFNCBloxLayersPanel
         Align = alBottom
         Left = 0
-        Top = 320
+        Top = 270
         Width = 280
-        Height = 180
+        Height = 290
         TabOrder = 1
         BloxControl = Blox
       end
@@ -132,17 +132,17 @@ inherited Form1: TForm1
         Left = 0
         Top = 0
         Width = 280
-        Height = 320
+        Height = 270
         TabOrder = 0
         BloxControl = Blox
       end
     end
     object Blox: TTMSFNCBloxControl
       Align = alClient
-      Left = 124
+      Left = 180
       Top = 40
-      Width = 504
-      Height = 500
+      Width = 448
+      Height = 560
       TabOrder = 2
       Look = lkModern
       LeftRuler.Visible = False
