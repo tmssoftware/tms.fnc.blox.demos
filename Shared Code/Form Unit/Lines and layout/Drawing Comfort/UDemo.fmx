@@ -1,0 +1,269 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Drawing Comfort'
+  ClientHeight = 720
+  ClientWidth = 1200
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    Size.Width = 1200.000000000000000000
+    Size.PlatformDefault = False
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Lines and layout'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Drawing Comfort'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Drop a shape on a line, drag line texts, copy a look and collapse a group.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 260.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    object PreviewRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object PreviewCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = OptionChange
+      end
+      object PreviewLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Preview while placing'
+        OnClick = OptionLabelClick
+      end
+    end
+    object DropRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 46.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object DropCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = OptionChange
+      end
+      object DropLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Drop a shape on a line'
+        OnClick = OptionLabelClick
+      end
+    end
+    object DragTextRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object DragTextCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = OptionChange
+      end
+      object DragTextLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Drag the texts of lines'
+        OnClick = OptionLabelClick
+      end
+    end
+    object CollapseRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object CollapseCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = OptionChange
+      end
+      object CollapseLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Collapse groups'
+        OnClick = OptionLabelClick
+      end
+    end
+    object PainterButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 150.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Copy the look'
+      OnClick = PainterButtonClick
+    end
+    object GroupButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 190.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'Collapse the group'
+      OnClick = GroupButtonClick
+    end
+    object HintLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 234.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 96.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'Drop "Check credit" on a line, drag "yes" along its line, or pick a shape and click another to give it the look.'
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 904.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    inherited CodeCard: TRectangle
+      Size.Width = 904.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      inherited CodeText: TLabel
+        Text = 'Blox.Interaction.AllowDropOnLine := True;'#13#10'Blox.Interaction.AllowDragLineText := True;'#13#10'Blox.Presenter.StartFormatPainter;'#13#10'Blox.CollapseGroup(Group);'
+      end
+    end
+    object Shapes: TTMSFNCBloxSelector
+      Align = Left
+      Margins.Right = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 190.000000000000000000
+      Size.Height = 504.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      BloxControl = Blox
+      Columns = 2
+      Look = lkModern
+      Modes = [bsmBlocks]
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 202.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 702.000000000000000000
+      Size.Height = 504.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Look = lkModern
+      LeftRuler.Visible = False
+      TopRuler.Visible = False
+      Interaction.ShowPlacementPreview = True
+      Interaction.AllowDropOnLine = True
+      Interaction.AllowDragLineText = True
+      Interaction.AllowCollapseGroups = True
+      OnSelectionChange = BloxSelectionChange
+      OnModified = BloxSelectionChange
+    end
+  end
+end
