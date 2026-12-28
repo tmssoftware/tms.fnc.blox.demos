@@ -12,5 +12,6 @@ The event `OnElementPainted` paints over a shape after the shape itself is drawn
 
 - [Draw Custom Block](../Draw%20Custom%20Block/README.md)
 - [SVG Custom Block](../SVG%20Custom%20Block/README.md)
+- [Own Shape Library](../Own%20Shape%20Library/README.md)
 
 Frameworks: FMX, VCL, WEB

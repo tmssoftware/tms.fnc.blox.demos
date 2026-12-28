@@ -15,5 +15,9 @@ A release plan that is wider than the window, with a small picture of the whole 
 - [Layers](../Layers/README.md)
 - [UML Classes](../../../FMX/Diagrams/UML%20Classes/README.md)
 - [Themes and Look](../Themes%20and%20Look/README.md)
+- [Pages](../Pages/README.md)
+- [Swimlanes](../Swimlanes/README.md)
+- [Database Tables](../Database%20Tables/README.md)
+- [Large Diagram](../Large%20Diagram/README.md)
 
 Frameworks: FMX, VCL, WEB

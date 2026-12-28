@@ -13,5 +13,6 @@ Shows the automatic layout: one call places the shapes by the lines between them
 - [Lines and Links](../Lines%20and%20Links/README.md)
 - [Align and Snap](../Align%20and%20Snap/README.md)
 - [Restrictions](../Restrictions/README.md)
+- [Drawing Comfort](../Drawing%20Comfort/README.md)
 
 Frameworks: FMX, VCL, WEB

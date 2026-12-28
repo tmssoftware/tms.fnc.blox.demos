@@ -19,6 +19,10 @@ Shapes, their look, and finding your way in a diagram.
 - [Layers](FMX/Diagrams/Layers/README.md) - FMX, VCL, WEB
 - [UML Classes](FMX/Diagrams/UML%20Classes/README.md) - FMX, VCL
 - [Themes and Look](FMX/Diagrams/Themes%20and%20Look/README.md) - FMX, VCL, WEB
+- [Pages](FMX/Diagrams/Pages/README.md) - FMX, VCL, WEB
+- [Swimlanes](FMX/Diagrams/Swimlanes/README.md) - FMX, VCL, WEB
+- [Database Tables](FMX/Diagrams/Database%20Tables/README.md) - FMX, VCL, WEB
+- [Large Diagram](FMX/Diagrams/Large%20Diagram/README.md) - FMX, VCL, WEB
 
 ## Lines and layout
 
@@ -28,6 +32,7 @@ Lines that hold on to shapes, and shapes in their place.
 - [Automatic Layout](FMX/Lines%20and%20layout/Automatic%20Layout/README.md) - FMX, VCL, WEB
 - [Align and Snap](FMX/Lines%20and%20layout/Align%20and%20Snap/README.md) - FMX, VCL, WEB
 - [Restrictions](FMX/Lines%20and%20layout/Restrictions/README.md) - FMX, VCL, WEB
+- [Drawing Comfort](FMX/Lines%20and%20layout/Drawing%20Comfort/README.md) - FMX, VCL, WEB
 
 ## Custom shapes
 
@@ -36,6 +41,7 @@ Shapes of your own in the shape library, and your own marks on them.
 - [Draw Custom Block](FMX/Custom%20shapes/Draw%20Custom%20Block/README.md) - FMX, VCL, WEB
 - [SVG Custom Block](FMX/Custom%20shapes/SVG%20Custom%20Block/README.md) - FMX, VCL, WEB
 - [Paint on Shapes](FMX/Custom%20shapes/Paint%20on%20Shapes/README.md) - FMX, VCL, WEB
+- [Own Shape Library](FMX/Custom%20shapes/Own%20Shape%20Library/README.md) - FMX, VCL, WEB
 
 ## Live and data
 
@@ -44,6 +50,8 @@ A diagram that runs, follows records and tells what changed.
 - [Flow Runner](FMX/Live%20and%20data/Flow%20Runner/README.md) - FMX, VCL, WEB
 - [Diagram from Data](FMX/Live%20and%20data/Diagram%20from%20Data/README.md) - FMX, VCL, WEB
 - [Change Events](FMX/Live%20and%20data/Change%20Events/README.md) - FMX, VCL, WEB
+- [Fields on Shapes](FMX/Live%20and%20data/Fields%20on%20Shapes/README.md) - FMX, VCL, WEB
+- [Write Back](FMX/Live%20and%20data/Write%20Back/README.md) - FMX, VCL, WEB
 
 ## Files and print
 
@@ -51,6 +59,7 @@ Export, print, save and start from a template.
 
 - [Export and Print](FMX/Files%20and%20print/Export%20and%20Print/README.md) - FMX, VCL, WEB
 - [Save and Templates](FMX/Files%20and%20print/Save%20and%20Templates/README.md) - FMX, VCL, WEB
+- [Mermaid and CSV](FMX/Files%20and%20print/Mermaid%20and%20CSV/README.md) - FMX, VCL, WEB
 
 ## Editor
 

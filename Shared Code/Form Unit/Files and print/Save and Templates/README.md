@@ -11,5 +11,6 @@ Shows how a diagram starts and how it is kept. `TTMSFNCBloxDiagramTemplates` bui
 ## Same family: Files and print
 
 - [Export and Print](../Export%20and%20Print/README.md)
+- [Mermaid and CSV](../Mermaid%20and%20CSV/README.md)
 
 Frameworks: FMX, VCL, WEB

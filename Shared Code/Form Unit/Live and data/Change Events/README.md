@@ -12,5 +12,7 @@ Every shape and line that comes or goes is told to the application with the reas
 
 - [Flow Runner](../Flow%20Runner/README.md)
 - [Diagram from Data](../Diagram%20from%20Data/README.md)
+- [Fields on Shapes](../Fields%20on%20Shapes/README.md)
+- [Write Back](../Write%20Back/README.md)
 
 Frameworks: FMX, VCL, WEB

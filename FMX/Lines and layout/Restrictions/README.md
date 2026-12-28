@@ -13,5 +13,6 @@ Shows how to decide per shape what a user may do with it. Six shapes each have t
 - [Lines and Links](../Lines%20and%20Links/README.md)
 - [Automatic Layout](../Automatic%20Layout/README.md)
 - [Align and Snap](../Align%20and%20Snap/README.md)
+- [Drawing Comfort](../Drawing%20Comfort/README.md)
 
 Frameworks: FMX, VCL, WEB

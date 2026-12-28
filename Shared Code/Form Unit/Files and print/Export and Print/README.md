@@ -11,5 +11,6 @@ Shows how a diagram goes to paper and to a file. `ExportOptions` holds the paper
 ## Same family: Files and print
 
 - [Save and Templates](../Save%20and%20Templates/README.md)
+- [Mermaid and CSV](../Mermaid%20and%20CSV/README.md)
 
 Frameworks: FMX, VCL, WEB

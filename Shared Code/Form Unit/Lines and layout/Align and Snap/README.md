@@ -13,5 +13,6 @@ Shows how to line up and spread the selected shapes with one call, and what help
 - [Lines and Links](../Lines%20and%20Links/README.md)
 - [Automatic Layout](../Automatic%20Layout/README.md)
 - [Restrictions](../Restrictions/README.md)
+- [Drawing Comfort](../Drawing%20Comfort/README.md)
 
 Frameworks: FMX, VCL, WEB

@@ -13,5 +13,6 @@ Shows how a line runs and where it may start and end. Select a line to choose it
 - [Automatic Layout](../Automatic%20Layout/README.md)
 - [Align and Snap](../Align%20and%20Snap/README.md)
 - [Restrictions](../Restrictions/README.md)
+- [Drawing Comfort](../Drawing%20Comfort/README.md)
 
 Frameworks: FMX, VCL, WEB
