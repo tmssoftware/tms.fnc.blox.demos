@@ -199,13 +199,17 @@ end;
 
 { the set leaves the library; its file stays }
 procedure TForm1.RemoveButtonClick(Sender: TObject);
+var
+  saved: TTMSFNCBloxShapeSet;
 begin
-  if SavedSet = nil then
+  // WEB frees a variable only, not the result of a function
+  saved := SavedSet;
+  if saved = nil then
   begin
     ShowLastAction(sNoSet);
     Exit;
   end;
-  SavedSet.Free;
+  saved.Free;
   ShowLastAction(sRemoved);
 end;
 
