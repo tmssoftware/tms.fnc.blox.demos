@@ -50,6 +50,7 @@ type
     procedure BuildTeam;
     function Template: string;
     function SelectedPerson: TTMSFNCBloxElement;
+    procedure SyncTemplate;
     procedure ShowPerson;
     procedure ShowTemplate;
   protected
@@ -142,25 +143,34 @@ begin
     Result := Blox.Presenter.Selecteds[0];
 end;
 
+{ the box shows the template of the shapes, after an undo too; all shapes have the same one }
+procedure TForm1.SyncTemplate;
+var
+  I, J: Integer;
+begin
+  FSyncing := True;
+  try
+    for I := 0 to Blox.Blox.ElementCount - 1 do
+      for J := Low(Templates) to High(Templates) do
+        if Blox.Blox.Elements[I].TextTemplate = Templates[J] then
+          TemplateCombo.ItemIndex := J;
+  finally
+    FSyncing := False;
+  end;
+end;
+
 procedure TForm1.ShowPerson;
 var
   e: TTMSFNCBloxElement;
-  I: Integer;
 begin
+  SyncTemplate;
   e := SelectedPerson;
   ApplyButton.Enabled := Assigned(e);
-  if not Assigned(e) then
-    Exit;
-  NameEdit.Text := e.FieldValue[NameField];
-  RoleEdit.Text := e.FieldValue[RoleField];
-  PhoneEdit.Text := e.FieldValue[PhoneField];
-  FSyncing := True;
-  try
-    for I := Low(Templates) to High(Templates) do
-      if e.TextTemplate = Templates[I] then
-        TemplateCombo.ItemIndex := I;
-  finally
-    FSyncing := False;
+  if Assigned(e) then
+  begin
+    NameEdit.Text := e.FieldValue[NameField];
+    RoleEdit.Text := e.FieldValue[RoleField];
+    PhoneEdit.Text := e.FieldValue[PhoneField];
   end;
   ShowTemplate;
 end;
