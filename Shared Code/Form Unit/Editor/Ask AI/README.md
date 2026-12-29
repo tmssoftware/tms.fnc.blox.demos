@@ -10,6 +10,8 @@ Shows the AI functions of a diagram, `TTMSFNCBloxAI`. Explain reads the steps, b
 
 ## Same family: Editor
 
+- [Editor in a Panel](../Editor%20in%20a%20Panel/README.md)
 - [Editor in Your App](../Editor%20in%20Your%20App/README.md)
+- [Editor Parts](../Editor%20Parts/README.md)
 
 Frameworks: FMX, VCL

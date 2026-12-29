@@ -12,5 +12,7 @@ The database adapter `TTMSFNCBloxDatabaseAdapter` draws a shape for every record
 
 - [Flow Runner](../Flow%20Runner/README.md)
 - [Change Events](../Change%20Events/README.md)
+- [Fields on Shapes](../Fields%20on%20Shapes/README.md)
+- [Write Back](../Write%20Back/README.md)
 
 Frameworks: FMX, VCL, WEB

@@ -15,5 +15,9 @@ All shapes and lines that Blox brings. Search on a name or a use, or choose a ca
 - [Layers](../Layers/README.md)
 - [UML Classes](../UML%20Classes/README.md)
 - [Themes and Look](../Themes%20and%20Look/README.md)
+- [Pages](../Pages/README.md)
+- [Swimlanes](../Swimlanes/README.md)
+- [Database Tables](../Database%20Tables/README.md)
+- [Large Diagram](../Large%20Diagram/README.md)
 
 Frameworks: FMX, VCL, WEB

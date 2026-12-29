@@ -12,5 +12,7 @@
 
 - [Diagram from Data](../Diagram%20from%20Data/README.md)
 - [Change Events](../Change%20Events/README.md)
+- [Fields on Shapes](../Fields%20on%20Shapes/README.md)
+- [Write Back](../Write%20Back/README.md)
 
 Frameworks: FMX, VCL, WEB

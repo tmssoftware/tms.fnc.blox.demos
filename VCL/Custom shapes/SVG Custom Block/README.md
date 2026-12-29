@@ -12,5 +12,6 @@ Solar panels and a converter: blocks that show an SVG picture instead of an outl
 
 - [Draw Custom Block](../Draw%20Custom%20Block/README.md)
 - [Paint on Shapes](../Paint%20on%20Shapes/README.md)
+- [Own Shape Library](../Own%20Shape%20Library/README.md)
 
 Frameworks: FMX, VCL, WEB
