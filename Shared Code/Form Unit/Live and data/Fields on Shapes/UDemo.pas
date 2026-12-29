@@ -143,17 +143,23 @@ begin
     Result := Blox.Presenter.Selecteds[0];
 end;
 
-{ the box shows the template of the shapes, after an undo too; all shapes have the same one }
+{ the box shows the template of the selected person, else of the first one, after an undo too }
 procedure TForm1.SyncTemplate;
 var
-  I, J: Integer;
+  I: Integer;
+  e: TTMSFNCBloxElement;
 begin
+  e := SelectedPerson;
+  for I := 0 to Blox.Blox.ElementCount - 1 do
+    if not Assigned(e) and Blox.Blox.Elements[I].HasField(NameField) then
+      e := Blox.Blox.Elements[I];
+  if not Assigned(e) then
+    Exit;
   FSyncing := True;
   try
-    for I := 0 to Blox.Blox.ElementCount - 1 do
-      for J := Low(Templates) to High(Templates) do
-        if Blox.Blox.Elements[I].TextTemplate = Templates[J] then
-          TemplateCombo.ItemIndex := J;
+    for I := Low(Templates) to High(Templates) do
+      if e.TextTemplate = Templates[I] then
+        TemplateCombo.ItemIndex := I;
   finally
     FSyncing := False;
   end;
