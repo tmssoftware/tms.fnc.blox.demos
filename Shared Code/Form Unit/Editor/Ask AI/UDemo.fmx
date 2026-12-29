@@ -1,0 +1,240 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Ask AI'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Editor'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Ask AI'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Explain a diagram, tidy it up, or accept a proposed change; one Undo takes it back.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object ExplainButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Explain'
+      OnClick = ExplainButtonClick
+    end
+    object TidyButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 54.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Tidy up'
+      OnClick = TidyButtonClick
+    end
+    object ChangeCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 98.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Prepared changes'
+    end
+    object ConnectButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 124.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Connect the dead end'
+      OnClick = ConnectButtonClick
+    end
+    object CheckButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 164.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Add a check'
+      OnClick = CheckButtonClick
+    end
+    object UndoButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 204.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'Undo'
+      Enabled = False
+      OnClick = UndoButtonClick
+    end
+    object KeyNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 248.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'Works without a key: the answers are prepared.'
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'if DiagramAI.ExplainDiagram then'#13#10'  Memo.Text := DiagramAI.Explanation;'
+      end
+    end
+    object AnswerCard: TRectangle
+      Align = Right
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Margins.Left = 12.000000000000000000
+      Position.X = 540.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 264.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object AnswerCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 236.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Ask AI'
+      end
+      object DecideButtons: TLayout
+        Align = Bottom
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Margins.Bottom = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 438.000000000000000000
+        Size.Width = 236.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        object AcceptButton: TButton
+          Align = Left
+          Margins.Right = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 114.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Accept'
+          Enabled = False
+          OnClick = AcceptButtonClick
+        end
+        object SkipButton: TButton
+          Align = Client
+          Position.X = 122.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 114.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Skip'
+          Enabled = False
+          OnClick = SkipButtonClick
+        end
+      end
+      object AnswerText: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 236.000000000000000000
+        Size.Height = 392.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'Explain the diagram, tidy it up, or let a prepared change be proposed.'
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 528.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+      OnModified = BloxModified
+      OnAfterUndo = BloxUndoRedo
+      OnAfterRedo = BloxUndoRedo
+    end
+  end
+  object DiagramAI: TTMSFNCBloxAI
+    Enabled = True
+    Target = Blox
+    ApplyMode = acamPropose
+    OnStatusChanged = DiagramAIStatusChanged
+    Left = 120
+    Top = 640
+  end
+end

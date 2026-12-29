@@ -1,0 +1,148 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Editor Parts'
+  ClientHeight = 820
+  ClientWidth = 1200
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Editor'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Editor Parts'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'An editor of your own, put together from the parts of the diagram editor.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object GroupCaption: TLabel
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family]
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Your own button'
+    end
+    object GroupText: TLabel
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family]
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      TextSettings.Trimming = Character
+      Text = 'Select two or more shapes, then group them.'
+    end
+    object GroupButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Group selection'
+      OnClick = GroupButtonClick
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'CommandBar.BloxControl := Blox;'#13#10'PropertiesPanel.BloxControl := Blox;'#13#10'TTMSFNCBloxCommands.Execute(Blox, becGroup);'
+      end
+    end
+    object CommandBar: TTMSFNCBloxCommandBar
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 916.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      BloxControl = Blox
+    end
+    object Shapes: TTMSFNCBloxSelector
+      Align = Left
+      Margins.Right = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 172.000000000000000000
+      Size.Height = 560.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      BloxControl = Blox
+      Columns = 2
+      Look = lkModern
+      Modes = [bsmBlocks]
+    end
+    object SidePane: TLayout
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Position.X = 636.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 560.000000000000000000
+      Size.PlatformDefault = False
+      object LayersPanel: TTMSFNCBloxLayersPanel
+        Align = Bottom
+        Position.X = 0.000000000000000000
+        Position.Y = 270.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 290.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        BloxControl = Blox
+      end
+      object PropertiesPanel: TTMSFNCBloxPropertiesPanel
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 280.000000000000000000
+        Size.Height = 270.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        BloxControl = Blox
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 180.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 448.000000000000000000
+      Size.Height = 560.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Look = lkModern
+      LeftRuler.Visible = False
+      TopRuler.Visible = False
+      OnAfterRedo = BloxChange
+      OnAfterUndo = BloxChange
+      OnModified = BloxChange
+      OnSelectionChange = BloxChange
+    end
+  end
+end

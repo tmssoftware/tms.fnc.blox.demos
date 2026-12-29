@@ -1,0 +1,490 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Blox Showcase'
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    Size.Width = 1100.000000000000000000
+    Size.PlatformDefault = False
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Start here'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Blox Showcase'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'The tour of Blox: four tabs with the main features, each with the names of its own demos.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 260.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    object TourCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Tour'
+    end
+    object TabRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object LiveButton: TButton
+        Align = Left
+        Margins.Right = 5.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 54.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Live'
+        Tag = 0
+        OnClick = TabButtonClick
+      end
+      object DataButton: TButton
+        Align = Left
+        Margins.Right = 5.000000000000000000
+        Position.X = 59.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 54.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Data'
+        Tag = 1
+        OnClick = TabButtonClick
+      end
+      object LargeButton: TButton
+        Align = Left
+        Margins.Right = 5.000000000000000000
+        Position.X = 118.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 54.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Large'
+        Tag = 2
+        OnClick = TabButtonClick
+      end
+      object EditButton: TButton
+        Align = Client
+        Position.X = 177.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 55.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Edit'
+        Tag = 3
+        OnClick = TabButtonClick
+      end
+    end
+    object OverviewRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object OverviewCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = OverviewCheckChange
+      end
+      object OverviewLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Overview'
+        OnClick = CheckLabelClick
+      end
+    end
+    object LiveBox: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 432.000000000000000000
+      Size.PlatformDefault = False
+      object ThemeColorsRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 6.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        object ThemeColorsCheck: TCheckBox
+          Align = Left
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 26.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          IsChecked = True
+          TabOrder = 0
+          OnChange = ThemeColorsCheckChange
+        end
+        object ThemeColorsLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Position.X = 26.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 206.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Colors of the theme'
+          OnClick = CheckLabelClick
+        end
+      end
+      object RunRow: TLayout
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 44.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        object RunButton: TButton
+          Align = Left
+          Margins.Right = 8.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 112.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Run'
+          OnClick = RunButtonClick
+        end
+        object StepButton: TButton
+          Align = Client
+          Position.X = 120.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 112.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Step'
+          OnClick = StepButtonClick
+        end
+      end
+      object LiveNote: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 90.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'The flow runner walks the diagram. Next: the demos Flowchart, Flow Runner and Network Monitor.'
+      end
+    end
+    object DataBox: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 432.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      object AddButton: TButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Add an employee'
+        OnClick = AddButtonClick
+      end
+      object DataNote: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 58.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'The chart follows the dataset. Next: the demos Diagram from Data and Change Events.'
+      end
+    end
+    object LargeBox: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 432.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      object FitButton: TButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Fit the diagram'
+        OnClick = FitButtonClick
+      end
+      object ActualSizeButton: TButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 52.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = '100 %'
+        OnClick = ActualSizeButtonClick
+      end
+      object LargeNote: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 98.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'Drag the frame in the overview to move. Next: the demos Navigator and Layers.'
+      end
+    end
+    object EditBox: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 432.000000000000000000
+      Size.PlatformDefault = False
+      Visible = False
+      object EditorButton: TButton
+        Align = Top
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Open the editor'
+        OnClick = EditorButtonClick
+      end
+      object LayoutCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 56.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Automatic layout'
+      end
+      object LayoutCombo: TComboBox
+        Align = Top
+        Items.Strings = (
+          'Down'
+          'To the right')
+        ItemIndex = 0
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 82.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        OnChange = LayoutComboChange
+      end
+      object EditNote: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 128.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 64.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'Drag, link and type in the diagram too. Next: the demos Editor in Your App and Automatic Layout.'
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    inherited CodeCard: TRectangle
+      Size.Width = 804.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      inherited CodeText: TLabel
+        Text =
+          'FlowRunner.Run;'
+      end
+    end
+    object DiagramBox: TLayout
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      object Blox: TTMSFNCBloxControl
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 484.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Look = lkModern
+        LeftRuler.Visible = False
+        SnapGrid.Visible = False
+        TopRuler.Visible = False
+        OnAfterUndo = BloxUndoRedo
+        OnAfterRedo = BloxUndoRedo
+      end
+      object Navigator: TTMSFNCBloxNavigator
+        Align = None
+        Position.X = 620.000000000000000000
+        Position.Y = 364.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 96.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Anchors = [akRight, akBottom]
+        BloxControl = Blox
+        Look = lkModern
+      end
+    end
+  end
+  object BloxEditor: TTMSFNCBloxEditor
+    BloxControl = Blox
+    Left = 1000
+    Top = 640
+  end
+  object FlowRunner: TTMSFNCBloxFlowRunner
+    BloxControl = Blox
+    Interval = 700
+    DefaultAnswer = 'Yes'
+    OnStep = FlowRunnerStep
+    OnError = FlowRunnerError
+    OnFinish = FlowRunnerFinish
+    Left = 1040
+    Top = 640
+  end
+  object PeopleAdapter: TTMSFNCBloxDatabaseAdapter
+    BloxControl = Blox
+    DataSource = PeopleSource
+    DataOptions.KeyField = 'Id'
+    DataOptions.ParentField = 'ManagerId'
+    DataOptions.TextField = 'Name'
+    DataOptions.ShapeWidth = 170.000000000000000000
+    DataOptions.ShapeHeight = 56.000000000000000000
+    Active = False
+    Left = 1080
+    Top = 640
+  end
+  object People: TClientDataSet
+    Left = 1120
+    Top = 640
+  end
+  object PeopleSource: TDataSource
+    DataSet = People
+    Left = 1160
+    Top = 640
+  end
+end

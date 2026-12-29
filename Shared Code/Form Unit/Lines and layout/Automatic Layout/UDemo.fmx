@@ -1,0 +1,274 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Automatic Layout'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Lines and layout'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Automatic Layout'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'One call places the shapes: as a tree, in layers or as an organization chart.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 260.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    object KindLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Layout'
+    end
+    object KindCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Tree'
+        'Layers'
+        'Organization chart')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = SettingChange
+    end
+    object DirectionLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Direction'
+    end
+    object DirectionCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Down'
+        'Right'
+        'Up'
+        'Left')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 102.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      OnChange = SettingChange
+    end
+    object SpacingLabels: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 142.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      object LevelLabel: TLabel
+        Align = Left
+        StyledSettings = [Family]
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Between levels'
+      end
+      object ShapeLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Between shapes'
+      end
+    end
+    object SpacingRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 166.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object LevelCombo: TComboBox
+        Align = Left
+        Items.Strings = (
+          '30'
+          '50'
+          '80')
+        ItemIndex = 1
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        OnChange = SettingChange
+      end
+      object ShapeCombo: TComboBox
+        Align = Client
+        Items.Strings = (
+          '10'
+          '20'
+          '40')
+        ItemIndex = 1
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        OnChange = SettingChange
+      end
+    end
+    object RouteRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 210.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object RouteCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 22.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = SettingChange
+      end
+      object RouteLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Margins.Left = 6.000000000000000000
+        Position.X = 28.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 204.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Route the lines after it'
+        OnClick = CheckLabelClick
+      end
+    end
+    object LayoutButtons: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 246.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object MixButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Mix up'
+        OnClick = MixButtonClick
+      end
+      object LayoutButton: TButton
+        Align = Client
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Lay out'
+        OnClick = LayoutButtonClick
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'Blox.Layout.Kind := blkTree;'#13#10'Blox.Layout.Direction := ldDown;'#13#10'Blox.Layout.RouteAfterLayout := True;'#13#10'Blox.ApplyLayout;'
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      SnapGrid.Active = False
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+    end
+  end
+end

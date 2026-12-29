@@ -1,0 +1,23 @@
+object BloxStudioDiagramForm: TBloxStudioDiagramForm
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Blox Studio'
+  ClientHeight = 800
+  ClientWidth = 1280
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  DesignerMasterStyle = 0
+  object Employees: TClientDataSet
+    Left = 40
+    Top = 40
+  end
+  object EmployeesSource: TDataSource
+    DataSet = Employees
+    Left = 120
+    Top = 40
+  end
+end

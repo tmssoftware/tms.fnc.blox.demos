@@ -1,0 +1,230 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Flow Runner'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Live and data'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Flow Runner'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Walk a flowchart step by step and choose the way at a decision.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 260.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    object RunRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object RunButton: TButton
+        Align = Left
+        Margins.Right = 6.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 73.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Run'
+        OnClick = RunButtonClick
+      end
+      object StepButton: TButton
+        Align = Left
+        Margins.Right = 6.000000000000000000
+        Position.X = 79.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 73.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Step'
+        OnClick = StepButtonClick
+      end
+      object ResetButton: TButton
+        Align = Client
+        Position.X = 158.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 74.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Reset'
+        OnClick = ResetButtonClick
+      end
+    end
+    object DecisionCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 58.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Approved?'
+    end
+    object AnswerRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object YesButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Yes'
+        Enabled = False
+        OnClick = AnswerButtonClick
+      end
+      object NoButton: TButton
+        Align = Client
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'No'
+        Enabled = False
+        OnClick = AnswerButtonClick
+      end
+    end
+    object SpeedCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 128.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Speed'
+    end
+    object SpeedCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Half a second'
+        '1 second'
+        '2 seconds')
+      ItemIndex = 1
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 154.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      OnChange = SpeedComboChange
+    end
+    object VisitedRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 198.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object VisitedCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 26.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+        OnChange = VisitedCheckChange
+      end
+      object VisitedLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Mark the visited steps'
+        OnClick = VisitedLabelClick
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Look = lkModern
+      SnapGrid.Visible = False
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+    end
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'FlowRunner.Interval := 1000;'#13#10'FlowRunner.Run;'#13#10'// the event OnDecision: the text of the line to follow'#13#10'AAnswer := FAnswer;'
+      end
+    end
+  end
+  object FlowRunner: TTMSFNCBloxFlowRunner
+    BloxControl = Blox
+    OnStep = FlowRunnerStep
+    OnDecision = FlowRunnerDecision
+    OnError = FlowRunnerError
+    OnFinish = FlowRunnerFinish
+    Left = 112
+    Top = 640
+  end
+end

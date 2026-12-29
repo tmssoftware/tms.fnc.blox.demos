@@ -1,0 +1,333 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Editor in Your App'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Editor'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Editor in Your App'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Give your users the diagram editor with only the pages and parts you choose.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object ChoiceCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Ready choices'
+    end
+    object ChoiceCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Simple'
+        'Most'
+        'All')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = ChoiceComboChange
+    end
+    object PagesCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 80.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Pages'
+    end
+    object PagesRow1: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object ShapePageBox: TLayout
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object ShapePageCheck: TCheckBox
+          Align = Left
+          Margins.Right = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          IsChecked = True
+          TabOrder = 0
+          OnChange = CheckChange
+        end
+        object ShapePageLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Position.X = 26.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 86.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Shape'
+          OnClick = CheckLabelClick
+        end
+      end
+      object TextPageBox: TLayout
+        Align = Client
+        Position.X = 112.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object TextPageCheck: TCheckBox
+          Align = Left
+          Margins.Right = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          IsChecked = True
+          TabOrder = 0
+          OnChange = CheckChange
+        end
+        object TextPageLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Position.X = 26.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 94.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Text'
+          OnClick = CheckLabelClick
+        end
+      end
+    end
+    object PagesRow2: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 142.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object LinePageBox: TLayout
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object LinePageCheck: TCheckBox
+          Align = Left
+          Margins.Right = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          OnChange = CheckChange
+        end
+        object LinePageLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Position.X = 26.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 86.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Line'
+          OnClick = CheckLabelClick
+        end
+      end
+      object LayersPageBox: TLayout
+        Align = Client
+        Position.X = 112.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        object LayersPageCheck: TCheckBox
+          Align = Left
+          Margins.Right = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 22.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          OnChange = CheckChange
+        end
+        object LayersPageLabel: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Position.X = 26.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 94.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          HitTest = True
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Layers'
+          OnClick = CheckLabelClick
+        end
+      end
+    end
+    object PartsCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 178.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Parts'
+    end
+    object RunPartRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 208.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object RunPartCheck: TCheckBox
+        Align = Left
+        Margins.Right = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 22.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        OnChange = CheckChange
+      end
+      object RunPartLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Run and Data'
+        OnClick = CheckLabelClick
+      end
+    end
+    object EditButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 248.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Edit the diagram'
+      OnClick = EditButtonClick
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'BloxEditor.Pages := [bepShape, bepText];'#13#10'BloxEditor.Options := [beoLibrary, beoUndo];'#13#10'BloxEditor.Execute;'
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Look = lkModern
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+    end
+  end
+  object BloxEditor: TTMSFNCBloxEditor
+    BloxControl = Blox
+    Left = 120
+    Top = 640
+  end
+end

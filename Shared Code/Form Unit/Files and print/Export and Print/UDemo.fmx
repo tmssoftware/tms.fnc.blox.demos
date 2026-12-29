@@ -1,0 +1,283 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Export and Print'
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Files and print'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Export and Print'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'The diagram as PDF, SVG or PNG, on one page or spread over more pages.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object PaperCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Paper'
+    end
+    object PaperCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'A4'
+        'A3'
+        'Letter')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = PaperChange
+    end
+    object DirectionCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 80.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Direction'
+    end
+    object DirectionCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Portrait'
+        'Landscape')
+      ItemIndex = 1
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 106.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      OnChange = PaperChange
+    end
+    object SizeCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 150.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Size'
+    end
+    object SizeCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'One page'
+        'More pages')
+      ItemIndex = 1
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 176.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      OnChange = PaperChange
+    end
+    object MarginCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 220.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Margin'
+    end
+    object MarginCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'None'
+        '10 mm'
+        '20 mm')
+      ItemIndex = 1
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 246.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      OnChange = PaperChange
+    end
+    object SaveButtons: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 294.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object PDFButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'PDF'
+        OnClick = PDFButtonClick
+      end
+      object SVGButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 80.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'SVG'
+        OnClick = SVGButtonClick
+      end
+      object PNGButton: TButton
+        Align = Client
+        Position.X = 160.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'PNG'
+        OnClick = PNGButtonClick
+      end
+    end
+    object PrintButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 334.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      Text = 'Print...'
+      OnClick = PrintButtonClick
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'Blox.ExportOptions.PageSize := psA4;'#13#10'Blox.ExportOptions.PageOrientation := poLandscape;'#13#10'Blox.ExportOptions.Scaling := besTiles;'#13#10'Blox.SaveToPDF(''orders.pdf'');'
+      end
+    end
+    object PreviewCard: TRectangle
+      Align = Client
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object PagesLabel: TLabel
+        Align = Bottom
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Margins.Bottom = 10.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 450.000000000000000000
+        Size.Width = 776.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.HorzAlign = Center
+        TextSettings.Trimming = Character
+        Text = ''
+      end
+      object Preview: TPaintBox
+        Align = Client
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 14.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 14.000000000000000000
+        Size.Width = 776.000000000000000000
+        Size.Height = 430.000000000000000000
+        Size.PlatformDefault = False
+        OnPaint = PreviewPaint
+      end
+      object Blox: TTMSFNCBloxControl
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 804.000000000000000000
+        Size.Height = 450.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Visible = False
+        ExportOptions.Scale = 3.200000000000000000
+      end
+    end
+  end
+end

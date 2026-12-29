@@ -1,0 +1,308 @@
+object Form1: TForm1
+  Left = 300
+  Height = 720
+  Top = 200
+  Width = 1200
+  Caption = 'TMS FNC Blox - Flowchart'
+  ClientHeight = 720
+  ClientWidth = 1200
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  OnCreate = FormCreate
+  Position = poScreenCenter
+  LCLVersion = '4.4.0.0'
+  object DemoHeader: TPanel
+    Left = 0
+    Height = 72
+    Top = 0
+    Width = 1200
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 72
+    ClientWidth = 1200
+    TabOrder = 0
+    object DemoCrumb: TLabel
+      Left = 24
+      Height = 17
+      Top = 8
+      Width = 1152
+      Align = alTop
+      BorderSpacing.Left = 24
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 24
+      AutoSize = False
+      Caption = 'Blox / Diagrams'
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+    object DemoTitle: TLabel
+      Left = 24
+      Height = 28
+      Top = 25
+      Width = 1152
+      Align = alTop
+      BorderSpacing.Left = 24
+      BorderSpacing.Top = 0
+      BorderSpacing.Right = 24
+      AutoSize = False
+      Caption = 'Flowchart'
+      Font.Height = -20
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object DemoDescription: TLabel
+      Left = 24
+      Height = 17
+      Top = 53
+      Width = 1152
+      Align = alTop
+      BorderSpacing.Left = 24
+      BorderSpacing.Top = 0
+      BorderSpacing.Right = 24
+      AutoSize = False
+      Caption = 'A flowchart built in code: blocks, lines with text and colours of their own'
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object SettingsPanel: TPanel
+    Left = 12
+    Height = 636
+    Top = 72
+    Width = 260
+    Align = alLeft
+    BorderSpacing.Left = 12
+    BorderSpacing.Bottom = 12
+    BevelOuter = bvNone
+    ClientHeight = 636
+    ClientWidth = 260
+    TabOrder = 1
+    object ColorsCaption: TLabel
+      Left = 14
+      Height = 22
+      Top = 14
+      Width = 232
+      Align = alTop
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 14
+      BorderSpacing.Right = 14
+      AutoSize = False
+      Caption = 'Colours'
+      Font.Height = -13
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object ColorsCombo: TComboBox
+      Left = 14
+      Height = 32
+      Top = 42
+      Width = 232
+      Align = alTop
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 14
+      ItemHeight = 15
+      ItemIndex = 0
+      Items.Strings = (
+        'Own colours'
+        'Default colours'
+      )
+      OnChange = ColorsComboChange
+      Style = csDropDownList
+      TabOrder = 0
+      Text = 'Own colours'
+    end
+    object ViewCaption: TLabel
+      Left = 14
+      Height = 22
+      Top = 92
+      Width = 232
+      Align = alTop
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 18
+      BorderSpacing.Right = 14
+      AutoSize = False
+      Caption = 'View'
+      Font.Height = -13
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object ViewRow: TPanel
+      Left = 14
+      Height = 32
+      Top = 120
+      Width = 232
+      Align = alTop
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 14
+      BevelOuter = bvNone
+      ClientHeight = 32
+      ClientWidth = 232
+      TabOrder = 1
+      object FitButton: TButton
+        Left = 0
+        Height = 32
+        Top = 0
+        Width = 112
+        Align = alLeft
+        BorderSpacing.Left = 0
+        BorderSpacing.Top = 0
+        BorderSpacing.Right = 8
+        Caption = 'Fit'
+        OnClick = FitButtonClick
+        TabOrder = 0
+      end
+      object ActualSizeButton: TButton
+        Left = 120
+        Height = 32
+        Top = 0
+        Width = 112
+        Align = alClient
+        Caption = '100 %'
+        OnClick = ActualSizeButtonClick
+        TabOrder = 1
+      end
+    end
+    object LibraryCombo: TComboBox
+      Left = 14
+      Height = 32
+      Top = 160
+      Width = 232
+      Align = alTop
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 14
+      ItemHeight = 15
+      ItemIndex = 0
+      Items.Strings = (
+        'Show the shape library'
+        'Hide the shape library'
+      )
+      OnChange = LibraryComboChange
+      Style = csDropDownList
+      TabOrder = 2
+      Text = 'Show the shape library'
+    end
+    object ExportCaption: TLabel
+      Left = 14
+      Height = 22
+      Top = 210
+      Width = 232
+      Align = alTop
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 18
+      BorderSpacing.Right = 14
+      AutoSize = False
+      Caption = 'Export'
+      Font.Height = -13
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object SaveImageButton: TButton
+      Left = 14
+      Height = 32
+      Top = 238
+      Width = 232
+      Align = alTop
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 14
+      Caption = 'Save as image'
+      OnClick = SaveImageButtonClick
+      TabOrder = 3
+    end
+    object LastActionText: TLabel
+      Left = 14
+      Height = 36
+      Top = 586
+      Width = 232
+      Align = alBottom
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 0
+      BorderSpacing.Right = 14
+      AutoSize = False
+      Caption = ''
+      Font.Height = -12
+      ParentColor = False
+      ParentFont = False
+      WordWrap = True
+      BorderSpacing.Bottom = 14
+    end
+    object LastActionCaption: TLabel
+      Left = 14
+      Height = 22
+      Top = 560
+      Width = 232
+      Align = alBottom
+      BorderSpacing.Left = 14
+      BorderSpacing.Top = 0
+      BorderSpacing.Right = 14
+      AutoSize = False
+      Caption = 'Last action'
+      Font.Height = -13
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object LibraryPanel: TPanel
+    Left = 284
+    Height = 636
+    Top = 72
+    Width = 232
+    Align = alLeft
+    BorderSpacing.Left = 12
+    BorderSpacing.Bottom = 12
+    BevelOuter = bvNone
+    ClientHeight = 636
+    ClientWidth = 232
+    TabOrder = 2
+    object LibraryTitle: TLabel
+      Left = 12
+      Height = 22
+      Top = 8
+      Width = 208
+      Align = alTop
+      BorderSpacing.Left = 12
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 12
+      AutoSize = False
+      Caption = 'Shapes'
+      Font.Height = -13
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object Selector: TTMSFNCBloxSelector
+      Left = 8
+      Height = 592
+      Top = 36
+      Width = 216
+      Align = alClient
+      BorderSpacing.Left = 8
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 8
+      BorderSpacing.Bottom = 8
+      TabOrder = 0
+      BloxControl = Blox
+    end
+  end
+  object Blox: TTMSFNCBloxControl
+    Left = 528
+    Height = 636
+    Top = 72
+    Width = 660
+    Align = alClient
+    BorderSpacing.Left = 12
+    BorderSpacing.Right = 12
+    BorderSpacing.Bottom = 12
+    TabOrder = 3
+  end
+end

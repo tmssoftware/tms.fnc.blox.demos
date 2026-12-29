@@ -1,0 +1,474 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Blox - Save and Templates'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Blox / Files and print'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Save and Templates'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Start from a ready diagram, save it to a file and load it again.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object SaveButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Save...'
+      OnClick = SaveButtonClick
+    end
+    object LoadButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 54.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Load...'
+      OnClick = LoadButtonClick
+    end
+    object FileCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 98.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'File'
+    end
+    object FileText: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 122.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = ''
+    end
+    object AskRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 174.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      object AskCheck: TCheckBox
+        Align = Left
+        Margins.Right = 4.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 22.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        TabOrder = 0
+      end
+      object AskLabel: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 26.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 206.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        HitTest = True
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Ask before replacing'
+        OnClick = AskLabelClick
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeText: TLabel
+        Text = 'TTMSFNCBloxDiagramTemplates.Build(Blox.Blox, dtFlowchart);'#13#10'Blox.SaveToFile(''orders.blox'');'#13#10'Blox.LoadFromFile(''orders.blox'');'
+      end
+    end
+    object TemplateCard: TRectangle
+      Align = Left
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Margins.Right = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 276.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object TemplateCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 248.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'New from'
+      end
+      object TemplateRow1: TLayout
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 38.000000000000000000
+        Size.Width = 276.000000000000000000
+        Size.Height = 138.000000000000000000
+        Size.PlatformDefault = False
+        object EmptyCell: TLayout
+          Align = Left
+          Margins.Left = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 138.000000000000000000
+          Size.PlatformDefault = False
+          object EmptyLabel: TLabel
+            Align = Bottom
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 118.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            HitTest = True
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.HorzAlign = Center
+            TextSettings.Trimming = Character
+            Text = 'Empty'
+            Tag = 0
+            OnClick = TemplateClick
+          end
+          object EmptyThumb: TTMSFNCBloxControl
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 118.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Tag = 0
+            TabStop = False
+            Look = lkModern
+            SnapGrid.Visible = False
+            TopRuler.Visible = False
+            LeftRuler.Visible = False
+            Interaction.Zooming = False
+            Interaction.ReadOnly = True
+            OnClick = TemplateClick
+          end
+        end
+        object FlowchartCell: TLayout
+          Align = Client
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 142.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 138.000000000000000000
+          Size.PlatformDefault = False
+          object FlowchartLabel: TLabel
+            Align = Bottom
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 118.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            HitTest = True
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.HorzAlign = Center
+            TextSettings.Trimming = Character
+            Text = 'Flowchart'
+            Tag = 1
+            OnClick = TemplateClick
+          end
+          object FlowchartThumb: TTMSFNCBloxControl
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 118.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Tag = 1
+            TabStop = False
+            Look = lkModern
+            SnapGrid.Visible = False
+            TopRuler.Visible = False
+            LeftRuler.Visible = False
+            Interaction.Zooming = False
+            Interaction.ReadOnly = True
+            OnClick = TemplateClick
+          end
+        end
+      end
+      object TemplateRow2: TLayout
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 184.000000000000000000
+        Size.Width = 276.000000000000000000
+        Size.Height = 138.000000000000000000
+        Size.PlatformDefault = False
+        object ProcessMapCell: TLayout
+          Align = Left
+          Margins.Left = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 138.000000000000000000
+          Size.PlatformDefault = False
+          object ProcessMapLabel: TLabel
+            Align = Bottom
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 118.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            HitTest = True
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.HorzAlign = Center
+            TextSettings.Trimming = Character
+            Text = 'Process map'
+            Tag = 2
+            OnClick = TemplateClick
+          end
+          object ProcessMapThumb: TTMSFNCBloxControl
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 118.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Tag = 2
+            TabStop = False
+            Look = lkModern
+            SnapGrid.Visible = False
+            TopRuler.Visible = False
+            LeftRuler.Visible = False
+            Interaction.Zooming = False
+            Interaction.ReadOnly = True
+            OnClick = TemplateClick
+          end
+        end
+        object OrgChartCell: TLayout
+          Align = Client
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 142.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 138.000000000000000000
+          Size.PlatformDefault = False
+          object OrgChartLabel: TLabel
+            Align = Bottom
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 118.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            HitTest = True
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.HorzAlign = Center
+            TextSettings.Trimming = Character
+            Text = 'Org chart'
+            Tag = 3
+            OnClick = TemplateClick
+          end
+          object OrgChartThumb: TTMSFNCBloxControl
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 118.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Tag = 3
+            TabStop = False
+            Look = lkModern
+            SnapGrid.Visible = False
+            TopRuler.Visible = False
+            LeftRuler.Visible = False
+            Interaction.Zooming = False
+            Interaction.ReadOnly = True
+            OnClick = TemplateClick
+          end
+        end
+      end
+      object TemplateRow3: TLayout
+        Align = Top
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 330.000000000000000000
+        Size.Width = 276.000000000000000000
+        Size.Height = 138.000000000000000000
+        Size.PlatformDefault = False
+        object UMLClassesCell: TLayout
+          Align = Left
+          Margins.Left = 12.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 138.000000000000000000
+          Size.PlatformDefault = False
+          object UMLClassesLabel: TLabel
+            Align = Bottom
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 118.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            HitTest = True
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.HorzAlign = Center
+            TextSettings.Trimming = Character
+            Text = 'UML classes'
+            Tag = 4
+            OnClick = TemplateClick
+          end
+          object UMLClassesThumb: TTMSFNCBloxControl
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 118.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Tag = 4
+            TabStop = False
+            Look = lkModern
+            SnapGrid.Visible = False
+            TopRuler.Visible = False
+            LeftRuler.Visible = False
+            Interaction.Zooming = False
+            Interaction.ReadOnly = True
+            OnClick = TemplateClick
+          end
+        end
+        object NetworkCell: TLayout
+          Align = Client
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Position.X = 142.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 122.000000000000000000
+          Size.Height = 138.000000000000000000
+          Size.PlatformDefault = False
+          object NetworkLabel: TLabel
+            Align = Bottom
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 118.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            HitTest = True
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.HorzAlign = Center
+            TextSettings.Trimming = Character
+            Text = 'Network'
+            Tag = 5
+            OnClick = TemplateClick
+          end
+          object NetworkThumb: TTMSFNCBloxControl
+            Align = Client
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 122.000000000000000000
+            Size.Height = 118.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Tag = 5
+            TabStop = False
+            Look = lkModern
+            SnapGrid.Visible = False
+            TopRuler.Visible = False
+            LeftRuler.Visible = False
+            Interaction.Zooming = False
+            Interaction.ReadOnly = True
+            OnClick = TemplateClick
+          end
+        end
+      end
+    end
+    object Blox: TTMSFNCBloxControl
+      Align = Client
+      Position.X = 288.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 516.000000000000000000
+      Size.Height = 484.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Look = lkModern
+      TopRuler.Visible = False
+      LeftRuler.Visible = False
+      OnModified = BloxModified
+      OnAfterUndo = BloxUndoRedo
+      OnAfterRedo = BloxUndoRedo
+    end
+  end
+end
