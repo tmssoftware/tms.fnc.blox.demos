@@ -191,11 +191,16 @@ begin
   e := SelectedShape;
   if FSyncing or not Assigned(e) then
     Exit;
-  if LinkCombo.ItemIndex > 0 then
-    e.LinkTarget := PageLink + LinkCombo.Items[LinkCombo.ItemIndex]
-  else
-    e.LinkTarget := '';
-  Blox.Presenter.PushUndoStack(sUndoName);
+  Blox.Presenter.UndoStack.BeginAction;
+  try
+    Blox.Presenter.UndoStack.Touch(e);
+    if LinkCombo.ItemIndex > 0 then
+      e.LinkTarget := PageLink + LinkCombo.Items[LinkCombo.ItemIndex]
+    else
+      e.LinkTarget := '';
+  finally
+    Blox.Presenter.UndoStack.EndAction(sUndoName);
+  end;
   ShowLink;
 end;
 

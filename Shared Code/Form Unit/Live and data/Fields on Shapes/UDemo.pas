@@ -46,6 +46,7 @@ type
     procedure TemplateComboChange(Sender: TObject);
     procedure BloxSelectionChange(Sender: TObject);
   private
+    FSyncing: Boolean;
     procedure BuildTeam;
     function Template: string;
     function SelectedPerson: TTMSFNCBloxElement;
@@ -144,6 +145,7 @@ end;
 procedure TForm1.ShowPerson;
 var
   e: TTMSFNCBloxElement;
+  I: Integer;
 begin
   e := SelectedPerson;
   ApplyButton.Enabled := Assigned(e);
@@ -152,6 +154,14 @@ begin
   NameEdit.Text := e.FieldValue[NameField];
   RoleEdit.Text := e.FieldValue[RoleField];
   PhoneEdit.Text := e.FieldValue[PhoneField];
+  FSyncing := True;
+  try
+    for I := Low(Templates) to High(Templates) do
+      if e.TextTemplate = Templates[I] then
+        TemplateCombo.ItemIndex := I;
+  finally
+    FSyncing := False;
+  end;
   ShowTemplate;
 end;
 
@@ -184,12 +194,14 @@ end;
 procedure TForm1.TemplateComboChange(Sender: TObject);
 var
   I: Integer;
+  chosen: string;
 begin
-  if (TemplateCombo.ItemIndex < 0) or (Blox.Blox.ElementCount = 0) then
+  if FSyncing or (TemplateCombo.ItemIndex < 0) or (Blox.Blox.ElementCount = 0) then
     Exit;
+  chosen := Template;
   for I := 0 to Blox.Blox.ElementCount - 1 do
     if Blox.Blox.Elements[I].HasField(NameField) then
-      Blox.Blox.Elements[I].TextTemplate := Template;
+      Blox.Blox.Elements[I].TextTemplate := chosen;
   Blox.Presenter.PushUndoStack(sUndoName);
   ShowTemplate;
 end;
